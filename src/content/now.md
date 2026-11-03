@@ -1,3 +1,4 @@
 ---
-updated: 2026-10-30
+updated: 2026-11-03
+reading: ["Supergirl - Mujer del mañana"]
 ---
