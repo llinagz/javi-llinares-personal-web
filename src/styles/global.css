@@ -3,7 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --color-primary: #16524e;
+  --color-primary-rgb: 22 82 78;
+  --color-primary: rgb(var(--color-primary-rgb));
   --color-primary-dark: #0f3b38;
   --color-primary-soft: #e8f2f0;
   --color-background: #f5f0e6;
@@ -26,6 +27,10 @@
   --color-terminal-line: rgba(255, 247, 232, 0.14);
   --color-terminal-text: rgb(var(--color-terminal-text-rgb));
   --color-terminal-muted: rgba(247, 239, 223, 0.66);
+  --color-stone: #faf8f3;
+  --color-stone-warm: #f3efe6;
+  --color-hairline: rgba(20, 33, 31, 0.11);
+  --color-hairline-strong: rgba(22, 82, 78, 0.24);
 }
 
 * {
@@ -48,6 +53,132 @@ body {
   font-size: 16px;
   line-height: 1.65;
   text-rendering: optimizeLegibility;
+}
+
+body.surface-paper {
+  background: var(--color-stone);
+  color: var(--color-text);
+}
+
+/* Sistema Editorial + Arquitectónico (Home de posicionamiento) */
+.arch-serif {
+  font-family: "Literata Variable", Georgia, Cambria, "Times New Roman", serif;
+  letter-spacing: -0.022em;
+}
+
+.arch-hero-title {
+  font-family: "Literata Variable", Georgia, Cambria, "Times New Roman", serif;
+  font-size: clamp(2.35rem, 4.6vw, 3.85rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+}
+
+.arch-section-title {
+  font-family: "Literata Variable", Georgia, Cambria, "Times New Roman", serif;
+  font-size: clamp(1.95rem, 3.6vw, 3.05rem);
+  font-weight: 500;
+  line-height: 1.13;
+  letter-spacing: -0.024em;
+}
+
+.arch-band {
+  position: relative;
+  background-color: var(--color-stone);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.arch-band--warm {
+  position: relative;
+  background:
+    radial-gradient(circle at 92% 6%, rgba(22, 82, 78, 0.06), transparent 28rem),
+    radial-gradient(circle at 6% 94%, rgba(181, 93, 56, 0.05), transparent 24rem),
+    var(--color-stone-warm);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.arch-grid-whisper {
+  position: relative;
+}
+
+.arch-grid-whisper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(20, 33, 31, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 33, 31, 0.032) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 28%, black 20%, transparent 100%);
+}
+
+.arch-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.arch-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 1.35rem;
+  height: 1px;
+  background-color: var(--color-primary);
+}
+
+.arch-card {
+  border: 1px solid var(--color-hairline);
+  border-radius: 1.25rem;
+  background-color: var(--color-surface);
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+
+a.arch-card:hover {
+  border-color: var(--color-hairline-strong);
+  transform: translateY(-2px);
+}
+
+.arch-blueprint {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(22, 82, 78, 0.2);
+  border-radius: 1.5rem;
+  background:
+    linear-gradient(rgba(22, 82, 78, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 82, 78, 0.032) 1px, transparent 1px),
+    linear-gradient(180deg, #fffdf8 0%, #f7f3e9 100%);
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+  box-shadow: 0 22px 60px rgba(8, 25, 23, 0.06);
+}
+
+.arch-cta-band {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 16% 20%, rgba(22, 82, 78, 0.42), transparent 32rem),
+    radial-gradient(circle at 86% 80%, rgba(181, 93, 56, 0.14), transparent 26rem),
+    linear-gradient(180deg, #0a1f1c 0%, #071614 100%);
+  color: var(--color-terminal-text);
+}
+
+.arch-cta-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(rgba(247, 239, 223, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247, 239, 223, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
 }
 
 a {
@@ -627,6 +758,20 @@ body:has(.lightbox[open]) {
 
 .site-header {
   view-transition-name: site-header;
+}
+
+.site-header__bar--paper {
+  border-color: rgba(20, 33, 31, 0.14);
+  background-color: rgba(250, 248, 243, 0.96);
+  color: var(--color-text);
+  box-shadow: 0 14px 40px rgba(8, 25, 23, 0.09);
+}
+
+.site-header__drawer--paper {
+  border-color: rgba(20, 33, 31, 0.14);
+  background-color: rgba(250, 248, 243, 0.99);
+  color: var(--color-text);
+  box-shadow: 0 22px 54px rgba(8, 25, 23, 0.16);
 }
 
 @media (min-width: 1024px) {

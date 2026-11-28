@@ -9,13 +9,15 @@ interface Props {
   description?: string;
   image?: ImageMetadata | string; // string: URL remota (foto en Blob), que Astro descarga en el build
   type?: "website" | "article";
+  surface?: "dark" | "paper";
 }
 
 const {
-  title = "Javi Llinares | Ideas, código y proyectos",
-  description = "Web personal de Javi Llinares: software, pensamiento, cultura, lectura, tecnología y proyectos construidos con intención.",
+  title = "Javi Llinares | Arquitectura Aplicada de IA, Formación y Criterio Técnico",
+  description = "Ingeniero de software especializado en arquitectura aplicada de IA, formación técnica in-company y acompañamiento estratégico de equipos de desarrollo.",
   image,
-  type = "website"
+  type = "website",
+  surface = "dark"
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
@@ -51,8 +53,8 @@ const socialImageUrl = socialImage ? new URL(socialImage.src, canonical) : undef
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
-  <body>
-    <Header />
+  <body class:list={[surface === "paper" && "surface-paper"]}>
+    <Header surface={surface} />
     <main class="w-full max-w-full overflow-x-hidden">
       <slot />
     </main>

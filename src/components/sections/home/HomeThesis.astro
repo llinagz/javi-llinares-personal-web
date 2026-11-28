@@ -1,0 +1,97 @@
+---
+const tensions = [
+  {
+    index: "01",
+    title: "La ejecución mecánica tiende a coste cero",
+    text: "Generar código o levantar un prototipo funcional ya no diferencia a nadie. El verdadero cuello de botella se ha desplazado hacia el diseño arquitectónico, la validación de resultados, la seguridad y el criterio de negocio."
+  },
+  {
+    index: "02",
+    title: "La trampa de la velocidad sin control",
+    text: "Muchos equipos están inyectando código generado sin supervisión (AI slop) en sistemas críticos. Lo que hoy parece velocidad mañana se convierte en vulnerabilidades silenciosas, acoplamiento rígido y facturas de nube disparadas."
+  },
+  {
+    index: "03",
+    title: "Las licencias no transforman organizaciones",
+    text: "Las herramientas cambian cada mes; las personas tienen dudas legítimas, inercias y curvas de aprendizaje. El retorno real no está en pagar suscripciones, sino en formar y acompañar al equipo para trabajar con rigor."
+  }
+];
+
+const profiles = [
+  {
+    role: "CTOs, Engineering Managers y Tech Leads",
+    pain: "Unos perfiles rechazan la IA por desconfianza y otros abren pull requests inmanejables que rompen estándares de calidad.",
+    need: "Un igual técnico con horas de vuelo en producción que implante buenas prácticas reales: arquitectura desacoplada, RAG fiable, guardarraíles para agentes, revisión de outputs y control de costes."
+  },
+  {
+    role: "CEOs, Fundadores y Dirección de Pymes",
+    pain: "Saturación de ruido comercial, miedo a fugas de datos confidenciales y recelo ante proveedores que solo buscan vender desarrollos cerrados y caros.",
+    need: "Un traductor honesto y asesor independiente (CTO fraccional de criterio) que ponga orden, separe dónde hay retorno real y evite inversiones estériles."
+  },
+  {
+    role: "Talento, Formación y Consultoras IT",
+    pain: "Los talleres genéricos de prompts ya no sirven y desconectan a los ingenieros con experiencia en los primeros quince minutos.",
+    need: "Un formador con solvencia técnica demostrable y capacidad pedagógica para aterrizar la IA en repositorios reales, código heredado y flujos de equipo."
+  }
+];
+---
+
+<section id="contexto" class="arch-band--warm section">
+  <div class="container">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <p class="arch-kicker">01 — Por qué ahora</p>
+        <h2 class="arch-section-title mt-4 text-text">
+          Generar código rápido dejó de ser difícil. Mantener un sistema vivo sin perder el control es más exigente que nunca.
+        </h2>
+      </div>
+      <p class="text-base leading-7 text-prose lg:col-span-5">
+        La mayoría de organizaciones no tienen un problema de acceso a modelos: tienen un problema de
+        <strong class="font-semibold text-text">gobierno técnico y acompañamiento humano</strong>. Acelerar sin dirección solo lleva antes al bloqueo.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-3">
+      {
+        tensions.map((item) => (
+          <article class="arch-card flex flex-col justify-between p-7">
+            <div>
+              <span class="font-mono text-xs font-bold tracking-[0.08em] text-primary">TESIS // {item.index}</span>
+              <h3 class="arch-serif mt-4 text-xl font-medium leading-snug text-text">{item.title}</h3>
+              <p class="mt-3.5 text-sm leading-6 text-muted">{item.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-16 border-t border-ink/[0.1] pt-12">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <h3 class="font-mono text-xs font-bold uppercase tracking-[0.09em] text-primary">
+          ¿Dónde se nota hoy esta fricción?
+        </h3>
+        <span class="font-mono text-xs text-muted">Tres realidades habituales en equipos y dirección</span>
+      </div>
+
+      <div class="mt-6 grid gap-5 lg:grid-cols-3">
+        {
+          profiles.map((profile) => (
+            <article class="rounded-2xl border border-ink/[0.1] bg-paper/[0.65] p-6">
+              <h4 class="text-base font-bold text-text">{profile.role}</h4>
+              <div class="mt-4 space-y-3 border-t border-ink/[0.08] pt-4 text-sm leading-6">
+                <p class="text-muted">
+                  <strong class="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-clay">El síntoma: </strong>
+                  {profile.pain}
+                </p>
+                <p class="text-prose">
+                  <strong class="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-primary">Lo que aporto: </strong>
+                  {profile.need}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

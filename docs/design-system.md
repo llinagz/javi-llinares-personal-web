@@ -215,21 +215,23 @@ Es el ancla de marca. Debe comunicar criterio, calma y profundidad.
 ### Header
 
 - Debe ser limpio, estable y fácil de escanear.
-- Puede quedarse fijo si no compite con el contenido.
-- En la versión actual, el header es flotante, redondeado y ligeramente translúcido.
-- Sin CTA: la navegación va como rutas en monoespaciada (`/jardín`, `/carrete`…); la activa lleva fondo `paper/[0.08]` y `aria-current="page"`. La marca va en serif.
+- Flotante, redondeado y ligeramente translúcido, con dos superficies según la página (`surface="paper"` en la Home editorial clara; `surface="dark"` por defecto en las cabeceras oscuras).
+- Enlaces principales orientados a secciones clave de la Home (`Enfoque`, `Servicios`, `Proyectos`, `Sobre mí`, `Reflexiones`), acceso directo en monoespaciada a `/jardín` y botón discreto de contacto `Hablemos` (`/#contacto`) en color `primary`.
 
-### Portada "mesa de trabajo"
+### Portada Editorial + Arquitectónica (Posicionamiento Era IA)
 
-- Banda oscura (`matrix-section`) con rejilla bento de 12 columnas en `lg` (una columna en móvil): `Ahora` (3, alta) · última entrada regada (5, alta) · foto y último viaje apiladas (4). Debajo, la rejilla "El jardín" (`GardenGrid`, hasta 16 piezas en total contando las de arriba) y una fila de enlaces discretos. Si faltan piezas la rejilla se reacomoda en `index.astro`.
-- Tarjetas con `.garden-card` (borde fino, fondo terminal suave, sin sombra) y metadatos en `.garden-chip` (mono). Excepción consciente a "cuerpos largos nunca sobre oscuro": aquí solo hay extractos cortos en serif.
-- La home no tiene cabecera: empieza directamente por la rejilla (el `h1` es `sr-only`).
-- `NowWidget`: título "Ahora" en serif, nota y filas con contenido (`nowRows`), chip de estado al pie. Se alimenta de `src/content/now.md`.
-- `RecentGardenEntry`: la entrada con `updated ?? created` más reciente, con su estado (🌱 🌿 🌳), título serif grande y extracto.
-- `RecentPhoto`: última foto del carrete rellenando la celda (`object-cover`) con el título y el año en un chip. La foto completa está en su página.
-- `RecentTrip`: último viaje publicado, con curvas de nivel decorativas en SVG (no hay datos de ruta).
-- `GardenGrid`: rejilla "El jardín" (4 columnas en escritorio) con tarjetas compactas `.garden-card`: chip de etapa y tipo, título serif, extracto y fecha de riego. Completa hasta 16 piezas en total junto a Ahora, entrada, foto y viaje; las `featured` van primero.
-- `HomeColophon`: cierre de la home en una banda `paper-band` (la mesa oscura acaba y el footer oscuro vuelve después). Un párrafo serif en primera persona lleva Proyectos, Diseño web, la newsletter y Sobre mí como enlaces dentro del texto, más un botón secundario a Substack. Los textos son provisionales.
+- La `Home` (`src/pages/index.astro`, `surface="paper"`) adopta un sistema claro, sereno y arquitectónico sobre piedra y papel cálido (`--color-stone: #faf8f3`, `--color-stone-warm: #f3efe6`), evitando cualquier cliché visual de "web de IA" (sin neones, fondos cyberpunk ni ilustraciones futuristas).
+- Tipografía: importa `"Literata Variable"` autoalojada (`.arch-serif`, `.arch-hero-title`, `.arch-section-title`) combinada con `Cabinet Grotesk` para jerarquía funcional y monoespaciada (`arch-kicker`) para numeración estructural, coordenadas y esquemas.
+- Clases base en `src/styles/global.css`: `arch-band`, `arch-band--warm`, `arch-grid-whisper` (rejilla tenue de plano técnico), `arch-card`, `arch-blueprint` (contenedores de diagramas de arquitectura en HTML/SVG nativo) y `arch-cta-band` (cierre en verde bosque profundo con panel de papel cálido).
+- Secciones modulares en `src/components/sections/home/`:
+  - `HomeHero`: propuesta de valor, CTAs conversacionales, credenciales verificables y diagrama arquitectónico (`FIG. 01`).
+  - `HomeThesis`: tesis de mercado ("por qué ahora") y lectura específica para CTOs/Tech Leads, CEOs/Pymes y Formación/Talento.
+  - `HomePrinciples`: tres principios rectores y matriz comparativa (`FIG. 02`) entre adopción sin control y arquitectura gobernada.
+  - `HomeServices`: los tres pilares de colaboración (Formación *in-company*, Acompañamiento de equipos y Consultoría de criterio / CTO fraccional).
+  - `HomeProjects`: laboratorio de proyectos personales (`Noesis`, `Backlog Pixel`, `Javi Llinares`, `Luz Clara`) presentados desde su ángulo arquitectónico.
+  - `HomeAbout`: narrativa honesta (de Historia a sistemas críticos y migración de +300 repositorios en `.NET` / `Azure`) y puente directo con LinkedIn y `/about`.
+  - `HomeEssays`: índice editorial conectado a la colección `jardin` (incluyendo siempre en primer lugar la entrada regada más recientemente) y a Substack.
+  - `HomeContactCta`: cierre conversacional sin presión comercial hacia `hola@javierllinares.eu` y LinkedIn.
 
 ### Lectura en papel
 

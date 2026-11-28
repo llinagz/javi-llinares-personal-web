@@ -1,0 +1,113 @@
+---
+import Button from "@/components/ui/Button.astro";
+
+const services = [
+  {
+    code: "PILAR 01",
+    title: "Formación In-Company y Talleres Aplicados",
+    tag: "Capacitación a medida",
+    audience: "Equipos de ingeniería, consultoras tecnológicas y áreas de negocio/producto.",
+    problem: "Superar los cursos superficiales de prompts para llevar la IA al flujo real de trabajo con seguridad, calidad y estándares compartidos.",
+    deliverables: [
+      "Ingeniería de contexto, uso riguroso de agentes y servidores MCP en desarrollo real.",
+      "Trabajo asistido sobre código heredado (legacy), testing defensivo y revisión crítica.",
+      "Talleres de aterrizaje estratégico y casos de uso reales para perfiles no técnicos."
+    ],
+    ctaLabel: "Consultar programa para mi equipo"
+  },
+  {
+    code: "PILAR 02",
+    title: "Acompañamiento y Mentoría a Equipos Técnicos",
+    tag: "Transición de rol",
+    audience: "CTOs, Engineering Managers, Tech Leads y equipos de desarrollo en evolución.",
+    problem: "Cerrar la brecha entre la desconfianza y el uso descontrolado, ayudando a los desarrolladores a evolucionar hacia diseñadores y auditores de sistemas.",
+    deliverables: [
+      "Definición de guías internas, guardarraíles y criterios de calidad en pull requests.",
+      "Sesiones prácticas de arquitectura y refactorización sobre vuestros propios repositorios.",
+      "Mentoría continua para líderes técnicos y perfiles junior/mid en proceso de maduración."
+    ],
+    ctaLabel: "Explorar acompañamiento continuo"
+  },
+  {
+    code: "PILAR 03",
+    title: "Consultoría de Criterio y Arquitectura",
+    tag: "Asesoría / CTO Fraccional",
+    audience: "CEOs, fundadores y dirección de pymes o empresas medianas.",
+    problem: "Tomar decisiones tecnológicas con criterio independiente, proteger la privacidad corporativa y priorizar inversiones con retorno real.",
+    deliverables: [
+      "Diagnóstico honesto de madurez técnica, cuellos de botella y deuda acumulada.",
+      "Auditoría de riesgos, privacidad de datos y costes en integraciones con LLMs y RAG.",
+      "Diseño de hojas de ruta realistas y acompañamiento frente a proveedores externos."
+    ],
+    ctaLabel: "Solicitar diagnóstico estratégico"
+  }
+];
+---
+
+<section id="servicios" class="arch-band--warm section">
+  <div class="container">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-8">
+        <p class="arch-kicker">03 — Cómo puedo ayudarte</p>
+        <h2 class="arch-section-title mt-4 text-text">
+          Tres formatos de colaboración pensados para transferir criterio, no para generar dependencia.
+        </h2>
+      </div>
+      <p class="text-base leading-7 text-muted lg:col-span-4">
+        No vendo bolsas de horas de programación. Cada colaboración tiene un alcance claro, objetivos medibles y transferencia real a tu equipo.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-6 lg:grid-cols-3">
+      {
+        services.map((service) => (
+          <article class="arch-card flex flex-col justify-between p-7 md:p-8">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-bold tracking-[0.08em] text-primary">{service.code}</span>
+                <span class="rounded-full border border-primary/20 bg-primary-soft px-3 py-1 font-mono text-[0.7rem] font-semibold text-primary-dark">
+                  {service.tag}
+                </span>
+              </div>
+
+              <h3 class="arch-serif mt-5 text-2xl font-medium leading-snug text-text">{service.title}</h3>
+
+              <div class="mt-5 rounded-xl border border-ink/[0.08] bg-paper/[0.6] p-4">
+                <p class="font-mono text-[0.7rem] font-bold uppercase tracking-[0.07em] text-primary">Para quién</p>
+                <p class="mt-1 text-sm leading-6 text-text">{service.audience}</p>
+              </div>
+
+              <p class="mt-5 text-sm leading-6 text-muted">
+                <strong class="font-semibold text-text">Qué resuelve: </strong>
+                {service.problem}
+              </p>
+
+              <div class="mt-5 border-t border-ink/[0.09] pt-5">
+                <p class="font-mono text-[0.7rem] font-bold uppercase tracking-[0.07em] text-muted">Qué trabajamos</p>
+                <ul class="mt-3 space-y-2.5 text-sm leading-6 text-prose">
+                  {service.deliverables.map((point) => (
+                    <li class="flex items-baseline gap-2.5">
+                      <span class="font-mono text-xs font-bold text-primary">→</span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-4">
+              <Button href="#contacto" variant="secondary">{service.ctaLabel}</Button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="mt-8 text-sm text-muted">
+      ¿Buscas específicamente presencia digital editorial para un negocio o práctica profesional? También mantengo una línea acotada de{" "}
+      <a class="font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary" href="/servicios/diseno-web/">
+        diseño y desarrollo web con criterio
+      </a>.
+    </p>
+  </div>
+</section>

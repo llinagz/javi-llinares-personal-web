@@ -1,0 +1,132 @@
+---
+import Button from "@/components/ui/Button.astro";
+
+const credentials = [
+  {
+    metric: "+300 repos",
+    detail: "Migración activa de sistemas legacy hacia microservicios .NET sobre Azure en producción."
+  },
+  {
+    metric: "Entornos críticos",
+    detail: "Experiencia real en consultoría empresarial, APIs de alta exigencia y software aeronáutico."
+  },
+  {
+    metric: "Puente humano",
+    detail: "Formación humanista, mentoría continua de equipos y traducción honesta negocio-ingeniería."
+  }
+];
+---
+
+<section class="arch-band arch-grid-whisper pb-16 pt-28 md:pb-24 md:pt-36">
+  <div class="container relative">
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink/[0.1] pb-4 font-mono text-xs text-muted">
+      <span>JAVI LLINARES · INGENIERÍA DE SOFTWARE &amp; ARQUITECTURA APLICADA DE IA</span>
+      <span>VIGO, GALICIA · REMOTO Y PRESENCIAL (ESPAÑA)</span>
+    </div>
+
+    <div class="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
+      <div class="lg:col-span-7" data-reveal style="--reveal-index:0">
+        <p class="arch-kicker">Arquitectura · Formación · Criterio técnico</p>
+
+        <h1 class="arch-hero-title mt-5 text-text">
+          Adopta la IA en tus equipos de software con <em class="font-normal italic text-primary">criterio arquitectónico</em>, seguridad y sentido común.
+        </h1>
+
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-prose md:text-xl md:leading-9">
+          Vengo de las trincheras del desarrollo backend, el código heredado y los sistemas críticos en producción.
+          Hoy ayudo a empresas y líderes técnicos a pasar de generar código sin control a
+          <strong class="font-semibold text-text">diseñar, gobernar y auditar software fiable</strong>.
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <Button href="#contacto">Agendar una charla de diagnóstico</Button>
+          <Button href="#servicios" variant="secondary">Explorar cómo trabajamos</Button>
+        </div>
+
+        <p class="mt-4 font-mono text-xs text-muted">
+          Sin discursos futuristas ni venta de licencias · Conversación directa de ingeniero a decisor
+        </p>
+      </div>
+
+      <aside class="lg:col-span-5" aria-label="Esquema conceptual: el nuevo cuello de botella en ingeniería">
+        <div class="arch-blueprint p-6 md:p-7">
+          <div class="flex items-center justify-between border-b border-ink/[0.14] pb-3.5 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-text">
+            <span>FIG. 01 // ARQUITECTURA DE TRANSICIÓN</span>
+            <span class="text-primary">ESTADO ACTUAL</span>
+          </div>
+
+          <div class="mt-5 space-y-2">
+            <div class="rounded-xl border border-ink/[0.14] bg-surface p-4">
+              <div class="flex items-center justify-between gap-2 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-muted">
+                <span>01 · Ejecución mecánica</span>
+                <span class="rounded border border-ink/[0.12] bg-paper px-2 py-0.5 text-text">Coste → 0</span>
+              </div>
+              <p class="mt-1.5 text-sm font-semibold text-text">Generación de código, agentes y prototipado</p>
+              <p class="mt-1 text-xs leading-5 text-prose">
+                Escribir sintaxis dejó de ser el cuello de botella. Sin supervisión, multiplica deuda técnica y superficie de fallo.
+              </p>
+            </div>
+
+            <div class="flex justify-center py-0.5" aria-hidden="true">
+              <svg width="24" height="26" viewBox="0 0 24 26" fill="none" class="text-primary">
+                <line x1="12" y1="0" x2="12" y2="20" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" />
+                <path d="M7.5 16.5L12 21.5L16.5 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <div class="rounded-xl border-2 border-primary bg-primary-soft p-4">
+              <div class="flex items-center justify-between gap-2 font-mono text-[0.7rem] font-bold uppercase tracking-[0.06em] text-primary-dark">
+                <span>02 · Gobierno y criterio</span>
+                <span>Donde actúo</span>
+              </div>
+              <p class="mt-1.5 text-sm font-bold text-text">Arquitectura, validación humana y contexto</p>
+              <ul class="mt-2.5 grid gap-1.5 text-xs leading-5 text-text">
+                <li class="flex items-baseline gap-2">
+                  <span class="font-mono font-bold text-primary">—</span>
+                  <span>Límites de dominio limpios e integración segura con legado</span>
+                </li>
+                <li class="flex items-baseline gap-2">
+                  <span class="font-mono font-bold text-primary">—</span>
+                  <span>Privacidad corporativa, guardarraíles y control de costes</span>
+                </li>
+                <li class="flex items-baseline gap-2">
+                  <span class="font-mono font-bold text-primary">—</span>
+                  <span>Equipos formados para auditar y pensar, no solo aceptar</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex justify-center py-0.5" aria-hidden="true">
+              <svg width="24" height="26" viewBox="0 0 24 26" fill="none" class="text-primary">
+                <line x1="12" y1="0" x2="12" y2="20" stroke="currentColor" stroke-width="1.5" />
+                <path d="M7.5 16.5L12 21.5L16.5 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <div class="rounded-xl border border-ink/[0.14] bg-surface p-4">
+              <div class="flex items-center justify-between gap-2 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-primary">
+                <span>03 · Producción sostenible</span>
+                <span>Objetivo real</span>
+              </div>
+              <p class="mt-1.5 text-sm font-semibold text-text">Sistemas mantenibles un viernes por la tarde</p>
+              <p class="mt-1 text-xs leading-5 text-prose">
+                Velocidad con trazabilidad, estándares compartidos y autonomía técnica duradera.
+              </p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <dl class="mt-14 grid gap-6 border-t border-ink/[0.1] pt-8 md:grid-cols-3">
+      {
+        credentials.map((item) => (
+          <div class="border-l-2 border-primary pl-4">
+            <dt class="display-type text-2xl font-extrabold tracking-tight text-text">{item.metric}</dt>
+            <dd class="mt-1 text-sm leading-6 text-muted">{item.detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
