@@ -2,6 +2,7 @@
 import "@fontsource-variable/literata";
 import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import HomeQuestRail from "@/components/sections/home/HomeQuestRail.astro";
 import HomeHero from "@/components/sections/home/HomeHero.astro";
 import HomeThesis from "@/components/sections/home/HomeThesis.astro";
 import HomePrinciples from "@/components/sections/home/HomePrinciples.astro";
@@ -39,6 +40,9 @@ const orderedProjects = [
     .filter((project): project is NonNullable<typeof project> => Boolean(project)),
   ...allProjects.filter((project) => !projectOrder.includes(project.data.slug))
 ];
+
+// Estado vital actual (conectado a src/content/now.md y al comando /ahora del bot de Telegram).
+const [nowEntry] = await getCollection("now");
 ---
 
 <BaseLayout
@@ -46,12 +50,13 @@ const orderedProjects = [
   title="Javi Llinares | Ingeniería de Software, Arquitectura e IA Aplicada · Plexus Tech"
   description="Ingeniero de software y analista en Plexus Tech. Modernización de sistemas legacy .NET/Azure, ingeniería de contexto con IA (agentes, MCP, RAG), arquitectura limpia y mentoría técnica."
 >
+  <HomeQuestRail />
   <HomeHero />
   <HomeThesis />
   <HomePrinciples />
   <HomeServices />
   <HomeProjects projects={orderedProjects} />
-  <HomeAbout />
+  <HomeAbout now={nowEntry} />
   <HomeEssays entries={selectedEssays} />
   <HomeContactCta />
 </BaseLayout>

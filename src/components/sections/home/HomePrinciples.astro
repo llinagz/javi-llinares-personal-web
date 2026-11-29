@@ -1,22 +1,28 @@
 ---
-const principles = [
+import PixelSprite from "@/components/ui/PixelSprite.astro";
+import type { SpriteName } from "@/lib/sprites";
+
+const principles: { number: string; title: string; subtitle: string; text: string; sprite: SpriteName }[] = [
   {
     number: "01",
     title: "Criterio antes que herramientas",
     subtitle: "Los modelos caducan; los fundamentos permanecen.",
-    text: "No me ato a la herramienta de moda de esta semana. Trabajo sobre principios que no envejecen: fronteras limpias de arquitectura, contratos explícitos, ingeniería de contexto, pruebas verificables y lectura crítica."
+    text: "No me ato a la herramienta de moda de esta semana. Trabajo sobre principios que no envejecen: fronteras limpias de arquitectura, contratos explícitos, ingeniería de contexto, pruebas verificables y lectura crítica.",
+    sprite: "scroll"
   },
   {
     number: "02",
     title: "Ingeniería en producción, no demos",
     subtitle: "Donde hay legado, datos sensibles y clientes reales.",
-    text: "En una demo con un proyecto vacío todo parece mágico. Mi enfoque parte de la realidad empresarial: bases de datos con quince años de decisiones encima, integraciones delicadas, requisitos de privacidad y despliegues que no pueden fallar."
+    text: "En una demo con un proyecto vacío todo parece mágico. Mi enfoque parte de la realidad empresarial: bases de datos con quince años de decisiones encima, integraciones delicadas, requisitos de privacidad y despliegues que no pueden fallar.",
+    sprite: "anvil"
   },
   {
     number: "03",
     title: "Las personas en el centro del cambio",
     subtitle: "Pedagogía y seguridad psicológica frente al ruido.",
-    text: "Imponer herramientas por decreto genera rechazo o complacencia ciega. En el día a día con compañeros y responsables técnicos busco escuchar dudas reales, compartir criterio y ayudar a que el equipo gane autonomía en lugar de dependencia."
+    text: "Imponer herramientas por decreto genera rechazo o complacencia ciega. En el día a día con compañeros y responsables técnicos busco escuchar dudas reales, compartir criterio y ayudar a que el equipo gane autonomía en lugar de dependencia.",
+    sprite: "compass"
   }
 ];
 
@@ -44,7 +50,7 @@ const comparisons = [
 ];
 ---
 
-<section id="enfoque" class="arch-band section">
+<section id="enfoque" data-codice-chapter="02" class="arch-band section">
   <div class="container">
     <div class="max-w-3xl">
       <p class="arch-kicker">02 — Mi enfoque</p>
@@ -56,10 +62,10 @@ const comparisons = [
     <div class="mt-12 grid gap-6 lg:grid-cols-3">
       {
         principles.map((item) => (
-          <article class="arch-card p-7 md:p-8">
-            <div class="flex items-center justify-between border-b border-ink/[0.09] pb-4">
+          <article class="codice-card codice-card--interactive p-7 md:p-8">
+            <div class="flex items-center justify-between border-b border-ink/[0.1] pb-4">
               <span class="font-mono text-xs font-bold text-primary">PRINCIPIO {item.number}</span>
-              <span class="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
+              <PixelSprite name={item.sprite} size="md" />
             </div>
             <h3 class="arch-serif mt-5 text-2xl font-medium leading-snug text-text">{item.title}</h3>
             <p class="mt-2 font-mono text-xs text-muted">{item.subtitle}</p>
@@ -69,30 +75,37 @@ const comparisons = [
       }
     </div>
 
-    <div class="arch-blueprint mt-14 p-6 md:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink/[0.1] pb-4">
-        <span class="font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary">
-          FIG. 02 // MATRIZ DE ADOPCIÓN EN INGENIERÍA
+    <div class="codice-sheet mt-14 p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink/[0.12] pb-4">
+        <span class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary">
+          <PixelSprite name="shield" size="sm" />
+          <span>FIG. 02 // MATRIZ DE ADOPCIÓN EN INGENIERÍA</span>
         </span>
         <span class="font-mono text-xs text-muted">De la inercia táctica a la arquitectura gobernada</span>
       </div>
 
-      <div class="mt-4 divide-y divide-ink/[0.09]">
+      <div class="mt-4 divide-y divide-ink/[0.1]">
         <div class="hidden pb-3 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-muted md:grid md:grid-cols-12 md:gap-6">
           <span class="md:col-span-3">Dimensión</span>
           <span class="md:col-span-4">Adopción sin criterio (Riesgo)</span>
-          <span class=" text-primary md:col-span-5">Adopción gobernada (Mi estándar)</span>
+          <span class="text-primary md:col-span-5">Adopción gobernada (Mi estándar)</span>
         </div>
 
         {
           comparisons.map((row) => (
-            <div class="grid gap-3 py-5 md:grid-cols-12 md:items-baseline md:gap-6">
-              <div class="font-semibold text-text md:col-span-3">{row.dimension}</div>
-              <div class="text-sm leading-6 text-muted md:col-span-4">
+            <div
+              data-matrix-row
+              class="codice-matrix-row grid gap-3 py-5 md:grid-cols-12 md:items-baseline md:gap-6"
+            >
+              <div class="flex items-center gap-2 font-semibold text-text md:col-span-3">
+                <span class="inline-block h-2 w-2 shrink-0 bg-primary" aria-hidden="true" />
+                <span>{row.dimension}</span>
+              </div>
+              <div class="codice-risk-cell text-sm leading-6 text-muted transition-opacity md:col-span-4">
                 <span class="mr-1.5 font-mono text-xs font-bold text-clay md:hidden">Sin control:</span>
                 {row.hype}
               </div>
-              <div class="rounded-lg bg-primary-soft px-3.5 py-2.5 text-sm leading-6 text-text md:col-span-5">
+              <div class="codice-governed-cell rounded border border-primary/25 bg-primary-soft px-3.5 py-2.5 text-sm leading-6 text-text transition-all md:col-span-5">
                 <span class="mr-1.5 font-mono text-xs font-bold text-primary md:hidden">Con criterio:</span>
                 {row.governed}
               </div>

@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import Badge from "@/components/ui/Badge.astro";
+import PixelSprite from "@/components/ui/PixelSprite.astro";
+import type { SpriteName } from "@/lib/sprites";
 import type { Project } from "@/lib/content";
 
 interface Props {
@@ -16,9 +18,17 @@ const architecturalAngles: Record<string, string> = {
   "luz-clara": "Traducción de reglas técnicas eléctricas a una interfaz cotidiana clara y comprensible.",
   atx: "Diseño de producto social centrado en experiencias reales fuera de la pantalla, lejos de métricas adictivas."
 };
+
+const projectSprites: Record<string, SpriteName> = {
+  noesis: "book",
+  "backlog-pixel": "gamepad",
+  "javi-llinares": "scroll",
+  "luz-clara": "lantern",
+  atx: "compass"
+};
 ---
 
-<section id="proyectos" class="arch-band section">
+<section id="proyectos" data-codice-chapter="04" class="arch-band section">
   <div class="container">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div class="max-w-3xl">
@@ -42,54 +52,66 @@ const architecturalAngles: Record<string, string> = {
 
     <div class="mt-12 grid gap-6 md:grid-cols-2">
       {
-        projects.slice(0, 4).map((project) => (
-          <a class="arch-card group flex flex-col justify-between overflow-hidden" href={`/projects/${project.data.slug}`}>
-            <div>
-              {project.data.image && (
-                <div class="overflow-hidden border-b border-ink/[0.08] bg-primary-soft">
-                  <Image
-                    class="h-52 w-full object-cover transition duration-300 group-hover:scale-[1.015]"
-                    src={project.data.image}
-                    alt={`Vista previa del proyecto ${project.data.name}`}
-                    widths={[440, 720]}
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                  />
-                </div>
-              )}
-
-              <div class="p-7">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <Badge tone="soft">{project.data.status}</Badge>
-                  <span class="font-mono text-xs text-muted">~/projects/{project.data.slug}</span>
-                </div>
-
-                <h3 class="arch-serif mt-4 text-2xl font-medium text-text transition-colors group-hover:text-primary">
-                  {project.data.name}
-                </h3>
-
-                <p class="mt-2.5 text-sm leading-6 text-prose">{project.data.description}</p>
-
-                {architecturalAngles[project.data.slug] && (
-                  <p class="mt-4 border-l-2 border-primary/40 pl-3.5 text-xs leading-5 text-muted">
-                    <strong class="font-mono uppercase tracking-[0.05em] text-primary">Enfoque: </strong>
-                    {architecturalAngles[project.data.slug]}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-ink/[0.08] bg-paper/[0.45] px-7 py-4">
-              <div class="flex flex-wrap gap-1.5">
-                {project.data.techStack.slice(0, 4).map((tech) => (
-                  <span class="rounded-md border border-ink/[0.1] bg-surface px-2.5 py-0.5 font-mono text-[0.7rem] text-muted">
-                    {tech}
+        projects.slice(0, 4).map((project, idx) => {
+          const sprite = projectSprites[project.data.slug] ?? "anvil";
+          return (
+            <a class="codice-card group flex flex-col justify-between overflow-hidden" href={`/projects/${project.data.slug}`}>
+              <div>
+                <div class="flex items-center justify-between border-b border-ink/[0.1] bg-paper/[0.6] px-5 py-2.5 font-mono text-[0.7rem]">
+                  <span class="inline-flex items-center gap-2 font-bold uppercase tracking-[0.08em] text-primary">
+                    <PixelSprite name={sprite} size="sm" />
+                    <span>ARTEFACTO #{String(idx + 1).padStart(2, "0")}</span>
                   </span>
-                ))}
+                  <span class="text-muted">~/projects/{project.data.slug}</span>
+                </div>
+
+                {project.data.image && (
+                  <div class="overflow-hidden border-b border-ink/[0.1] bg-primary-soft">
+                    <Image
+                      class="h-52 w-full object-cover transition duration-300 group-hover:scale-[1.015]"
+                      src={project.data.image}
+                      alt={`Vista previa del proyecto ${project.data.name}`}
+                      widths={[440, 720]}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                    />
+                  </div>
+                )}
+
+                <div class="p-7">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <Badge tone="soft">{project.data.status}</Badge>
+                  </div>
+
+                  <h3 class="arch-serif mt-4 text-2xl font-medium text-text transition-colors group-hover:text-primary">
+                    {project.data.name}
+                  </h3>
+
+                  <p class="mt-2.5 text-sm leading-6 text-prose">{project.data.description}</p>
+
+                  {architecturalAngles[project.data.slug] && (
+                    <p class="mt-4 border-l-2 border-primary/40 pl-3.5 text-xs leading-5 text-muted">
+                      <strong class="font-mono uppercase tracking-[0.05em] text-primary">Enfoque: </strong>
+                      {architecturalAngles[project.data.slug]}
+                    </p>
+                  )}
+                </div>
               </div>
-              <span class="font-mono text-xs font-bold text-primary">Ficha técnica →</span>
-            </div>
-          </a>
-        ))
+
+              <div class="flex flex-wrap items-center justify-between gap-3 border-t border-ink/[0.1] bg-paper/[0.5] px-7 py-4">
+                <div class="flex flex-wrap gap-1.5">
+                  {project.data.techStack.slice(0, 4).map((tech) => (
+                    <span class="rounded-sm border border-ink/[0.12] bg-surface px-2.5 py-0.5 font-mono text-[0.7rem] text-muted">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <span class="font-mono text-xs font-bold text-primary transition-transform group-hover:translate-x-0.5">
+                  Ficha técnica →
+                </span>
+              </div>
+            </a>
+          );
+        })
       }
     </div>
   </div>
