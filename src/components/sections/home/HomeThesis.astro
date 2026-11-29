@@ -17,21 +17,21 @@ const tensions = [
   }
 ];
 
-const profiles = [
+const contexts = [
   {
-    role: "CTOs, Engineering Managers y Tech Leads",
-    pain: "Unos perfiles rechazan la IA por desconfianza y otros abren pull requests inmanejables que rompen estándares de calidad.",
-    need: "Un igual técnico con horas de vuelo en producción que implante buenas prácticas reales: arquitectura desacoplada, RAG fiable, guardarraíles para agentes, revisión de outputs y control de costes."
+    role: "Equipos de desarrollo y revisión de código",
+    pain: "Unos perfiles rechazan la IA por desconfianza y otros abren pull requests inmanejables que degradan la arquitectura y los estándares.",
+    approach: "Aplicar criterio práctico en el repositorio: arquitectura desacoplada, flujos gobernados con agentes y MCP, revisión rigurosa de outputs y estándares compartidos."
   },
   {
-    role: "CEOs, Fundadores y Dirección de Pymes",
-    pain: "Saturación de ruido comercial, miedo a fugas de datos confidenciales y recelo ante proveedores que solo buscan vender desarrollos cerrados y caros.",
-    need: "Un traductor honesto y asesor independiente (CTO fraccional de criterio) que ponga orden, separe dónde hay retorno real y evite inversiones estériles."
+    role: "Interlocución con negocio y decisiones técnicas",
+    pain: "Saturación de ruido comercial alrededor de la IA, dudas legítimas sobre privacidad de datos y presión por adoptar herramientas sin medir retorno ni mantenimiento.",
+    approach: "Actuar como puente honesto entre negocio e ingeniería: aterrizar requisitos, estimar con realismo y separar dónde hay valor real de lo que es puro humo."
   },
   {
-    role: "Talento, Formación y Consultoras IT",
-    pain: "Los talleres genéricos de prompts ya no sirven y desconectan a los ingenieros con experiencia en los primeros quince minutos.",
-    need: "Un formador con solvencia técnica demostrable y capacidad pedagógica para aterrizar la IA en repositorios reales, código heredado y flujos de equipo."
+    role: "Mentoría, onboarding y cultura de equipo",
+    pain: "Las charlas genéricas de prompts desconectan a los ingenieros en quince minutos y no resuelven los problemas de un sistema con años de historia.",
+    approach: "Acompañar a compañeros sobre repositorios reales: refactorización asistida de código heredado, testing defensivo y documentación viva."
   }
 ];
 ---
@@ -68,24 +68,24 @@ const profiles = [
     <div class="mt-16 border-t border-ink/[0.1] pt-12">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <h3 class="font-mono text-xs font-bold uppercase tracking-[0.09em] text-primary">
-          ¿Dónde se nota hoy esta fricción?
+          ¿Dónde aplico este criterio en el día a día?
         </h3>
-        <span class="font-mono text-xs text-muted">Tres realidades habituales en equipos y dirección</span>
+        <span class="font-mono text-xs text-muted">Tres fricciones reales en equipos de consultoría y producto</span>
       </div>
 
       <div class="mt-6 grid gap-5 lg:grid-cols-3">
         {
-          profiles.map((profile) => (
+          contexts.map((item) => (
             <article class="rounded-2xl border border-ink/[0.1] bg-paper/[0.65] p-6">
-              <h4 class="text-base font-bold text-text">{profile.role}</h4>
+              <h4 class="text-base font-bold text-text">{item.role}</h4>
               <div class="mt-4 space-y-3 border-t border-ink/[0.08] pt-4 text-sm leading-6">
                 <p class="text-muted">
-                  <strong class="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-clay">El síntoma: </strong>
-                  {profile.pain}
+                  <strong class="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-clay">El reto: </strong>
+                  {item.pain}
                 </p>
                 <p class="text-prose">
-                  <strong class="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-primary">Lo que aporto: </strong>
-                  {profile.need}
+                  <strong class="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-primary">Cómo lo abordo: </strong>
+                  {item.approach}
                 </p>
               </div>
             </article>

@@ -1,10 +1,10 @@
 ---
 import Button from "@/components/ui/Button.astro";
 
-const guarantees = [
-  "Respuesta personal en menos de 48 horas laborables.",
-  "Conversación de diagnóstico honesta, sin guion comercial ni presión.",
-  "Si lo que necesitáis no encaja con mi perfil, os lo diré en la primera llamada."
+const notes = [
+  "Trabajo actualmente en Plexus Tech (Vigo) en ingeniería .NET, Azure e IA aplicada.",
+  "No ofrezco servicios freelance, pero siempre estoy abierto a buenas conversaciones técnicas.",
+  "Encantado de conectar con otros ingenieros, tech leads y equipos de talento tecnológico."
 ];
 ---
 
@@ -12,19 +12,19 @@ const guarantees = [
   <div class="container relative">
     <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-7">
-        <p class="terminal-label">07 — Conversación inicial</p>
+        <p class="terminal-label">07 — Contacto y conversación</p>
         <h2 class="arch-section-title mt-4 text-paper">
-          Hablemos con calma sobre el momento técnico en el que está vuestro equipo.
+          Si te apetece intercambiar ideas o conocer mejor mi perfil, hablemos.
         </h2>
         <p class="mt-6 max-w-2xl text-lg leading-8 text-terminal-text/[0.78]">
-          Tanto si queréis formar a vuestro equipo de ingeniería con criterio real, ordenar cómo se está usando la IA
-          en vuestros repositorios o contar con una mirada de arquitectura independiente antes de invertir, el primer
-          paso es una conversación sencilla.
+          Actualmente formo parte del equipo de ingeniería de Plexus Tech, donde aplico todo esto en el día a día.
+          Aunque no presto servicios externos, siempre disfruto charlando sobre arquitectura, sistemas legacy,
+          adopción pragmática de IA en equipos o proyectos técnicos con sentido.
         </p>
 
         <ul class="mt-8 space-y-2.5 text-sm text-terminal-text/[0.74]">
           {
-            guarantees.map((item) => (
+            notes.map((item) => (
               <li class="flex items-baseline gap-3">
                 <span class="font-mono text-xs font-bold text-clay-light">✓</span>
                 <span>{item}</span>
@@ -40,25 +40,31 @@ const guarantees = [
             Contacto directo
           </p>
           <h3 class="arch-serif mt-3 text-2xl font-medium leading-snug text-text">
-            Agendar una charla de diagnóstico
+            Conectar o escribirme
           </h3>
           <p class="mt-3 text-sm leading-6 text-muted">
-            Escríbeme dos párrafos contándome quiénes sois, qué os preocupa hoy y qué os gustaría desbloquear.
-            Coordinamos una videollamada de 30 minutos o te respondo por escrito.
+            Si eres recruiter, tech lead o simplemente te ha resonado algo de lo que lees aquí, puedes escribirme
+            un correo o echar un vistazo a mi trayectoria en LinkedIn, GitHub o Manfred.
           </p>
 
           <div class="mt-7 grid gap-3">
-            <Button href="mailto:hola@javierllinares.eu?subject=Charla%20de%20diagn%C3%B3stico%20%E2%80%94%20IA%20y%20Arquitectura">
+            <Button href="mailto:hola@javierllinares.eu?subject=Hola%20Javi%20%E2%80%94%20Contacto%20desde%20la%20web">
               Escribir a hola@javierllinares.eu
             </Button>
             <Button href="https://www.linkedin.com/in/javierllinaresbarral" variant="secondary" external>
-              Conectar y escribir por LinkedIn ↗
+              Ver perfil en LinkedIn ↗
             </Button>
           </div>
 
           <div class="mt-6 border-t border-ink/[0.1] pt-4 font-mono text-xs text-muted">
-            <p>hola@javierllinares.eu</p>
-            <p class="mt-1">Vigo, Galicia · Remoto y presencial en España</p>
+            <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <a class="underline decoration-ink/25 underline-offset-4 hover:text-primary" href="https://github.com/llinagz" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <span>·</span>
+              <a class="underline decoration-ink/25 underline-offset-4 hover:text-primary" href="https://www.getmanfred.com/perfil/javi-llinares" target="_blank" rel="noopener noreferrer">Manfred ↗</a>
+              <span>·</span>
+              <span>hola@javierllinares.eu</span>
+            </p>
+            <p class="mt-1.5">Vigo, Galicia · Plexus Tech</p>
           </div>
         </div>
       </div>
