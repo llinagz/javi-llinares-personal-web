@@ -7,7 +7,7 @@ import type { SpriteName } from "@/lib/sprites";
 import { sortByDateDesc } from "@/lib/content";
 
 const allProjects = sortByDateDesc(await getCollection("projects"));
-const projectOrder = ["noesis", "backlog-pixel", "javi-llinares", "luz-clara", "atx"];
+const projectOrder = ["noesis", "backlog-pixel", "arcade-vault", "javi-llinares", "luz-clara", "atx"];
 const projects = [
   ...projectOrder
     .map((slug) => allProjects.find((project) => project.data.slug === slug))
@@ -18,6 +18,7 @@ const projects = [
 const projectSprites: Record<string, SpriteName> = {
   noesis: "book",
   "backlog-pixel": "gamepad",
+  "arcade-vault": "gamepad",
   "javi-llinares": "scroll",
   "luz-clara": "lantern",
   atx: "compass"

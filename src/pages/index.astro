@@ -32,7 +32,7 @@ const selectedEssays = [
 
 // Proyectos: priorizamos los que reflejan exploración con LLMs, arquitectura local-first y automatización propia.
 const allProjects = sortByDateDesc(await getCollection("projects"));
-const projectOrder = ["noesis", "backlog-pixel", "javi-llinares", "luz-clara", "atx"];
+const projectOrder = ["noesis", "backlog-pixel", "javi-llinares", "luz-clara", "arcade-vault", "atx"];
 const orderedProjects = [
   ...projectOrder
     .map((slug) => allProjects.find((project) => project.data.slug === slug))
