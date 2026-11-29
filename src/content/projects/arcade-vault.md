@@ -4,7 +4,7 @@ slug: "arcade-vault"
 description: "Salón recreativo web con clásicos arcade en Canvas 2D y rankings en vivo, construido mediante especificaciones y subagentes especializados."
 longDescription: "Arcade Vault recupera el pulso directo de los recreativos clásicos en el navegador mientras sirve de banco de pruebas para diseñar software guiado por especificaciones y agentes con contexto acotado."
 image: "../../assets/images/projects/arcade-vault.png"
-perostatus: "En desarrollo"
+status: "En desarrollo"
 techStack: ["Next.js", "TypeScript", "Canvas 2D", "Supabase", "Spec-Driven"]
 featured: true
 links:
