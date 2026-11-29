@@ -1,21 +1,34 @@
 ---
 import { getCollection, render } from "astro:content";
 import GardenEntryLayout from "@/layouts/GardenEntryLayout.astro";
-import { isPublished } from "@/lib/content";
+import { isPublished, sortByTendedDesc } from "@/lib/content";
 
 export async function getStaticPaths() {
-  const entries = await getCollection("jardin", isPublished);
+  const entries = sortByTendedDesc(await getCollection("jardin", isPublished));
 
-  return entries.map((entry) => ({
-    params: { slug: entry.data.slug },
-    props: { entry }
-  }));
+  return entries.map((entry) => {
+    const currentTopics = new Set(entry.data.topics.map((t) => t.toLowerCase()));
+    const relatedEntries = entries
+      .filter((candidate) => candidate.id !== entry.id)
+      .map((candidate) => ({
+        entry: candidate,
+        shared: candidate.data.topics.filter((t) => currentTopics.has(t.toLowerCase())).length
+      }))
+      .sort((a, b) => b.shared - a.shared)
+      .slice(0, 3)
+      .map(({ entry: related }) => related);
+
+    return {
+      params: { slug: entry.data.slug },
+      props: { entry, relatedEntries }
+    };
+  });
 }
 
-const { entry } = Astro.props;
+const { entry, relatedEntries } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<GardenEntryLayout entry={entry}>
+<GardenEntryLayout entry={entry} relatedEntries={relatedEntries}>
   <Content />
 </GardenEntryLayout>

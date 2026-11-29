@@ -1,105 +1,312 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Badge from "@/components/ui/Badge.astro";
+import PixelSprite from "@/components/ui/PixelSprite.astro";
+import type { SpriteName } from "@/lib/sprites";
 import {
   excerpt,
   formatDate,
   gardenStages,
   gardenTypes,
+  lastTended,
   readingTime,
   topicSlug,
-  type GardenEntry
+  type GardenEntry,
+  type GardenStage
 } from "@/lib/content";
 
 interface Props {
   entry: GardenEntry;
+  relatedEntries?: GardenEntry[];
 }
 
-const { entry } = Astro.props;
+const { entry, relatedEntries = [] } = Astro.props;
 const { data } = entry;
 const stage = gardenStages[data.stage];
 const summary = excerpt(entry);
 const watered = data.updated && data.updated.getTime() !== data.created.getTime() ? data.updated : undefined;
+const readDuration = readingTime(entry.body);
+
+const stageSprites: Record<GardenStage, SpriteName> = {
+  semilla: "seed",
+  creciendo: "sprout",
+  perenne: "tree"
+};
+
+const stageNotes: Record<GardenStage, string> = {
+  semilla: "Apunte inicial recién plantado: una idea en abierto a la que iré dando forma.",
+  creciendo: "Nota en crecimiento activo: la reviso y amplío conforme aprendo más sobre el tema.",
+  perenne: "Ensayo asentado: revisado con calma para que aguante bien el paso del tiempo."
+};
+
+const currentSprite = stageSprites[data.stage];
 ---
 
-<BaseLayout surface="paper" title={`${data.title} | Javi Llinares`} description={summary} image={data.image} type="article">
-  <article class="reading-page pb-24 pt-28 md:pt-36">
-    <div class="container">
-      <div class="reading-shell">
-        <header>
-          <a class="font-mono text-sm font-bold text-primary transition-colors hover:text-primary-dark" href="/jardin">← Jardín</a>
-          <div class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
-            <Badge tone="soft">{gardenTypes[data.type]}</Badge>
-            <Badge>{stage.icon} {stage.label}</Badge>
-            <span class="font-mono text-sm text-muted">{formatDate(data.created)}</span>
-            {
-              watered && (
-                <>
-                  <span class="font-mono text-sm text-muted" aria-hidden="true">/</span>
-                  <span class="font-mono text-sm text-muted">regado el {formatDate(watered)}</span>
-                </>
-              )
-            }
-            <span class="font-mono text-sm text-muted" aria-hidden="true">/</span>
-            <span class="font-mono text-sm text-muted">{readingTime(entry.body)}</span>
+<BaseLayout
+  surface="paper"
+  title={`${data.title} | Jardín | Javi Llinares`}
+  description={summary}
+  image={data.image}
+  type="article"
+>
+  <article class="reading-page">
+    <!-- CABECERA EDITORIAL ESTILO CÓDICE -->
+    <header class="arch-band arch-grid-whisper pb-12 pt-28 md:pb-16 md:pt-36">
+      <div class="container relative">
+        <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink/[0.12] pb-4 font-mono text-xs text-muted">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a
+              class="inline-flex items-center gap-1.5 font-bold text-primary transition hover:-translate-x-0.5 hover:text-primary-dark"
+              href="/jardin"
+            >
+              <span>← Jardín digital</span>
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              class="uppercase tracking-[0.06em] transition hover:text-primary"
+              href={`/jardin/tipo/${data.type}`}
+            >
+              {gardenTypes[data.type]}
+            </a>
           </div>
-          <h1 class="reading-title mt-6 text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
-            {data.title}
-          </h1>
-          {data.description && <p class="reading-title mt-6 text-xl leading-8 text-prose">{data.description}</p>}
-          {
-            data.work && (
-              <dl class="mt-8 grid max-w-xl gap-1 rounded-2xl border border-border bg-surface p-5 font-mono text-sm text-prose">
-                <div class="flex gap-3">
-                  <dt class="text-muted">obra</dt>
-                  <dd>{data.work.title}</dd>
-                </div>
-                <div class="flex gap-3">
-                  <dt class="text-muted">{data.work.kind === "libro" ? "autor" : "estudio"}</dt>
-                  <dd>{data.work.creator}</dd>
-                </div>
-                <div class="flex gap-3">
-                  <dt class="text-muted">formato</dt>
-                  <dd>
-                    {data.work.kind}
-                    {data.work.platform && ` · ${data.work.platform}`}
-                    {data.work.year && ` · ${data.work.year}`}
-                  </dd>
-                </div>
-              </dl>
-            )
-          }
-          {
-            data.image && (
-              <Image
-                class="mt-10 h-auto w-full rounded-2xl border border-border"
-                src={data.image}
-                alt={`Imagen editorial de ${data.title}`}
-                widths={[640, 960, 1280]}
-                sizes="(min-width: 1024px) 936px, 100vw"
-                loading="eager"
-              />
-            )
-          }
-        </header>
 
-        <div class="reading-column mt-12">
-          <slot />
+          <span class="inline-flex items-center gap-2 font-semibold text-primary">
+            <PixelSprite name={currentSprite} size="sm" />
+            <span>[{stage.label.toUpperCase()} · {readDuration.toUpperCase()}]</span>
+          </span>
         </div>
 
-        {
-          data.topics.length > 0 && (
-            <ul class="mt-12 flex flex-wrap gap-2 border-t border-border pt-6" aria-label="Temas">
-              {data.topics.map((topic) => (
-                <li>
-                  <Badge href={topicSlug(topic) ? `/temas/${topicSlug(topic)}` : undefined}>{topic}</Badge>
-                </li>
-              ))}
-            </ul>
-          )
-        }
+        <div class="reading-shell">
+          <div class="max-w-[680px]" data-reveal style="--reveal-index:0">
+            <p class="arch-kicker">
+              {gardenTypes[data.type]} · Plantado el {formatDate(data.created)}
+            </p>
+
+            <h1 class="arch-hero-title mt-4 text-text">
+              {data.title}
+            </h1>
+
+            {
+              data.description && (
+                <p class="arch-serif mt-5 text-xl leading-8 text-prose md:text-2xl md:leading-9">
+                  {data.description}
+                </p>
+              )
+            }
+
+            <!-- Tira táctica de metadatos de cultivo -->
+            <div class="mt-7 flex flex-wrap items-center gap-2.5 border-t border-ink/[0.1] pt-5 font-mono text-xs text-muted">
+              <span class="codice-badge">
+                <PixelSprite name={currentSprite} size="sm" />
+                <span>{stage.label}</span>
+              </span>
+
+              <span class="rounded border border-ink/[0.12] bg-surface px-2.5 py-1">
+                Lectura: {readDuration}
+              </span>
+
+              {
+                watered && (
+                  <span class="rounded border border-primary/25 bg-primary-soft px-2.5 py-1 text-primary-dark">
+                    Regado el {formatDate(watered)}
+                  </span>
+                )
+              }
+            </div>
+
+            {
+              data.work && (
+                <div class="codice-sheet mt-8 p-5">
+                  <div class="flex items-center justify-between border-b border-ink/[0.12] pb-3 font-mono text-[0.7rem] font-bold uppercase tracking-[0.08em] text-primary">
+                    <span class="inline-flex items-center gap-2">
+                      <PixelSprite name={data.work.kind === "libro" ? "book" : "gamepad"} size="sm" />
+                      <span>FICHA DE LA OBRA // ANÁLISIS</span>
+                    </span>
+                    <span class="codice-badge">{data.work.kind}</span>
+                  </div>
+
+                  <dl class="mt-3.5 grid gap-2.5 text-sm sm:grid-cols-3">
+                    <div>
+                      <dt class="font-mono text-[0.68rem] font-bold uppercase tracking-[0.07em] text-muted">Obra</dt>
+                      <dd class="arch-serif mt-0.5 font-medium text-text">{data.work.title}</dd>
+                    </div>
+                    <div>
+                      <dt class="font-mono text-[0.68rem] font-bold uppercase tracking-[0.07em] text-muted">
+                        {data.work.kind === "libro" ? "Autoría" : "Estudio"}
+                      </dt>
+                      <dd class="mt-0.5 text-text">{data.work.creator}</dd>
+                    </div>
+                    <div>
+                      <dt class="font-mono text-[0.68rem] font-bold uppercase tracking-[0.07em] text-muted">Edición</dt>
+                      <dd class="mt-0.5 font-mono text-xs text-prose">
+                        {[data.work.platform, data.work.year].filter(Boolean).join(" · ") || data.work.kind}
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              )
+            }
+
+            {
+              data.image && (
+                <figure class="codice-card mt-9 overflow-hidden p-2.5 md:p-3.5">
+                  <div class="overflow-hidden rounded-sm border border-ink/[0.12] bg-paper">
+                    <Image
+                      class="h-auto w-full object-cover"
+                      src={data.image}
+                      alt={`Ilustración editorial de ${data.title}`}
+                      widths={[640, 960, 1280]}
+                      sizes="(min-width: 1024px) 680px, 100vw"
+                      loading="eager"
+                    />
+                  </div>
+                </figure>
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CUERPO DE LECTURA Y NOTAS AL MARGEN -->
+    <div class="arch-band--warm py-12 md:py-16">
+      <div class="container">
+        <div class="reading-shell">
+          <div class="reading-column">
+            <slot />
+          </div>
+
+          <!-- COLOFÓN Y REGISTRO DE CUIDADO DE LA NOTA -->
+          <footer class="mt-14 max-w-[680px]">
+            <div class="codice-sheet p-5 md:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-ink/[0.12] pb-3.5 font-mono text-xs">
+                <span class="inline-flex items-center gap-2 font-bold uppercase tracking-[0.08em] text-primary">
+                  <PixelSprite name={currentSprite} size="sm" />
+                  <span>REGISTRO DE CULTIVO // {stage.label.toUpperCase()}</span>
+                </span>
+                <a
+                  href="/rss.xml"
+                  class="font-semibold text-muted underline decoration-ink/[0.25] underline-offset-4 transition hover:text-primary"
+                >
+                  Suscribirse vía RSS ↗
+                </a>
+              </div>
+
+              <p class="mt-3.5 text-sm leading-6 text-prose">
+                {stageNotes[data.stage]}
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-xs text-muted">
+                <span>Plantado: {formatDate(data.created)}</span>
+                {watered && <span>Último riego: {formatDate(watered)}</span>}
+              </div>
+
+              {
+                data.topics.length > 0 && (
+                  <div class="mt-5 border-t border-ink/[0.1] pt-4">
+                    <p class="font-mono text-[0.68rem] font-bold uppercase tracking-[0.08em] text-muted">
+                      Hilos conectados
+                    </p>
+                    <ul class="mt-2.5 flex flex-wrap gap-2" aria-label="Temas">
+                      {data.topics.map((topic) => {
+                        const slug = topicSlug(topic);
+                        return (
+                          <li>
+                            {slug ? (
+                              <a
+                                href={`/temas/${slug}`}
+                                class="codice-badge transition hover:border-primary hover:bg-primary hover:text-white"
+                              >
+                                #{topic}
+                              </a>
+                            ) : (
+                              <span class="codice-badge">#{topic}</span>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )
+              }
+
+              <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-ink/[0.1] pt-4 text-xs text-muted">
+                <span>Escrito por <strong class="font-semibold text-text">Javi Llinares</strong> desde Galicia.</span>
+                <a
+                  href={`mailto:hola@javierllinares.eu?subject=${encodeURIComponent(`Sobre «${data.title}»`)}`}
+                  class="font-mono font-bold text-primary underline decoration-primary/35 underline-offset-4 transition hover:text-primary-dark"
+                >
+                  Responder por correo ✉
+                </a>
+              </div>
+            </div>
+          </footer>
+        </div>
       </div>
     </div>
   </article>
+
+  <!-- SEGUIR PASEANDO POR EL JARDÍN -->
+  {
+    relatedEntries.length > 0 && (
+      <aside class="arch-band py-14 md:py-20" aria-labelledby="seguir-leyendo-heading">
+        <div class="container">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="arch-kicker">Seguir leyendo</p>
+              <h2 id="seguir-leyendo-heading" class="arch-section-title mt-3 text-text">
+                Otras notas de este jardín.
+              </h2>
+            </div>
+
+            <a
+              class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary transition hover:translate-x-0.5"
+              href="/jardin"
+            >
+              <span>Explorar todo el jardín →</span>
+            </a>
+          </div>
+
+          <div class="mt-10 grid gap-6 md:grid-cols-3">
+            {relatedEntries.map((related) => {
+              const relStage = gardenStages[related.data.stage];
+              const relSprite = stageSprites[related.data.stage];
+              return (
+                <a
+                  class="codice-card group flex flex-col justify-between overflow-hidden"
+                  href={`/jardin/${related.data.slug}`}
+                >
+                  <div>
+                    <div class="flex items-center justify-between border-b border-ink/[0.1] bg-paper/[0.6] px-5 py-2.5 font-mono text-[0.7rem]">
+                      <span class="font-bold uppercase tracking-[0.08em] text-primary">
+                        {gardenTypes[related.data.type]}
+                      </span>
+                      <span class="inline-flex items-center gap-1.5 rounded-sm border border-primary/20 bg-primary-soft px-2 py-0.5 font-semibold text-primary-dark">
+                        <PixelSprite name={relSprite} size="sm" />
+                        <span>{relStage.label}</span>
+                      </span>
+                    </div>
+
+                    <div class="p-6">
+                      <h3 class="arch-serif text-xl font-medium leading-snug text-text transition-colors group-hover:text-primary">
+                        {related.data.title}
+                      </h3>
+                      <p class="mt-2.5 text-sm leading-6 text-muted">{excerpt(related, 130)}</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between border-t border-ink/[0.1] bg-paper/[0.5] px-6 py-3.5 font-mono text-xs text-muted">
+                    <span>{formatDate(lastTended(related))} · {readingTime(related.body)}</span>
+                    <span class="font-bold text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+                      →
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </aside>
+    )
+  }
 </BaseLayout>
