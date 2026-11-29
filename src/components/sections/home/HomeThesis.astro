@@ -1,0 +1,116 @@
+---
+import PixelSprite from "@/components/ui/PixelSprite.astro";
+import type { SpriteName } from "@/lib/sprites";
+
+const tensions: { index: string; title: string; text: string; sprite: SpriteName }[] = [
+  {
+    index: "01",
+    title: "La ejecución mecánica tiende a coste cero",
+    text: "Generar código o levantar un prototipo funcional ya no diferencia a nadie. El verdadero cuello de botella se ha desplazado hacia el diseño arquitectónico, la validación de resultados, la seguridad y el criterio de negocio.",
+    sprite: "lantern"
+  },
+  {
+    index: "02",
+    title: "La trampa de la velocidad sin control",
+    text: "Muchos equipos están inyectando código generado sin supervisión (AI slop) en sistemas críticos. Lo que hoy parece velocidad mañana se convierte en vulnerabilidades silenciosas, acoplamiento rígido y facturas de nube disparadas.",
+    sprite: "shield"
+  },
+  {
+    index: "03",
+    title: "Las licencias no transforman organizaciones",
+    text: "Las herramientas cambian cada mes; las personas tienen dudas legítimas, inercias y curvas de aprendizaje. El retorno real no está en pagar suscripciones, sino en formar y acompañar al equipo para trabajar con rigor.",
+    sprite: "compass"
+  }
+];
+
+const contexts = [
+  {
+    code: "01",
+    role: "Equipos de desarrollo y revisión de código",
+    pain: "Unos perfiles rechazan la IA por desconfianza y otros abren pull requests inmanejables que degradan la arquitectura y los estándares.",
+    approach: "Aplicar criterio práctico en el repositorio: arquitectura desacoplada, flujos gobernados con agentes y MCP, revisión rigurosa de outputs y estándares compartidos."
+  },
+  {
+    code: "02",
+    role: "Interlocución con negocio y decisiones técnicas",
+    pain: "Saturación de ruido comercial alrededor de la IA, dudas legítimas sobre privacidad de datos y presión por adoptar herramientas sin medir retorno ni mantenimiento.",
+    approach: "Actuar como puente honesto entre negocio e ingeniería: aterrizar requisitos, estimar con realismo y separar dónde hay valor real de lo que es puro humo."
+  },
+  {
+    code: "03",
+    role: "Mentoría, onboarding y cultura de equipo",
+    pain: "Las charlas genéricas de prompts desconectan a los ingenieros en quince minutos y no resuelven los problemas de un sistema con años de historia.",
+    approach: "Acompañar a compañeros sobre repositorios reales: refactorización asistida de código heredado, testing defensivo y documentación viva."
+  }
+];
+---
+
+<section id="contexto" data-codice-chapter="01" class="arch-band--warm section">
+  <div class="container">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <p class="arch-kicker">01 — Por qué ahora</p>
+        <h2 class="arch-section-title mt-4 text-text">
+          Generar código rápido dejó de ser difícil. Mantener un sistema vivo sin perder el control es más exigente que nunca.
+        </h2>
+      </div>
+      <p class="text-base leading-7 text-prose lg:col-span-5">
+        La mayoría de organizaciones no tienen un problema de acceso a modelos: tienen un problema de
+        <strong class="font-semibold text-text">gobierno técnico y acompañamiento humano</strong>. Acelerar sin dirección solo lleva antes al bloqueo.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-3">
+      {
+        tensions.map((item) => (
+          <article class="codice-card codice-card--interactive flex flex-col justify-between p-7">
+            <div>
+              <div class="flex items-center justify-between border-b border-ink/[0.1] pb-3.5">
+                <span class="font-mono text-xs font-bold tracking-[0.08em] text-primary">TESIS // {item.index}</span>
+                <PixelSprite name={item.sprite} size="md" />
+              </div>
+              <h3 class="arch-serif mt-4 text-xl font-medium leading-snug text-text">{item.title}</h3>
+              <p class="mt-3.5 text-sm leading-6 text-muted">{item.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-16 border-t border-ink/[0.12] pt-12">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <h3 class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.09em] text-primary">
+          <PixelSprite name="scroll" size="sm" />
+          <span>¿Dónde aplico este criterio en el día a día?</span>
+        </h3>
+        <span class="font-mono text-xs text-muted">Tres fricciones reales en equipos de consultoría y producto</span>
+      </div>
+
+      <div class="mt-6 grid gap-5 lg:grid-cols-3">
+        {
+          contexts.map((item) => (
+            <article class="codice-card bg-paper/[0.72] p-6">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[0.68rem] font-bold uppercase tracking-[0.08em] text-primary">
+                  REGISTRO // {item.code}
+                </span>
+                <span class="inline-block h-2 w-2 bg-primary" aria-hidden="true" />
+              </div>
+              <h4 class="mt-2.5 text-base font-bold text-text">{item.role}</h4>
+              <div class="mt-4 space-y-3 border-t border-ink/[0.1] pt-4 text-sm leading-6">
+                <p class="text-muted">
+                  <strong class="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-clay">El reto: </strong>
+                  {item.pain}
+                </p>
+                <p class="text-prose">
+                  <strong class="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-primary">Cómo lo abordo: </strong>
+                  {item.approach}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,123 @@
+---
+import PixelSprite from "@/components/ui/PixelSprite.astro";
+
+const notes = [
+  "Trabajo actualmente en Plexus Tech (Vigo) en ingeniería .NET, Azure e IA aplicada.",
+  "En paralelo, ofrezco servicios de diseño y creación de webs para profesionales, pymes y proyectos personales.",
+  "Encantado de conectar con ingenieros, equipos técnicos o personas que necesiten dar forma a su web."
+];
+---
+
+<section id="contacto" data-codice-chapter="07" class="arch-cta-band py-20 md:py-28">
+  <div class="container relative">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-7">
+        <p class="terminal-label">07 — Contacto y conversación</p>
+        <h2 class="arch-section-title mt-4 text-paper">
+          Si quieres conversar sobre ingeniería o necesitas crear tu web, hablemos.
+        </h2>
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-terminal-text/[0.78]">
+          Actualmente formo parte del equipo de ingeniería de Plexus Tech, labor que compagino con un cupo cuidado de
+          proyectos de diseño y desarrollo web a medida. Tanto si buscas intercambiar ideas técnicas sobre arquitectura e IA
+          como si necesitas una web clara, rápida y con personalidad, escríbeme.
+        </p>
+
+        <ul class="mt-8 space-y-2.5 text-sm text-terminal-text/[0.74]">
+          {
+            notes.map((item) => (
+              <li class="flex items-baseline gap-3">
+                <span class="font-mono text-xs font-bold text-clay-light">▪</span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="codice-dialog p-6 md:p-8">
+          <!-- Cabecera estilo punto de encuentro / hoguera JRPG -->
+          <div class="flex items-center gap-4 border-b border-paper/[0.16] pb-5">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded border border-clay-light/40 bg-terminal">
+              <PixelSprite name="bonfire" size="xl" />
+            </div>
+            <div>
+              <p class="font-mono text-[0.7rem] font-bold uppercase tracking-[0.09em] text-clay-light">
+                ★ Punto de encuentro · Partida guardada
+              </p>
+              <h3 class="arch-serif mt-1 text-2xl font-medium leading-snug text-paper">
+                Conectar o escribirme
+              </h3>
+            </div>
+          </div>
+
+          <p class="mt-4 text-sm leading-6 text-terminal-text/[0.78]">
+            Si necesitas una página web para tu proyecto, o si eres recruiter, tech lead o compañero de oficio y te apetece conectar, elige tu camino:
+          </p>
+
+          <div class="mt-6 grid gap-3 font-mono text-xs">
+            <a
+              href="/servicios/diseno-web/"
+              class="codice-choice flex items-center justify-between rounded border border-clay-light/50 bg-paper/[0.1] px-4 py-3.5 font-bold text-paper transition hover:border-clay-light hover:bg-paper/[0.16]"
+            >
+              <span class="inline-flex items-center gap-2.5">
+                <span class="codice-choice__arrow inline-block text-clay-light" aria-hidden="true">▶</span>
+                <span>¿Necesitas una web? Ver servicio de diseño web</span>
+              </span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <a
+              href="mailto:hola@javierllinares.eu?subject=Hola%20Javi%20%E2%80%94%20Contacto%20desde%20la%20web"
+              class="codice-choice flex items-center justify-between rounded border border-paper/30 bg-primary px-4 py-3.5 font-bold text-paper transition hover:bg-primary-dark"
+            >
+              <span class="inline-flex items-center gap-2.5">
+                <span class="codice-choice__arrow inline-block text-clay-light" aria-hidden="true">▶</span>
+                <span>Escribir a hola@javierllinares.eu</span>
+              </span>
+              <span aria-hidden="true">✉</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/javierllinaresbarral"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="codice-choice flex items-center justify-between rounded border border-paper/20 bg-paper/[0.06] px-4 py-3.5 font-semibold text-terminal-text transition hover:border-paper/40 hover:bg-paper/[0.12]"
+            >
+              <span class="inline-flex items-center gap-2.5">
+                <span class="codice-choice__arrow inline-block text-terminal-text/60" aria-hidden="true">▶</span>
+                <span>Ver perfil en LinkedIn</span>
+              </span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="mt-6 border-t border-paper/[0.14] pt-4 font-mono text-xs text-terminal-text/[0.66]">
+            <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <a
+                class="underline decoration-paper/25 underline-offset-4 transition hover:text-clay-light"
+                href="https://github.com/llinagz"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+              <span>·</span>
+              <a
+                class="underline decoration-paper/25 underline-offset-4 transition hover:text-clay-light"
+                href="https://www.getmanfred.com/perfil/javi-llinares"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Manfred ↗
+              </a>
+              <span>·</span>
+              <span>hola@javierllinares.eu</span>
+            </p>
+            <p class="mt-1.5 text-terminal-text/[0.5]">Vigo, Galicia · Plexus Tech</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

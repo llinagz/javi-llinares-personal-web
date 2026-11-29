@@ -1,32 +1,68 @@
 ---
-import { hasPublishedPhotos } from "@/lib/content";
+interface Props {
+  surface?: "dark" | "paper";
+}
+
+const { surface = "dark" } = Astro.props;
 
 const navItems = [
-  { href: "/jardin", label: "/jardín" },
-  ...((await hasPublishedPhotos()) ? [{ href: "/carrete", label: "/carrete" }] : []),
-  { href: "/temas", label: "/temas" },
-  { href: "/projects", label: "/proyectos" },
-  { href: "/servicios/diseno-web/", label: "/diseño-web" },
-  { href: "/about", label: "/sobre-mí" }
+  { href: "/#enfoque", label: "Enfoque" },
+  { href: "/#capacidades", label: "Capacidades" },
+  { href: "/#proyectos", label: "Proyectos" },
+  { href: "/about", label: "Sobre mí" },
+  { href: "/servicios/diseno-web/", label: "Diseño web" },
+  { href: "/jardin", label: "/jardín", mono: true }
 ];
 
 const { pathname } = Astro.url;
-const isActive = (href: string) => pathname === href || pathname.startsWith(`${href.replace(/\/$/, "")}/`);
+const isActive = (href: string) =>
+  !href.startsWith("/#") && (pathname === href || pathname.startsWith(`${href.replace(/\/$/, "")}/`));
+const isPaper = surface === "paper";
 ---
 
 <header class="site-header fixed left-0 right-0 top-4 z-50">
-  <div class="container flex min-h-16 items-center justify-between gap-4 rounded-full border border-paper/18 bg-terminal/[0.76] px-4 shadow-[0_18px_70px_rgba(3,9,9,0.28)] backdrop-blur-xl md:px-6">
-    <a class="editorial-serif text-2xl text-paper" href="/">
-      Javi Llinares
-    </a>
+  <div
+    class:list={[
+      "container flex min-h-16 items-center justify-between gap-4 rounded-full border px-4 backdrop-blur-xl transition-colors md:px-6",
+      isPaper
+        ? "site-header__bar--paper"
+        : "border-paper/18 bg-terminal/[0.78] text-paper shadow-[0_18px_70px_rgba(3,9,9,0.28)]"
+    ]}
+  >
+    <div class="flex items-baseline gap-3">
+      <a
+        class:list={[
+          "editorial-serif text-xl font-normal tracking-tight md:text-2xl",
+          isPaper ? "text-text" : "text-paper"
+        ]}
+        href="/"
+      >
+        Javi Llinares
+      </a>
+      <span
+        class:list={[
+          "hidden font-mono text-[0.7rem] uppercase tracking-[0.08em] xl:inline-block",
+          isPaper ? "text-muted" : "text-terminal-text/[0.56]"
+        ]}
+      >
+        Software · IA · Plexus Tech
+      </span>
+    </div>
 
-    <nav class="hidden items-center gap-1 md:flex" aria-label="Navegación principal">
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Navegación principal">
       {
         navItems.map((item) => (
           <a
             class:list={[
-              "rounded-lg px-3 py-1.5 font-mono text-sm transition hover:text-paper",
-              isActive(item.href) ? "bg-paper/[0.08] text-paper" : "text-terminal-text/[0.72]"
+              "rounded-full px-3.5 py-1.5 text-sm transition",
+              item.mono ? "font-mono text-xs" : "font-medium",
+              isPaper
+                ? isActive(item.href)
+                  ? "bg-ink/[0.07] text-text"
+                  : "text-muted hover:bg-ink/[0.05] hover:text-text"
+                : isActive(item.href)
+                  ? "bg-paper/[0.1] text-paper"
+                  : "text-terminal-text/[0.74] hover:bg-paper/[0.06] hover:text-paper"
             ]}
             href={item.href}
             aria-current={isActive(item.href) ? "page" : undefined}
@@ -37,39 +73,76 @@ const isActive = (href: string) => pathname === href || pathname.startsWith(`${h
       }
     </nav>
 
-    <button
-      class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-paper/20 text-paper md:hidden"
-      type="button"
-      aria-controls="mobile-menu"
-      aria-expanded="false"
-      data-menu-button
-    >
-      <span class="sr-only">Abrir menú</span>
-      <span aria-hidden="true" class="text-xl leading-none">☰</span>
-    </button>
+    <div class="flex items-center gap-2">
+      <a
+        class:list={[
+          "hidden items-center justify-center rounded-full px-4 py-2 text-xs font-semibold tracking-[0.02em] transition duration-200 hover:-translate-y-0.5 sm:inline-flex",
+          isPaper
+            ? "bg-primary text-white hover:bg-primary-dark"
+            : "border border-paper/20 bg-primary text-paper hover:bg-primary-dark"
+        ]}
+        href="/#contacto"
+      >
+        Hablemos
+      </a>
+
+      <button
+        class:list={[
+          "inline-flex h-10 w-10 items-center justify-center rounded-full border lg:hidden",
+          isPaper ? "border-ink/[0.14] text-text" : "border-paper/20 text-paper"
+        ]}
+        type="button"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        data-menu-button
+      >
+        <span class="sr-only">Abrir menú</span>
+        <span aria-hidden="true" class="text-lg leading-none">☰</span>
+      </button>
+    </div>
   </div>
 
   <nav
     id="mobile-menu"
-    class="container mt-2 hidden rounded-3xl border border-paper/16 bg-terminal/[0.92] p-4 shadow-[0_18px_70px_rgba(3,9,9,0.28)] backdrop-blur-xl md:hidden"
+    class:list={[
+      "container mt-2 hidden rounded-3xl border p-4 backdrop-blur-xl lg:hidden",
+      isPaper
+        ? "site-header__drawer--paper"
+        : "border-paper/16 bg-terminal/[0.94] text-paper shadow-[0_18px_70px_rgba(3,9,9,0.28)]"
+    ]}
     aria-label="Navegación móvil"
     data-mobile-menu
   >
-    <div class="grid gap-2">
+    <div class="grid gap-1.5">
       {
         navItems.map((item) => (
           <a
             class:list={[
-              "rounded-2xl px-3 py-2 font-mono text-sm hover:bg-paper/[0.08] hover:text-paper",
-              isActive(item.href) ? "bg-paper/[0.08] text-paper" : "text-terminal-text/[0.82]"
+              "rounded-2xl px-3.5 py-2.5 text-sm transition",
+              item.mono ? "font-mono text-xs" : "font-medium",
+              isPaper
+                ? isActive(item.href)
+                  ? "bg-ink/[0.07] text-text"
+                  : "text-muted hover:bg-ink/[0.05] hover:text-text"
+                : isActive(item.href)
+                  ? "bg-paper/[0.08] text-paper"
+                  : "text-terminal-text/[0.84] hover:bg-paper/[0.08] hover:text-paper"
             ]}
             href={item.href}
             aria-current={isActive(item.href) ? "page" : undefined}
+            data-mobile-link
           >
             {item.label}
           </a>
         ))
       }
+      <a
+        class="mt-2 inline-flex items-center justify-center rounded-2xl bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark"
+        href="/#contacto"
+        data-mobile-link
+      >
+        Hablemos
+      </a>
     </div>
   </nav>
 </header>
@@ -77,10 +150,18 @@ const isActive = (href: string) => pathname === href || pathname.startsWith(`${h
 <script>
   const button = document.querySelector("[data-menu-button]");
   const menu = document.querySelector("[data-mobile-menu]");
+  const links = document.querySelectorAll("[data-mobile-link]");
 
   button?.addEventListener("click", () => {
     const isOpen = button.getAttribute("aria-expanded") === "true";
     button.setAttribute("aria-expanded", String(!isOpen));
     menu?.classList.toggle("hidden", isOpen);
+  });
+
+  links.forEach((link) => {
+    link.addEventListener("click", () => {
+      button?.setAttribute("aria-expanded", "false");
+      menu?.classList.add("hidden");
+    });
   });
 </script>

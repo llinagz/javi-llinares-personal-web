@@ -1,0 +1,344 @@
+---
+import type { SpriteName } from "@/lib/sprites";
+
+interface Props {
+  name: SpriteName;
+  size?: "sm" | "md" | "lg" | "xl";
+  class?: string;
+  label?: string;
+}
+
+const { name, size = "md", class: customClass = "", label } = Astro.props;
+
+const sizeClasses: Record<NonNullable<Props["size"]>, string> = {
+  sm: "h-4 w-4",
+  md: "h-5 w-5",
+  lg: "h-8 w-8",
+  xl: "h-11 w-11"
+};
+---
+
+<svg
+  viewBox="0 0 16 16"
+  shape-rendering="crispEdges"
+  class:list={["pixel-sprite shrink-0 select-none", sizeClasses[size], customClass]}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+>
+  {
+    name === "javi-map" && (
+      <g>
+        <rect x="5" y="1" width="6" height="2" fill="#2c221e" />
+        <rect x="4" y="2" width="8" height="2" fill="#2c221e" />
+        <rect x="5" y="4" width="6" height="4" fill="#f0c8a0" />
+        <rect x="6" y="5" width="1" height="1" fill="#14211f" />
+        <rect x="9" y="5" width="1" height="1" fill="#14211f" />
+        <rect x="5" y="7" width="6" height="1" fill="#4a372f" />
+        <rect x="4" y="8" width="7" height="4" fill="#16524e" />
+        <rect x="5" y="8" width="2" height="1" fill="#d08762" />
+        <rect x="3" y="9" width="1" height="2" fill="#f0c8a0" />
+        <rect x="11" y="7" width="4" height="4" fill="#fff7e8" />
+        <rect x="11" y="7" width="4" height="1" fill="#b55d38" />
+        <rect x="12" y="9" width="2" height="1" fill="#16524e" />
+        <rect x="5" y="12" width="2" height="3" fill="#14211f" />
+        <rect x="8" y="12" width="2" height="3" fill="#14211f" />
+      </g>
+    )
+  }
+
+  {
+    name === "javi-lantern" && (
+      <g>
+        <rect x="5" y="1" width="6" height="2" fill="#2c221e" />
+        <rect x="4" y="2" width="8" height="2" fill="#2c221e" />
+        <rect x="5" y="4" width="6" height="4" fill="#f0c8a0" />
+        <rect x="6" y="5" width="1" height="1" fill="#14211f" />
+        <rect x="9" y="5" width="1" height="1" fill="#14211f" />
+        <rect x="5" y="7" width="6" height="1" fill="#4a372f" />
+        <rect x="4" y="8" width="7" height="4" fill="#16524e" />
+        <rect x="12" y="4" width="3" height="1" fill="#14211f" />
+        <rect x="11" y="5" width="5" height="4" fill="#f2b84b" />
+        <rect x="13" y="6" width="1" height="2" fill="#fff7e8" />
+        <rect x="12" y="9" width="3" height="1" fill="#b55d38" />
+        <rect x="5" y="12" width="2" height="3" fill="#14211f" />
+        <rect x="8" y="12" width="2" height="3" fill="#14211f" />
+      </g>
+    )
+  }
+
+  {
+    name === "javi-craft" && (
+      <g>
+        <rect x="5" y="1" width="6" height="3" fill="#2c221e" />
+        <rect x="5" y="4" width="6" height="4" fill="#f0c8a0" />
+        <rect x="6" y="5" width="1" height="1" fill="#14211f" />
+        <rect x="9" y="5" width="1" height="1" fill="#14211f" />
+        <rect x="5" y="7" width="6" height="1" fill="#4a372f" />
+        <rect x="4" y="8" width="7" height="4" fill="#16524e" />
+        <rect x="5" y="9" width="5" height="3" fill="#b55d38" />
+        <rect x="12" y="3" width="3" height="2" fill="#5c6763" />
+        <rect x="13" y="5" width="1" height="5" fill="#8a5a3c" />
+        <rect x="5" y="12" width="2" height="3" fill="#14211f" />
+        <rect x="8" y="12" width="2" height="3" fill="#14211f" />
+      </g>
+    )
+  }
+
+  {
+    name === "javi-book" && (
+      <g>
+        <rect x="5" y="2" width="6" height="3" fill="#2c221e" />
+        <rect x="5" y="5" width="6" height="3" fill="#f0c8a0" />
+        <rect x="6" y="6" width="1" height="1" fill="#14211f" />
+        <rect x="9" y="6" width="1" height="1" fill="#14211f" />
+        <rect x="4" y="8" width="8" height="4" fill="#16524e" />
+        <rect x="4" y="9" width="8" height="3" fill="#b55d38" />
+        <rect x="5" y="9" width="3" height="2" fill="#fff7e8" />
+        <rect x="8" y="9" width="3" height="2" fill="#f5f0e6" />
+        <rect x="5" y="12" width="2" height="3" fill="#14211f" />
+        <rect x="9" y="12" width="2" height="3" fill="#14211f" />
+      </g>
+    )
+  }
+
+  {
+    name === "javi-bonfire" && (
+      <g>
+        <rect x="2" y="3" width="5" height="2" fill="#2c221e" />
+        <rect x="2" y="5" width="5" height="3" fill="#f0c8a0" />
+        <rect x="5" y="6" width="1" height="1" fill="#14211f" />
+        <rect x="2" y="8" width="5" height="4" fill="#16524e" />
+        <rect x="2" y="12" width="6" height="2" fill="#14211f" />
+        <rect x="11" y="5" width="2" height="2" fill="#f2b84b" />
+        <rect x="10" y="7" width="4" height="4" fill="#b55d38" />
+        <rect x="11" y="8" width="2" height="3" fill="#fff7e8" />
+        <rect x="9" y="11" width="6" height="2" fill="#5c3a28" />
+      </g>
+    )
+  }
+
+  {
+    name === "shield" && (
+      <g>
+        <rect x="3" y="1" width="10" height="2" fill="#0f3b38" />
+        <rect x="2" y="3" width="12" height="6" fill="#16524e" />
+        <rect x="3" y="9" width="10" height="2" fill="#16524e" />
+        <rect x="5" y="11" width="6" height="2" fill="#0f3b38" />
+        <rect x="7" y="13" width="2" height="2" fill="#0f3b38" />
+        <rect x="7" y="4" width="2" height="6" fill="#fff7e8" />
+        <rect x="5" y="6" width="6" height="2" fill="#fff7e8" />
+      </g>
+    )
+  }
+
+  {
+    name === "scroll" && (
+      <g>
+        <rect x="3" y="2" width="10" height="2" fill="#b55d38" />
+        <rect x="4" y="4" width="8" height="8" fill="#fff7e8" />
+        <rect x="3" y="4" width="1" height="8" fill="#14211f" />
+        <rect x="12" y="4" width="1" height="8" fill="#14211f" />
+        <rect x="5" y="6" width="6" height="1" fill="#16524e" />
+        <rect x="5" y="8" width="5" height="1" fill="#5c6763" />
+        <rect x="5" y="10" width="6" height="1" fill="#16524e" />
+        <rect x="2" y="12" width="11" height="2" fill="#b55d38" />
+      </g>
+    )
+  }
+
+  {
+    name === "lantern" && (
+      <g>
+        <rect x="6" y="1" width="4" height="1" fill="#14211f" />
+        <rect x="5" y="2" width="6" height="2" fill="#16524e" />
+        <rect x="4" y="4" width="8" height="7" fill="#f2b84b" />
+        <rect x="6" y="5" width="4" height="5" fill="#fff7e8" />
+        <rect x="4" y="4" width="1" height="7" fill="#14211f" />
+        <rect x="11" y="4" width="1" height="7" fill="#14211f" />
+        <rect x="4" y="11" width="8" height="2" fill="#16524e" />
+        <rect x="5" y="13" width="6" height="1" fill="#0f3b38" />
+      </g>
+    )
+  }
+
+  {
+    name === "anvil" && (
+      <g>
+        <rect x="7" y="2" width="2" height="2" fill="#b55d38" />
+        <rect x="9" y="1" width="1" height="1" fill="#f2b84b" />
+        <rect x="2" y="6" width="12" height="3" fill="#16524e" />
+        <rect x="1" y="7" width="2" height="1" fill="#0f3b38" />
+        <rect x="5" y="9" width="6" height="3" fill="#0f3b38" />
+        <rect x="3" y="12" width="10" height="2" fill="#14211f" />
+      </g>
+    )
+  }
+
+  {
+    name === "compass" && (
+      <g>
+        <rect x="5" y="1" width="6" height="1" fill="#14211f" />
+        <rect x="3" y="2" width="10" height="2" fill="#16524e" />
+        <rect x="2" y="4" width="12" height="8" fill="#fff7e8" />
+        <rect x="2" y="4" width="1" height="8" fill="#16524e" />
+        <rect x="13" y="4" width="1" height="8" fill="#16524e" />
+        <rect x="3" y="12" width="10" height="2" fill="#16524e" />
+        <rect x="7" y="5" width="2" height="3" fill="#b55d38" />
+        <rect x="7" y="8" width="2" height="3" fill="#16524e" />
+        <rect x="6" y="7" width="4" height="2" fill="#14211f" />
+      </g>
+    )
+  }
+
+  {
+    name === "book" && (
+      <g>
+        <rect x="1" y="3" width="14" height="10" fill="#16524e" />
+        <rect x="2" y="4" width="5" height="8" fill="#fff7e8" />
+        <rect x="9" y="4" width="5" height="8" fill="#f5f0e6" />
+        <rect x="7" y="3" width="2" height="10" fill="#b55d38" />
+        <rect x="3" y="6" width="3" height="1" fill="#16524e" />
+        <rect x="3" y="8" width="3" height="1" fill="#5c6763" />
+        <rect x="10" y="6" width="3" height="1" fill="#16524e" />
+        <rect x="10" y="8" width="3" height="1" fill="#5c6763" />
+      </g>
+    )
+  }
+
+  {
+    name === "gamepad" && (
+      <g>
+        <rect x="3" y="4" width="10" height="1" fill="#14211f" />
+        <rect x="2" y="5" width="12" height="6" fill="#16524e" />
+        <rect x="1" y="7" width="2" height="5" fill="#0f3b38" />
+        <rect x="13" y="7" width="2" height="5" fill="#0f3b38" />
+        <rect x="4" y="6" width="1" height="3" fill="#fff7e8" />
+        <rect x="3" y="7" width="3" height="1" fill="#fff7e8" />
+        <rect x="11" y="6" width="1" height="1" fill="#f2b84b" />
+        <rect x="10" y="8" width="1" height="1" fill="#b55d38" />
+        <rect x="12" y="7" width="1" height="1" fill="#fff7e8" />
+      </g>
+    )
+  }
+
+  {
+    name === "manga" && (
+      <g>
+        <rect x="2" y="2" width="12" height="12" fill="#14211f" />
+        <rect x="3" y="3" width="5" height="5" fill="#fff7e8" />
+        <rect x="9" y="3" width="4" height="5" fill="#d08762" />
+        <rect x="3" y="9" width="10" height="4" fill="#f5f0e6" />
+        <rect x="4" y="4" width="3" height="2" fill="#16524e" />
+        <rect x="5" y="10" width="6" height="2" fill="#16524e" />
+      </g>
+    )
+  }
+
+  {
+    name === "music" && (
+      <g>
+        <rect x="6" y="2" width="7" height="2" fill="#16524e" />
+        <rect x="6" y="4" width="2" height="7" fill="#16524e" />
+        <rect x="11" y="4" width="2" height="6" fill="#16524e" />
+        <rect x="3" y="10" width="4" height="3" fill="#b55d38" />
+        <rect x="9" y="9" width="4" height="3" fill="#b55d38" />
+      </g>
+    )
+  }
+
+  {
+    name === "seed" && (
+      <g>
+        <rect x="3" y="12" width="10" height="2" fill="#8a624a" />
+        <rect x="7" y="9" width="2" height="3" fill="#16524e" />
+        <rect x="8" y="8" width="3" height="2" fill="#2d7a73" />
+        <rect x="5" y="9" width="2" height="1" fill="#2d7a73" />
+      </g>
+    )
+  }
+
+  {
+    name === "sprout" && (
+      <g>
+        <rect x="2" y="13" width="12" height="2" fill="#8a624a" />
+        <rect x="7" y="6" width="2" height="7" fill="#16524e" />
+        <rect x="4" y="7" width="3" height="2" fill="#2d7a73" />
+        <rect x="9" y="5" width="3" height="2" fill="#2d7a73" />
+        <rect x="6" y="4" width="2" height="2" fill="#16524e" />
+      </g>
+    )
+  }
+
+  {
+    name === "tree" && (
+      <g>
+        <rect x="2" y="13" width="12" height="2" fill="#8a624a" />
+        <rect x="7" y="9" width="2" height="4" fill="#5c3a28" />
+        <rect x="3" y="4" width="10" height="5" fill="#16524e" />
+        <rect x="5" y="2" width="6" height="3" fill="#2d7a73" />
+        <rect x="5" y="5" width="1" height="1" fill="#f2b84b" />
+        <rect x="10" y="6" width="1" height="1" fill="#b55d38" />
+      </g>
+    )
+  }
+
+  {
+    name === "bonfire" && (
+      <g class="codice-bonfire-flames">
+        <rect x="7" y="1" width="2" height="2" fill="#f2b84b" />
+        <rect x="9" y="2" width="1" height="1" fill="#fff7e8" />
+        <rect x="6" y="3" width="4" height="3" fill="#e07a3c" />
+        <rect x="5" y="6" width="6" height="5" fill="#b55d38" />
+        <rect x="7" y="5" width="2" height="5" fill="#fff7e8" />
+        <rect x="6" y="8" width="4" height="3" fill="#f2b84b" />
+        <rect x="3" y="11" width="10" height="2" fill="#5c3a28" />
+        <rect x="2" y="13" width="12" height="2" fill="#3b2418" />
+      </g>
+    )
+  }
+
+  {
+    name === "camera" && (
+      <g>
+        <rect x="5" y="2" width="4" height="2" fill="#16524e" />
+        <rect x="11" y="3" width="2" height="1" fill="#b55d38" />
+        <rect x="2" y="4" width="12" height="9" fill="#14211f" />
+        <rect x="3" y="5" width="10" height="7" fill="#16524e" />
+        <rect x="6" y="6" width="4" height="5" fill="#fff7e8" />
+        <rect x="7" y="7" width="2" height="3" fill="#0f3b38" />
+        <rect x="11" y="6" width="1" height="1" fill="#f2b84b" />
+      </g>
+    )
+  }
+
+  {
+    name === "tag" && (
+      <g>
+        <rect x="2" y="2" width="6" height="2" fill="#16524e" />
+        <rect x="2" y="4" width="8" height="4" fill="#16524e" />
+        <rect x="4" y="8" width="8" height="3" fill="#2d7a73" />
+        <rect x="6" y="11" width="7" height="2" fill="#0f3b38" />
+        <rect x="8" y="13" width="4" height="1" fill="#14211f" />
+        <rect x="4" y="4" width="2" height="2" fill="#fff7e8" />
+        <rect x="9" y="9" width="2" height="1" fill="#b55d38" />
+      </g>
+    )
+  }
+
+  {
+    name === "window" && (
+      <g>
+        <rect x="1" y="2" width="14" height="12" fill="#14211f" />
+        <rect x="2" y="3" width="12" height="2" fill="#16524e" />
+        <rect x="3" y="3" width="1" height="1" fill="#b55d38" />
+        <rect x="5" y="3" width="1" height="1" fill="#f2b84b" />
+        <rect x="2" y="5" width="12" height="8" fill="#fff7e8" />
+        <rect x="3" y="6" width="4" height="6" fill="#e8f2f0" />
+        <rect x="8" y="6" width="5" height="2" fill="#16524e" />
+        <rect x="8" y="9" width="5" height="1" fill="#5c6763" />
+        <rect x="8" y="11" width="4" height="1" fill="#b55d38" />
+      </g>
+    )
+  }
+</svg>

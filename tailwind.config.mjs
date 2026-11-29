@@ -3,7 +3,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "var(--color-primary)",
+        primary: "rgb(var(--color-primary-rgb) / <alpha-value>)",
         "primary-dark": "var(--color-primary-dark)",
         "primary-soft": "var(--color-primary-soft)",
         background: "var(--color-background)",

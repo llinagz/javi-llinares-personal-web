@@ -1,50 +1,61 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import GardenGrid from "@/components/sections/GardenGrid.astro";
-import HomeColophon from "@/components/sections/HomeColophon.astro";
-import NowWidget from "@/components/sections/NowWidget.astro";
-import RecentGardenEntry from "@/components/sections/RecentGardenEntry.astro";
-import RecentPhoto from "@/components/sections/RecentPhoto.astro";
-import RecentTrip from "@/components/sections/RecentTrip.astro";
-import { isPublished, nowRows, sortByDateDesc, sortByTendedDesc } from "@/lib/content";
+import HomeQuestRail from "@/components/sections/home/HomeQuestRail.astro";
+import HomeHero from "@/components/sections/home/HomeHero.astro";
+import HomeThesis from "@/components/sections/home/HomeThesis.astro";
+import HomePrinciples from "@/components/sections/home/HomePrinciples.astro";
+import HomeServices from "@/components/sections/home/HomeServices.astro";
+import HomeProjects from "@/components/sections/home/HomeProjects.astro";
+import HomeAbout from "@/components/sections/home/HomeAbout.astro";
+import HomeEssays from "@/components/sections/home/HomeEssays.astro";
+import HomeContactCta from "@/components/sections/home/HomeContactCta.astro";
+import { isPublished, sortByDateDesc, sortByTendedDesc } from "@/lib/content";
 
-const entries = sortByTendedDesc(await getCollection("jardin", isPublished));
-const [recent] = entries;
+// Ensayos: la entrada regada más recientemente va siempre primero (y mantiene vivo el pulso del jardín),
+// acompañada de ensayos clave sobre código heredado, arquitectura limpia y pedagogía técnica.
+const allEntries = sortByTendedDesc(await getCollection("jardin", isPublished));
+const [latestEntry] = allEntries;
+const prioritySlugs = [
+  "leer-codigo-heredado-como-un-archivo",
+  "arquitectura-limpia-para-proyectos-pequenos",
+  "preguntar-por-que-antes-de-como",
+  "ensenar-obliga-a-entender"
+];
 
-const [photo] = sortByDateDesc(await getCollection("carrete", isPublished));
-const [trip] = (await getCollection("viajes", isPublished)).sort((a, b) => b.data.startDate.getTime() - a.data.startDate.getTime());
-const [now] = await getCollection("now");
-const hasNow = nowRows(now).length > 0 || Boolean(now?.body?.trim());
+const selectedEssays = [
+  ...(latestEntry ? [latestEntry] : []),
+  ...prioritySlugs
+    .map((slug) => allEntries.find((entry) => entry.data.slug === slug))
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== undefined && entry.id !== latestEntry?.id)
+].slice(0, 4);
 
-// La home muestra hasta MAX_PIEZAS componentes: Ahora, entrada reciente, foto, viaje y tarjetas del jardín
-// (primero las `featured`, luego por riego más reciente).
-const MAX_PIEZAS = 16;
+// Proyectos: priorizamos los que reflejan exploración con LLMs, arquitectura local-first y automatización propia.
+const allProjects = sortByDateDesc(await getCollection("projects"));
+const projectOrder = ["noesis", "backlog-pixel", "javi-llinares", "luz-clara", "atx"];
+const orderedProjects = [
+  ...projectOrder
+    .map((slug) => allProjects.find((project) => project.data.slug === slug))
+    .filter((project): project is NonNullable<typeof project> => Boolean(project)),
+  ...allProjects.filter((project) => !projectOrder.includes(project.data.slug))
+];
 
-// La rejilla se reacomoda según qué piezas existan: Ahora (3) · entrada (resto) · foto y viaje (4).
-const hasRight = Boolean(photo || trip);
-const entryClass = hasNow
-  ? hasRight ? "lg:col-span-5" : "lg:col-span-9"
-  : hasRight ? "lg:col-span-8" : "lg:col-span-12";
-const fixedPieces = [hasNow, recent, photo, trip].filter(Boolean).length;
-const rest = entries.filter((entry) => entry.id !== recent?.id);
-const gardenCards = [...rest.filter((e) => e.data.featured), ...rest.filter((e) => !e.data.featured)].slice(0, MAX_PIEZAS - fixedPieces);
-const rightRows = photo && trip ? "" : "lg:row-span-2";
-
+// Estado vital actual (conectado a src/content/now.md y al comando /ahora del bot de Telegram).
+const [nowEntry] = await getCollection("now");
 ---
 
-<BaseLayout>
-  <section class="matrix-section pb-16 pt-28 md:pb-24 md:pt-32">
-    <h1 class="sr-only">Jardín digital de Javi Llinares</h1>
-    <div class="container relative grid gap-4 lg:grid-cols-12">
-      {recent && <RecentGardenEntry class={`${entryClass} lg:row-span-2`} entry={recent} />}
-      {hasNow && <NowWidget class="lg:order-first lg:col-span-3 lg:row-span-2" now={now} />}
-      {photo && <RecentPhoto class={`lg:col-span-4 ${rightRows}`} photo={photo} />}
-      {trip && <RecentTrip class={`lg:col-span-4 ${rightRows}`} trip={trip} />}
-
-      <GardenGrid class="mt-8 lg:col-span-12" entries={gardenCards} />
-
-    </div>
-  </section>
-  <HomeColophon />
+<BaseLayout
+  surface="paper"
+  title="Javi Llinares | Ingeniería de Software, Arquitectura e IA Aplicada · Plexus Tech"
+  description="Ingeniero de software y analista en Plexus Tech. Modernización de sistemas legacy .NET/Azure, ingeniería de contexto con IA (agentes, MCP, RAG), arquitectura limpia y mentoría técnica."
+>
+  <HomeQuestRail />
+  <HomeHero />
+  <HomeThesis />
+  <HomePrinciples />
+  <HomeServices />
+  <HomeProjects projects={orderedProjects} />
+  <HomeAbout now={nowEntry} />
+  <HomeEssays entries={selectedEssays} />
+  <HomeContactCta />
 </BaseLayout>

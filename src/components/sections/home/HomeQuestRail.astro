@@ -1,0 +1,256 @@
+---
+import PixelSprite from "@/components/ui/PixelSprite.astro";
+import type { SpriteName } from "@/lib/sprites";
+
+interface Chapter {
+  id: string;
+  code: string;
+  label: string;
+  pose: SpriteName;
+}
+
+const chapters: Chapter[] = [
+  { id: "inicio", code: "00", label: "Mapa inicial", pose: "javi-map" },
+  { id: "contexto", code: "01", label: "Por qué ahora", pose: "javi-lantern" },
+  { id: "enfoque", code: "02", label: "Mi enfoque", pose: "javi-lantern" },
+  { id: "capacidades", code: "03", label: "En la fragua", pose: "javi-craft" },
+  { id: "proyectos", code: "04", label: "Laboratorio", pose: "javi-craft" },
+  { id: "sobre-mi", code: "05", label: "Dos mundos", pose: "javi-book" },
+  { id: "reflexiones", code: "06", label: "El jardín", pose: "javi-book" },
+  { id: "contacto", code: "07", label: "Hoguera", pose: "javi-bonfire" }
+];
+
+const uniquePoses: SpriteName[] = ["javi-map", "javi-lantern", "javi-craft", "javi-book", "javi-bonfire"];
+---
+
+<!-- Raíl lateral táctico en pantallas anchas (>= 1536px, nunca pisa el contenedor de lectura) -->
+<aside
+  class="codice-rail fixed left-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-3 px-2.5 py-3.5 2xl:flex"
+  aria-label="Progreso de lectura por capítulos"
+  data-quest-rail
+>
+  <div class="text-center font-mono leading-none">
+    <span class="block text-[0.62rem] font-bold uppercase tracking-[0.1em] text-primary">CAP.</span>
+    <span class="mt-0.5 block text-sm font-extrabold tabular-nums text-text" data-quest-code>00</span>
+  </div>
+
+  <!-- Avatar pixelado de Javi que cambia de objeto según el capítulo -->
+  <div class="codice-avatar-frame relative flex h-12 w-12 items-center justify-center bg-surface" data-quest-avatar>
+    {
+      uniquePoses.map((pose, idx) => (
+        <span data-pose-slot={pose} class:list={[idx !== 0 && "hidden"]}>
+          <PixelSprite name={pose} size="lg" />
+        </span>
+      ))
+    }
+  </div>
+
+  <span
+    class="w-[4.4rem] text-center font-mono text-[0.62rem] font-semibold leading-tight text-muted"
+    data-quest-label
+  >
+    Mapa inicial
+  </span>
+
+  <!-- Barra de progreso e hitos clicables -->
+  <nav class="relative my-1 flex flex-col items-center gap-2 py-1" aria-label="Saltar a capítulo">
+    <div class="pointer-events-none absolute bottom-2 top-2 w-[2px] bg-ink/[0.12]" aria-hidden="true">
+      <div class="w-full bg-primary transition-all duration-150" style="height: 0%" data-quest-bar></div>
+    </div>
+
+    {
+      chapters.map((ch, idx) => (
+        <a
+          href={`#${ch.id}`}
+          data-quest-dot={ch.id}
+          data-chapter-code={ch.code}
+          data-chapter-label={ch.label}
+          data-chapter-pose={ch.pose}
+          title={`${ch.code} — ${ch.label}`}
+          aria-label={`Ir al capítulo ${ch.code}: ${ch.label}`}
+          class:list={[
+            "codice-quest-pip relative z-10 h-2.5 w-2.5 border transition-transform hover:scale-125",
+            idx === 0 ? "border-primary bg-primary" : "border-ink/30 bg-surface"
+          ]}
+        />
+      ))
+    }
+  </nav>
+
+  <span class="font-mono text-[0.62rem] font-bold tabular-nums text-clay" data-quest-pct>0%</span>
+</aside>
+
+<!-- Marcador compacto inferior en portátiles, tablets y móvil (< 1536px) -->
+<div
+  class="codice-hud-pill fixed bottom-4 right-4 z-40 flex items-center gap-2.5 px-3 py-2 2xl:hidden"
+  data-quest-mobile
+>
+  <a
+    href="#contacto"
+    data-quest-next-link
+    class="flex items-center gap-2.5 font-mono text-xs text-text"
+    aria-label="Avanzar al siguiente capítulo"
+  >
+    <span class="flex h-7 w-7 items-center justify-center border border-primary/30 bg-paper" data-quest-mobile-avatar>
+      {
+        uniquePoses.map((pose, idx) => (
+          <span data-mobile-pose-slot={pose} class:list={[idx !== 0 && "hidden"]}>
+            <PixelSprite name={pose} size="md" />
+          </span>
+        ))
+      }
+    </span>
+    <span class="leading-tight">
+      <span class="block text-[0.65rem] font-bold uppercase tracking-[0.08em] text-primary">
+        CAP. <span data-quest-mobile-code>00</span>
+      </span>
+      <span class="block text-[0.72rem] font-semibold text-text" data-quest-mobile-label>Mapa inicial</span>
+    </span>
+    <span class="ml-1 border-l border-ink/[0.12] pl-2 text-[0.68rem] font-bold tabular-nums text-clay" data-quest-mobile-pct>
+      0%
+    </span>
+  </a>
+  <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-ink/[0.08]" aria-hidden="true">
+    <div class="h-full bg-primary transition-all duration-150" style="width: 0%" data-quest-mobile-bar></div>
+  </div>
+</div>
+
+<script>
+  const initCodiceScroll = () => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-codice-chapter]"));
+    if (sections.length === 0) return;
+
+    const dots = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-quest-dot]"));
+    const codeEl = document.querySelector<HTMLElement>("[data-quest-code]");
+    const labelEl = document.querySelector<HTMLElement>("[data-quest-label]");
+    const barEl = document.querySelector<HTMLElement>("[data-quest-bar]");
+    const pctEl = document.querySelector<HTMLElement>("[data-quest-pct]");
+    const avatarFrame = document.querySelector<HTMLElement>("[data-quest-avatar]");
+    const poseSlots = Array.from(document.querySelectorAll<HTMLElement>("[data-pose-slot]"));
+
+    const mobileCodeEl = document.querySelector<HTMLElement>("[data-quest-mobile-code]");
+    const mobileLabelEl = document.querySelector<HTMLElement>("[data-quest-mobile-label]");
+    const mobilePctEl = document.querySelector<HTMLElement>("[data-quest-mobile-pct]");
+    const mobileBarEl = document.querySelector<HTMLElement>("[data-quest-mobile-bar]");
+    const mobileNextLink = document.querySelector<HTMLAnchorElement>("[data-quest-next-link]");
+    const mobilePoseSlots = Array.from(document.querySelectorAll<HTMLElement>("[data-mobile-pose-slot]"));
+
+    const figSheet = document.querySelector<HTMLElement>("[data-fig-filter]");
+    const figToggle = document.querySelector<HTMLButtonElement>("[data-fig-toggle]");
+    const figStatus = document.querySelector<HTMLElement>("[data-fig-status]");
+    const figCaption = document.querySelector<HTMLElement>("[data-fig-caption]");
+    let manualFigOverride: boolean | null = null;
+
+    const applyFigState = (filtered: boolean) => {
+      if (!figSheet) return;
+      figSheet.dataset.figFiltered = String(filtered);
+      if (figStatus) figStatus.textContent = filtered ? "✓ CRITERIO ACTIVO" : "ESTADO ACTUAL";
+      if (figCaption) figCaption.textContent = filtered ? "✓ viernes tranquilo" : "arquitectura alineada";
+    };
+
+    figToggle?.addEventListener("click", () => {
+      const current = figSheet?.dataset.figFiltered === "true";
+      manualFigOverride = !current;
+      applyFigState(manualFigOverride);
+    });
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let stepTimer: number | undefined;
+    let ticking = false;
+
+    const updateOnScroll = () => {
+      ticking = false;
+      const scrollY = window.scrollY;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, Math.round((scrollY / maxScroll) * 100)));
+
+      if (barEl) barEl.style.height = `${pct}%`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (mobilePctEl) mobilePctEl.textContent = `${pct}%`;
+      if (mobileBarEl) mobileBarEl.style.width = `${pct}%`;
+
+      if (manualFigOverride === null) {
+        applyFigState(scrollY > 90);
+      }
+
+      // Determinar capítulo activo según la posición de lectura (tercio superior de pantalla)
+      const probeY = scrollY + window.innerHeight * 0.36;
+      let activeIndex = 0;
+      for (let i = 0; i < sections.length; i++) {
+        if (sections[i].offsetTop <= probeY) {
+          activeIndex = i;
+        }
+      }
+
+      const activeDot = dots[activeIndex];
+      const activePose = activeDot?.dataset.chapterPose ?? "javi-map";
+      const activeCode = activeDot?.dataset.chapterCode ?? "00";
+      const activeLabel = activeDot?.dataset.chapterLabel ?? "Mapa inicial";
+
+      if (codeEl) codeEl.textContent = activeCode;
+      if (labelEl) labelEl.textContent = activeLabel;
+      if (mobileCodeEl) mobileCodeEl.textContent = activeCode;
+      if (mobileLabelEl) mobileLabelEl.textContent = activeLabel;
+
+      if (mobileNextLink) {
+        const nextDot = dots[activeIndex + 1];
+        mobileNextLink.href = nextDot ? `#${nextDot.dataset.questDot}` : "#inicio";
+        mobileNextLink.setAttribute(
+          "aria-label",
+          nextDot ? `Ir al siguiente capítulo: ${nextDot.dataset.chapterLabel}` : "Volver al inicio de la página"
+        );
+      }
+
+      dots.forEach((dot, idx) => {
+        const reached = idx <= activeIndex;
+        dot.classList.toggle("border-primary", reached);
+        dot.classList.toggle("bg-primary", reached);
+        dot.classList.toggle("border-ink/30", !reached);
+        dot.classList.toggle("bg-surface", !reached);
+      });
+
+      poseSlots.forEach((slot) => {
+        slot.classList.toggle("hidden", slot.dataset.poseSlot !== activePose);
+      });
+
+      mobilePoseSlots.forEach((slot) => {
+        slot.classList.toggle("hidden", slot.dataset.mobilePoseSlot !== activePose);
+      });
+
+      if (!reducedMotion && avatarFrame) {
+        avatarFrame.classList.add("is-stepping");
+        window.clearTimeout(stepTimer);
+        stepTimer = window.setTimeout(() => {
+          avatarFrame.classList.remove("is-stepping");
+        }, 140);
+      }
+    };
+
+    const requestTick = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateOnScroll);
+      }
+    };
+
+    window.addEventListener("scroll", requestTick, { passive: true });
+    window.addEventListener("resize", requestTick, { passive: true });
+    updateOnScroll();
+
+    // Iluminar filas de la matriz FIG. 02 conforme cruzan la franja central de lectura
+    const matrixRows = document.querySelectorAll<HTMLElement>("[data-matrix-row]");
+    if ("IntersectionObserver" in window && matrixRows.length > 0) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle("is-governed-active", entry.isIntersecting);
+          });
+        },
+        { rootMargin: "-18% 0px -22% 0px", threshold: 0.25 }
+      );
+      matrixRows.forEach((row) => observer.observe(row));
+    }
+  };
+
+  initCodiceScroll();
+</script>

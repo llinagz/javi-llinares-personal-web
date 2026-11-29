@@ -1,0 +1,118 @@
+---
+import { Image } from "astro:assets";
+import Badge from "@/components/ui/Badge.astro";
+import PixelSprite from "@/components/ui/PixelSprite.astro";
+import type { SpriteName } from "@/lib/sprites";
+import type { Project } from "@/lib/content";
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+
+const architecturalAngles: Record<string, string> = {
+  noesis: "IA conversacional diseñada para profundizar el pensamiento del lector, no para sustituir la lectura.",
+  "backlog-pixel": "Arquitectura PWA local-first: privacidad, velocidad y propiedad total del dato sin cuentas forzadas.",
+  "javi-llinares": "Publicación estática en Astro conectada a un bot propio de Telegram sin infraestructura pesada.",
+  "luz-clara": "Traducción de reglas técnicas eléctricas a una interfaz cotidiana clara y comprensible.",
+  atx: "Diseño de producto social centrado en experiencias reales fuera de la pantalla, lejos de métricas adictivas."
+};
+
+const projectSprites: Record<string, SpriteName> = {
+  noesis: "book",
+  "backlog-pixel": "gamepad",
+  "javi-llinares": "scroll",
+  "luz-clara": "lantern",
+  atx: "compass"
+};
+---
+
+<section id="proyectos" data-codice-chapter="04" class="arch-band section">
+  <div class="container">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-3xl">
+        <p class="arch-kicker">04 — Laboratorio y proyectos propios</p>
+        <h2 class="arch-section-title mt-4 text-text">
+          El criterio arquitectónico se entrena construyendo productos propios.
+        </h2>
+        <p class="mt-4 text-base leading-7 text-muted">
+          Además de mi trabajo diario en Plexus Tech, mantengo un laboratorio activo donde pongo a prueba
+          interacciones con LLMs, arquitecturas <em>local-first</em>, automatización sobria y diseño de software útil.
+        </p>
+      </div>
+
+      <a
+        class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary transition hover:translate-x-0.5"
+        href="/projects"
+      >
+        Ver todos los proyectos ({projects.length}) →
+      </a>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-2">
+      {
+        projects.slice(0, 4).map((project, idx) => {
+          const sprite = projectSprites[project.data.slug] ?? "anvil";
+          return (
+            <a class="codice-card group flex flex-col justify-between overflow-hidden" href={`/projects/${project.data.slug}`}>
+              <div>
+                <div class="flex items-center justify-between border-b border-ink/[0.1] bg-paper/[0.6] px-5 py-2.5 font-mono text-[0.7rem]">
+                  <span class="inline-flex items-center gap-2 font-bold uppercase tracking-[0.08em] text-primary">
+                    <PixelSprite name={sprite} size="sm" />
+                    <span>ARTEFACTO #{String(idx + 1).padStart(2, "0")}</span>
+                  </span>
+                  <span class="text-muted">~/projects/{project.data.slug}</span>
+                </div>
+
+                {project.data.image && (
+                  <div class="overflow-hidden border-b border-ink/[0.1] bg-primary-soft">
+                    <Image
+                      class="h-52 w-full object-cover transition duration-300 group-hover:scale-[1.015]"
+                      src={project.data.image}
+                      alt={`Vista previa del proyecto ${project.data.name}`}
+                      widths={[440, 720]}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                    />
+                  </div>
+                )}
+
+                <div class="p-7">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <Badge tone="soft">{project.data.status}</Badge>
+                  </div>
+
+                  <h3 class="arch-serif mt-4 text-2xl font-medium text-text transition-colors group-hover:text-primary">
+                    {project.data.name}
+                  </h3>
+
+                  <p class="mt-2.5 text-sm leading-6 text-prose">{project.data.description}</p>
+
+                  {architecturalAngles[project.data.slug] && (
+                    <p class="mt-4 border-l-2 border-primary/40 pl-3.5 text-xs leading-5 text-muted">
+                      <strong class="font-mono uppercase tracking-[0.05em] text-primary">Enfoque: </strong>
+                      {architecturalAngles[project.data.slug]}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 border-t border-ink/[0.1] bg-paper/[0.5] px-7 py-4">
+                <div class="flex flex-wrap gap-1.5">
+                  {project.data.techStack.slice(0, 4).map((tech) => (
+                    <span class="rounded-sm border border-ink/[0.12] bg-surface px-2.5 py-0.5 font-mono text-[0.7rem] text-muted">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <span class="font-mono text-xs font-bold text-primary transition-transform group-hover:translate-x-0.5">
+                  Ficha técnica →
+                </span>
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
