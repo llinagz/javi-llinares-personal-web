@@ -2,64 +2,135 @@
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Card from "@/components/ui/Card.astro";
-import Badge from "@/components/ui/Badge.astro";
+import PixelSprite from "@/components/ui/PixelSprite.astro";
+import type { SpriteName } from "@/lib/sprites";
 import { sortByDateDesc } from "@/lib/content";
 
-const projects = sortByDateDesc(await getCollection("projects"));
+const allProjects = sortByDateDesc(await getCollection("projects"));
+const projectOrder = ["noesis", "backlog-pixel", "javi-llinares", "luz-clara", "atx"];
+const projects = [
+  ...projectOrder
+    .map((slug) => allProjects.find((project) => project.data.slug === slug))
+    .filter((project): project is NonNullable<typeof project> => Boolean(project)),
+  ...allProjects.filter((project) => !projectOrder.includes(project.data.slug))
+];
+
+const projectSprites: Record<string, SpriteName> = {
+  noesis: "book",
+  "backlog-pixel": "gamepad",
+  "javi-llinares": "scroll",
+  "luz-clara": "lantern",
+  atx: "compass"
+};
 ---
 
-<BaseLayout title="Proyectos | Javi Llinares" description="Archivo de proyectos de software de Javi Llinares.">
-  <section class="matrix-page page-hero">
+<BaseLayout
+  surface="paper"
+  title="Proyectos | Laboratorio de software · Javi Llinares"
+  description="Archivo de proyectos propios de software de Javi Llinares: productos local-first, experimentos con LLMs, herramientas cotidianas y publicación estática."
+>
+  <section class="arch-band arch-grid-whisper pb-14 pt-28 md:pb-20 md:pt-36">
     <div class="container relative">
-      <div class="section-heading">
-        <p class="terminal-label">~/projects</p>
-        <h1 class="page-title mt-4 text-paper">
-          Ideas convertidas en productos pequeños.
-        </h1>
-        <p class="mt-6 text-lg leading-8 text-terminal-text/[0.72]">
-          Un archivo de software en distintas fases: publicado, prototipo, investigación o simple
-          idea con suficiente tracción interior como para merecer una página.
-        </p>
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink/[0.12] pb-4 font-mono text-xs text-muted">
+        <span class="inline-flex items-center gap-2">
+          <PixelSprite name="javi-craft" size="sm" />
+          <span>LABORATORIO PERSONAL // ARCHIVO DE PROYECTOS</span>
+        </span>
+        <span class="font-semibold text-primary">
+          [{projects.length} {projects.length === 1 ? "ARTEFACTO" : "ARTEFACTOS"} REGISTRADOS]
+        </span>
+      </div>
+
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8" data-reveal style="--reveal-index:0">
+          <p class="arch-kicker">Construir para entender · Productos pequeños</p>
+
+          <h1 class="arch-hero-title mt-5 text-text">
+            Ideas convertidas en <em class="font-normal italic text-primary">artefactos propios</em>.
+          </h1>
+
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-prose">
+            Un archivo de software en distintas fases —en producción, MVP o exploración conceptual— donde pongo a prueba arquitecturas <em>local-first</em>, conversaciones asistidas con IA y herramientas sencillas sin métricas adictivas.
+          </p>
+        </div>
+
+        <aside class="lg:col-span-4">
+          <div class="codice-sheet p-5">
+            <p class="font-mono text-[0.7rem] font-bold uppercase tracking-[0.08em] text-primary">
+              ¿BUSCAS CREAR UNA WEB?
+            </p>
+            <p class="mt-2 text-xs leading-5 text-prose">
+              Estos son mis experimentos propios. Si lo que necesitas es diseñar y publicar la web de tu negocio o proyecto profesional, pásate por mi{" "}
+              <a
+                href="/servicios/diseno-web/"
+                class="font-semibold text-primary underline decoration-primary/35 underline-offset-4 hover:text-primary-dark"
+              >
+                servicio de diseño web →
+              </a>
+            </p>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 
-  <section class="paper-band py-14 md:py-20">
+  <section class="arch-band--warm py-14 md:py-20">
     <div class="container">
-      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div class="grid gap-6 md:grid-cols-2">
         {
-          projects.map((project) => (
-            <Card href={`/projects/${project.data.slug}`}>
-              {
-                project.data.image && (
-                  <div class="-mx-6 -mt-6 mb-5 overflow-hidden border-b border-primary/10 bg-primary-soft">
-                    <Image
-                      class="h-56 w-full object-cover grayscale-[0.12]"
-                      src={project.data.image}
-                      alt=""
-                      aria-hidden="true"
-                      widths={[400, 640, 800]}
-                      sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
-                    />
+          projects.map((project, idx) => {
+            const sprite = projectSprites[project.data.slug] ?? "anvil";
+            return (
+              <a class="codice-card group flex flex-col justify-between overflow-hidden" href={`/projects/${project.data.slug}`}>
+                <div>
+                  <div class="flex items-center justify-between border-b border-ink/[0.1] bg-paper/[0.6] px-5 py-2.5 font-mono text-[0.7rem]">
+                    <span class="inline-flex items-center gap-2 font-bold uppercase tracking-[0.08em] text-primary">
+                      <PixelSprite name={sprite} size="sm" />
+                      <span>ARTEFACTO #{String(idx + 1).padStart(2, "0")}</span>
+                    </span>
+                    <span class="text-muted">~/projects/{project.data.slug}</span>
                   </div>
-                )
-              }
-              <div class="flex items-center justify-between gap-3">
-                <Badge tone="soft">{project.data.status}</Badge>
-                <span class="font-mono text-xs text-muted">{project.data.slug}</span>
-              </div>
-              <p class="mt-5 font-mono text-sm leading-6 text-muted">$ run project --name {project.data.slug}</p>
-              <h2 class="mt-4 text-xl font-semibold leading-snug text-text group-hover:text-primary">
-                {project.data.name}
-              </h2>
-              <p class="mt-3 text-sm leading-6 text-muted">{project.data.description}</p>
-              <div class="mt-6 flex flex-wrap gap-2">
-                {project.data.techStack.slice(0, 5).map((tech) => <Badge>{tech}</Badge>)}
-              </div>
-              <p class="mt-6 text-sm font-semibold text-primary">Ver detalle →</p>
-            </Card>
-          ))
+
+                  {project.data.image && (
+                    <div class="overflow-hidden border-b border-ink/[0.1] bg-primary-soft">
+                      <Image
+                        class="h-56 w-full object-cover transition duration-300 group-hover:scale-[1.015]"
+                        src={project.data.image}
+                        alt={`Vista previa del proyecto ${project.data.name}`}
+                        widths={[440, 720]}
+                        sizes="(min-width: 768px) 50vw, 100vw"
+                      />
+                    </div>
+                  )}
+
+                  <div class="p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="codice-badge">{project.data.status}</span>
+                    </div>
+
+                    <h2 class="arch-serif mt-4 text-2xl font-medium text-text transition-colors group-hover:text-primary">
+                      {project.data.name}
+                    </h2>
+
+                    <p class="mt-2.5 text-sm leading-6 text-prose">{project.data.description}</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-ink/[0.1] bg-paper/[0.5] px-7 py-4">
+                  <div class="flex flex-wrap gap-1.5">
+                    {project.data.techStack.slice(0, 4).map((tech) => (
+                      <span class="rounded-sm border border-ink/[0.12] bg-surface px-2.5 py-0.5 font-mono text-[0.7rem] text-muted">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <span class="font-mono text-xs font-bold text-primary transition-transform group-hover:translate-x-0.5">
+                    Ficha técnica →
+                  </span>
+                </div>
+              </a>
+            );
+          })
         }
       </div>
     </div>

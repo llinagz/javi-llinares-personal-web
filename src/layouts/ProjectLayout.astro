@@ -1,74 +1,305 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Badge from "@/components/ui/Badge.astro";
-import { formatDate } from "@/lib/content";
-import type { Project } from "@/lib/content";
+import Button from "@/components/ui/Button.astro";
+import PixelSprite from "@/components/ui/PixelSprite.astro";
+import type { SpriteName } from "@/lib/sprites";
+import { formatDate, type Project } from "@/lib/content";
 
 interface Props {
   project: Project;
+  otherProjects?: Project[];
 }
 
-const { project } = Astro.props;
+const { project, otherProjects = [] } = Astro.props;
+const { data } = project;
+
+const projectSprites: Record<string, SpriteName> = {
+  noesis: "book",
+  "backlog-pixel": "gamepad",
+  "javi-llinares": "scroll",
+  "luz-clara": "lantern",
+  atx: "compass"
+};
+
+const currentSprite: SpriteName = projectSprites[data.slug] ?? "anvil";
+const activeLinks = data.links.filter((link) => link.url && link.url !== "#");
+const isExternalUrl = (url: string) => /^https?:\/\//i.test(url);
 ---
 
-<BaseLayout title={`${project.data.name} | Proyectos | Javi Llinares`} description={project.data.description} image={project.data.image}>
+<BaseLayout
+  surface="paper"
+  title={`${data.name} | Proyectos | Javi Llinares`}
+  description={data.description}
+  image={data.image}
+>
   <article>
-    <header class="matrix-page page-hero">
-      <div class="container relative grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div>
-          <a class="terminal-link" href="/projects">← Proyectos</a>
-          <div class="mt-8 flex flex-wrap items-center gap-3">
-            <Badge tone="soft">{project.data.status}</Badge>
-            <span class="font-mono text-sm text-terminal-text/[0.62]">{formatDate(project.data.date)}</span>
+    <!-- CABECERA TÉCNICA Y EDITORIAL DEL PROYECTO -->
+    <header class="arch-band arch-grid-whisper pb-14 pt-28 md:pb-20 md:pt-36">
+      <div class="container relative">
+        <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink/[0.12] pb-4 font-mono text-xs text-muted">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a
+              class="inline-flex items-center gap-1.5 font-bold text-primary transition hover:-translate-x-0.5 hover:text-primary-dark"
+              href="/projects"
+            >
+              <span>← Laboratorio de proyectos</span>
+            </a>
+            <span aria-hidden="true">·</span>
+            <span>~/projects/{data.slug}</span>
           </div>
-          <h1 class="page-title mt-6 max-w-4xl text-paper">
-            {project.data.name}
-          </h1>
-          <p class="mt-6 max-w-3xl text-xl leading-8 text-terminal-text/[0.72]">{project.data.longDescription}</p>
-          {
-            project.data.image && (
-              <div class="paper-panel mt-10 overflow-hidden rounded-[2rem]">
-                <Image
-                  class="h-[420px] w-full object-cover"
-                  src={project.data.image}
-                  alt={`Imagen editorial del proyecto ${project.data.name}`}
-                  widths={[640, 960, 1280]}
-                  sizes="(min-width: 1024px) 800px, 100vw"
-                  loading="eager"
-                />
-              </div>
-            )
-          }
+
+          <span class="inline-flex items-center gap-2 font-semibold text-primary">
+            <PixelSprite name={currentSprite} size="sm" />
+            <span>[{data.status.toUpperCase()} · {formatDate(data.date).toUpperCase()}]</span>
+          </span>
         </div>
 
-        <aside class="matrix-panel self-start rounded-[1.75rem] p-6">
-          <div class="relative">
-            <h2 class="terminal-label">Stack</h2>
-            <div class="mt-4 flex flex-wrap gap-2">
-              {project.data.techStack.map((tech) => <Badge>{tech}</Badge>)}
-            </div>
-            <h2 class="terminal-label mt-8">Enlaces</h2>
-            <div class="mt-4 grid gap-2">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div class="lg:col-span-7" data-reveal style="--reveal-index:0">
+            <p class="arch-kicker">Artefacto de software · {data.status}</p>
+
+            <h1 class="arch-hero-title mt-4 text-text">
+              {data.name}
+            </h1>
+
+            <p class="arch-serif mt-5 max-w-2xl text-xl leading-8 text-prose md:text-2xl md:leading-9">
+              {data.longDescription}
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4">
               {
-                project.data.links.map((link) => (
-                  <a class="terminal-link" href={link.url}>
-                    {link.label} →
-                  </a>
-                ))
+                activeLinks.length > 0 ? (
+                  activeLinks.map((link, idx) => {
+                    const external = isExternalUrl(link.url);
+                    return (
+                      <Button href={link.url} variant={idx === 0 ? "primary" : "secondary"} external={external}>
+                        {link.label} {external ? "↗" : "→"}
+                      </Button>
+                    );
+                  })
+                ) : (
+                  <span class="codice-badge py-2">
+                    <PixelSprite name="lantern" size="sm" />
+                    <span>En laboratorio · Concepto en evolución</span>
+                  </span>
+                )
               }
+              <Button href="#desarrollo" variant="secondary">Leer memoria del proyecto</Button>
             </div>
           </div>
-        </aside>
+
+          <!-- FICHA TÉCNICA LATERAL -->
+          <aside class="lg:col-span-5" aria-label={`Ficha técnica de ${data.name}`}>
+            <div class="codice-sheet p-5 md:p-6">
+              <div class="flex items-center justify-between border-b border-ink/[0.14] pb-3.5 font-mono text-[0.72rem] font-bold uppercase tracking-[0.08em] text-primary">
+                <span class="inline-flex items-center gap-2">
+                  <PixelSprite name={currentSprite} size="sm" />
+                  <span>ESPECIFICACIÓN // FICHA TÉCNICA</span>
+                </span>
+                <span class="codice-badge">{data.status}</span>
+              </div>
+
+              <dl class="mt-4 divide-y divide-ink/[0.1] text-sm">
+                <div class="pb-3.5">
+                  <dt class="font-mono text-[0.68rem] font-bold uppercase tracking-[0.07em] text-muted">
+                    Stack y pilares
+                  </dt>
+                  <dd class="mt-2 flex flex-wrap gap-1.5">
+                    {data.techStack.map((tech) => (
+                      <span class="rounded-sm border border-ink/[0.14] bg-surface px-2.5 py-0.5 font-mono text-xs text-text">
+                        {tech}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+
+                <div class="py-3.5">
+                  <dt class="font-mono text-[0.68rem] font-bold uppercase tracking-[0.07em] text-muted">
+                    Punto actual
+                  </dt>
+                  <dd class="mt-1 leading-6 text-text">{data.currentStage}</dd>
+                </div>
+
+                <div class="py-3.5">
+                  <dt class="font-mono text-[0.68rem] font-bold uppercase tracking-[0.07em] text-muted">
+                    Fecha de registro
+                  </dt>
+                  <dd class="mt-1 font-mono text-xs text-prose">{formatDate(data.date)}</dd>
+                </div>
+
+                {
+                  activeLinks.length > 0 && (
+                    <div class="pt-3.5">
+                      <dt class="font-mono text-[0.68rem] font-bold uppercase tracking-[0.07em] text-muted">
+                        Enlaces directos
+                      </dt>
+                      <dd class="mt-2 flex flex-wrap gap-3 font-mono text-xs font-bold text-primary">
+                        {activeLinks.map((link) => {
+                          const external = isExternalUrl(link.url);
+                          return (
+                            <a
+                              class="underline decoration-primary/35 underline-offset-4 transition hover:text-primary-dark"
+                              href={link.url}
+                              target={external ? "_blank" : undefined}
+                              rel={external ? "noopener noreferrer" : undefined}
+                            >
+                              {link.label} {external ? "↗" : "→"}
+                            </a>
+                          );
+                        })}
+                      </dd>
+                    </div>
+                  )
+                }
+              </dl>
+            </div>
+          </aside>
+        </div>
+
+        {
+          data.image && (
+            <figure class="codice-card mt-12 overflow-hidden">
+              <div class="flex items-center justify-between border-b border-ink/[0.1] bg-paper/[0.65] px-5 py-2.5 font-mono text-[0.7rem]">
+                <span class="inline-flex items-center gap-2 font-bold uppercase tracking-[0.08em] text-primary">
+                  <PixelSprite name="window" size="sm" />
+                  <span>VISTA DEL ARTEFACTO // {data.name.toUpperCase()}</span>
+                </span>
+                <span class="text-muted">{data.slug}.preview</span>
+              </div>
+              <div class="bg-paper p-3 md:p-5">
+                <div class="overflow-hidden rounded-sm border border-ink/[0.14] bg-surface">
+                  <Image
+                    class="h-auto max-h-[540px] w-full object-cover"
+                    src={data.image}
+                    alt={`Vista editorial del proyecto ${data.name}`}
+                    widths={[640, 960, 1280]}
+                    sizes="(min-width: 1240px) 1160px, 100vw"
+                    loading="eager"
+                  />
+                </div>
+              </div>
+            </figure>
+          )
+        }
       </div>
     </header>
 
-    <section class="paper-band py-14 md:py-20">
+    <!-- DOSSIER DE DISEÑO Y MEMORIA DEL PROYECTO -->
+    <section id="desarrollo" class="arch-band--warm py-14 md:py-20">
       <div class="container">
-        <div class="prose-content prose-shell">
-          <slot />
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <!-- Síntesis estructurada de arquitectura de producto -->
+          <aside class="space-y-4 lg:col-span-5" aria-label="Síntesis de diseño del proyecto">
+            <div class="codice-card p-6">
+              <div class="flex items-center justify-between border-b border-ink/[0.1] pb-3 font-mono text-xs font-bold uppercase tracking-[0.08em] text-clay">
+                <span>01 · El problema de origen</span>
+                <PixelSprite name="compass" size="sm" />
+              </div>
+              <p class="mt-3 text-sm leading-6 text-prose">{data.problem}</p>
+            </div>
+
+            <div class="codice-card border-primary/40 bg-primary-soft/60 p-6">
+              <div class="flex items-center justify-between border-b border-primary/15 pb-3 font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary-dark">
+                <span>02 · Hipótesis y solución</span>
+                <PixelSprite name="anvil" size="sm" />
+              </div>
+              <p class="mt-3 text-sm leading-6 text-text">{data.solution}</p>
+            </div>
+
+            <div class="codice-sheet p-5">
+              <p class="font-mono text-[0.7rem] font-bold uppercase tracking-[0.08em] text-primary">
+                LABORATORIO PROPIO // NOTA DE AUTOR
+              </p>
+              <p class="mt-2 text-xs leading-5 text-prose">
+                Construyo estos proyectos fuera de mi jornada en Plexus Tech para experimentar con producto, arquitecturas limpias e interfaces tranquilas. ¿Te apetece comentar algún detalle técnico?{" "}
+                <a
+                  href={`mailto:hola@javierllinares.eu?subject=${encodeURIComponent(`Proyecto ${data.name}`)}`}
+                  class="font-semibold text-primary underline decoration-primary/35 underline-offset-4 hover:text-primary-dark"
+                >
+                  Escríbeme ✉
+                </a>
+              </p>
+            </div>
+          </aside>
+
+          <!-- Desarrollo largo en prosa editorial -->
+          <div class="codice-card p-7 md:p-10 lg:col-span-7">
+            <div class="mb-6 flex items-center justify-between border-b border-ink/[0.1] pb-4 font-mono text-xs text-muted">
+              <span class="inline-flex items-center gap-2 font-bold uppercase tracking-[0.08em] text-primary">
+                <PixelSprite name="scroll" size="sm" />
+                <span>MEMORIA DE DISEÑO</span>
+              </span>
+              <span>{data.name}</span>
+            </div>
+
+            <div class="reading-column">
+              <slot />
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </article>
+
+  <!-- OTROS PROYECTOS DEL LABORATORIO -->
+  {
+    otherProjects.length > 0 && (
+      <aside class="arch-band py-14 md:py-20" aria-labelledby="otros-proyectos-heading">
+        <div class="container">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="arch-kicker">Laboratorio activo</p>
+              <h2 id="otros-proyectos-heading" class="arch-section-title mt-3 text-text">
+                Otros artefactos construidos en casa.
+              </h2>
+            </div>
+
+            <a
+              class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary transition hover:translate-x-0.5"
+              href="/projects"
+            >
+              <span>Ver todos los proyectos →</span>
+            </a>
+          </div>
+
+          <div class="mt-10 grid gap-6 md:grid-cols-3">
+            {otherProjects.map((other, idx) => {
+              const otherSprite = projectSprites[other.data.slug] ?? "anvil";
+              return (
+                <a
+                  class="codice-card group flex flex-col justify-between overflow-hidden"
+                  href={`/projects/${other.data.slug}`}
+                >
+                  <div>
+                    <div class="flex items-center justify-between border-b border-ink/[0.1] bg-paper/[0.6] px-5 py-2.5 font-mono text-[0.7rem]">
+                      <span class="inline-flex items-center gap-2 font-bold uppercase tracking-[0.08em] text-primary">
+                        <PixelSprite name={otherSprite} size="sm" />
+                        <span>ARTEFACTO #{String(idx + 1).padStart(2, "0")}</span>
+                      </span>
+                      <span class="codice-badge">{other.data.status}</span>
+                    </div>
+
+                    <div class="p-6">
+                      <h3 class="arch-serif text-xl font-medium text-text transition-colors group-hover:text-primary">
+                        {other.data.name}
+                      </h3>
+                      <p class="mt-2.5 text-sm leading-6 text-muted">{other.data.description}</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2 border-t border-ink/[0.1] bg-paper/[0.5] px-6 py-3.5 font-mono text-xs">
+                    <span class="truncate text-muted">{other.data.techStack.slice(0, 3).join(" · ")}</span>
+                    <span class="shrink-0 font-bold text-primary transition-transform group-hover:translate-x-0.5">
+                      Ficha →
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </aside>
+    )
+  }
 </BaseLayout>
