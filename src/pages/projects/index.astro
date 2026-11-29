@@ -1,23 +1,16 @@
 ---
-import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PixelSprite from "@/components/ui/PixelSprite.astro";
 import type { SpriteName } from "@/lib/sprites";
-import { sortByDateDesc } from "@/lib/content";
+import { getCatalogProjects } from "@/lib/content";
 
-const allProjects = sortByDateDesc(await getCollection("projects"));
-const projectOrder = ["noesis", "backlog-pixel", "javi-llinares", "luz-clara", "atx"];
-const projects = [
-  ...projectOrder
-    .map((slug) => allProjects.find((project) => project.data.slug === slug))
-    .filter((project): project is NonNullable<typeof project> => Boolean(project)),
-  ...allProjects.filter((project) => !projectOrder.includes(project.data.slug))
-];
+const projects = await getCatalogProjects();
 
 const projectSprites: Record<string, SpriteName> = {
   noesis: "book",
   "backlog-pixel": "gamepad",
+  "arcade-vault": "gamepad",
   "javi-llinares": "scroll",
   "luz-clara": "lantern",
   atx: "compass"

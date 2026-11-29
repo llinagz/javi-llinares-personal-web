@@ -7,13 +7,15 @@ import type { Project } from "@/lib/content";
 
 interface Props {
   projects: Project[];
+  totalCount?: number;
 }
 
-const { projects } = Astro.props;
+const { projects, totalCount = projects.length } = Astro.props;
 
 const architecturalAngles: Record<string, string> = {
   noesis: "IA conversacional diseñada para profundizar el pensamiento del lector, no para sustituir la lectura.",
   "backlog-pixel": "Arquitectura PWA local-first: privacidad, velocidad y propiedad total del dato sin cuentas forzadas.",
+  "arcade-vault": "Desarrollo guiado por especificaciones y subagentes sobre motores Canvas 2D desacoplados de la interfaz.",
   "javi-llinares": "Publicación estática en Astro conectada a un bot propio de Telegram sin infraestructura pesada.",
   "luz-clara": "Traducción de reglas técnicas eléctricas a una interfaz cotidiana clara y comprensible.",
   atx: "Diseño de producto social centrado en experiencias reales fuera de la pantalla, lejos de métricas adictivas."
@@ -22,6 +24,7 @@ const architecturalAngles: Record<string, string> = {
 const projectSprites: Record<string, SpriteName> = {
   noesis: "book",
   "backlog-pixel": "gamepad",
+  "arcade-vault": "gamepad",
   "javi-llinares": "scroll",
   "luz-clara": "lantern",
   atx: "compass"
@@ -46,7 +49,7 @@ const projectSprites: Record<string, SpriteName> = {
         class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary transition hover:translate-x-0.5"
         href="/projects"
       >
-        Ver todos los proyectos ({projects.length}) →
+        Ver todos los proyectos ({totalCount}) →
       </a>
     </div>
 

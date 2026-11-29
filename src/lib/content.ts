@@ -36,6 +36,37 @@ export function sortByDateDesc<T extends { data: { date: Date } }>(items: T[]): 
   return [...items].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
+// Orden editorial base de `/projects`. Los proyectos nuevos aún no incluidos van delante por fecha descendente.
+export const catalogProjectOrder = [
+  "noesis",
+  "backlog-pixel",
+  "arcade-vault",
+  "javi-llinares",
+  "luz-clara",
+  "atx"
+];
+
+export function orderCatalogProjects(items: Project[]): Project[] {
+  const byDate = sortByDateDesc(items);
+  return [
+    ...byDate.filter((project) => !catalogProjectOrder.includes(project.data.slug)),
+    ...catalogProjectOrder
+      .map((slug) => byDate.find((project) => project.data.slug === slug))
+      .filter((project): project is Project => project !== undefined)
+  ];
+}
+
+export async function getCatalogProjects(): Promise<Project[]> {
+  return orderCatalogProjects(await getCollection("projects"));
+}
+
+// Selección dinámica de portada a partir de `/projects`: primero "En desarrollo", luego "Publicado" (máx. 4).
+export function selectHomeProjects(catalogProjects: Project[], limit = 4): Project[] {
+  const inDevelopment = catalogProjects.filter((project) => project.data.status === "En desarrollo");
+  const published = catalogProjects.filter((project) => project.data.status === "Publicado");
+  return [...inDevelopment, ...published].slice(0, limit);
+}
+
 // Fecha del último cuidado: cuándo se regó por última vez la entrada.
 export function lastTended(entry: GardenEntry): Date {
   return entry.data.updated ?? entry.data.created;
