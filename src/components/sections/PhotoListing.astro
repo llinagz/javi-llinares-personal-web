@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PhotoGrid from "@/components/sections/PhotoGrid.astro";
-import Card from "@/components/ui/Card.astro";
+import PixelSprite from "@/components/ui/PixelSprite.astro";
 import { formatMonth, getTopicIndex, type Photo, type Trip } from "@/lib/content";
 
 interface Props {
@@ -25,64 +25,112 @@ const filters = [
     active: activeTopic?.slug === topic.slug
   }))
 ];
-const title = activeTopic ? `#${activeTopic.label} | Carrete | Javi Llinares` : "Carrete | Javi Llinares";
+const title = activeTopic ? `#${activeTopic.label} | Carrete | Javi Llinares` : "Carrete fotográfico | Javi Llinares";
 const description = activeTopic
   ? `Fotografías del carrete de Javi Llinares sobre ${activeTopic.label}.`
   : "El carrete de Javi Llinares: fotografías de viajes y paseos, sin métricas ni prisa.";
 ---
 
-<BaseLayout title={title} description={description}>
-  <section class="matrix-page page-hero">
+<BaseLayout surface="paper" title={title} description={description}>
+  <section class="arch-band arch-grid-whisper pb-14 pt-28 md:pb-20 md:pt-36">
     <div class="container relative">
-      <div class="section-heading">
-        <p class="terminal-label">./carrete</p>
-        <h1 class="page-title mt-4 text-paper">
-          Lo que miro cuando salgo.
-        </h1>
-        <p class="mt-6 text-lg leading-8 text-terminal-text/[0.72]">
-          Fotografías de viajes y paseos. Sin likes, sin contadores y sin algoritmo: solo la imagen y el sitio donde estuve.
-        </p>
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink/[0.12] pb-4 font-mono text-xs text-muted">
+        <span class="inline-flex items-center gap-2">
+          <PixelSprite name="camera" size="sm" />
+          <span>CUADERNO VISUAL // CARRETE FOTOGRÁFICO</span>
+        </span>
+        <span class="font-semibold text-primary">
+          [{photos.length} {photos.length === 1 ? "FOTOGRAFÍA" : "FOTOGRAFÍAS"} · SIN ALGORITMO]
+        </span>
       </div>
+
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8" data-reveal style="--reveal-index:0">
+          <p class="arch-kicker">
+            {activeTopic ? `Carrete · Tema #${activeTopic.label}` : "Mirar despacio · Viajes y caminatas"}
+          </p>
+
+          <h1 class="arch-hero-title mt-5 text-text">
+            Lo que miro <em class="font-normal italic text-primary">cuando salgo</em> de la pantalla.
+          </h1>
+
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-prose">
+            Fotografías de viajes, aldeas, costa y paseos cotidianos. Sin likes, sin contadores y sin prisa por publicar: solo el encuadre, la luz del día y el sitio donde estuve.
+          </p>
+        </div>
+
+        <aside class="lg:col-span-4">
+          <div class="codice-sheet p-5">
+            <p class="font-mono text-[0.7rem] font-bold uppercase tracking-[0.08em] text-primary">
+              MESA DE LUZ // INTERACCIÓN
+            </p>
+            <p class="mt-2 text-xs leading-5 text-prose">
+              Pulsa cualquier fotografía para abrirla a pantalla completa en la mesa de luz (teclas <kbd class="rounded border border-ink/20 bg-surface px-1 font-mono">←</kbd> <kbd class="rounded border border-ink/20 bg-surface px-1 font-mono">→</kbd> o <kbd class="rounded border border-ink/20 bg-surface px-1 font-mono">Esc</kbd>), o entra en su ficha individual.
+            </p>
+          </div>
+        </aside>
+      </div>
+
       {
         topics.length > 0 && (
-          <nav class="mt-10 flex flex-wrap gap-3" aria-label="Filtrar por tema">
-            {filters.map((filter) => (
-              <a
-                class:list={[
-                  "rounded-full border px-4 py-2 font-mono text-sm transition",
-                  filter.active
-                    ? "border-paper bg-paper text-ink"
-                    : "border-paper/20 text-terminal-text/[0.78] hover:border-paper/50 hover:text-paper"
-                ]}
-                href={filter.href}
-                aria-current={filter.active ? "page" : undefined}
-              >
-                {filter.label}
-              </a>
-            ))}
-          </nav>
+          <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-ink/[0.12] pt-6">
+            <nav class="flex flex-wrap gap-2" aria-label="Filtrar por tema">
+              {filters.map((filter) => (
+                <a
+                  class:list={[
+                    "rounded border px-3.5 py-2 font-mono text-xs font-bold tracking-[0.04em] transition",
+                    filter.active
+                      ? "border-primary bg-primary text-white shadow-[2px_2px_0_rgba(22,82,78,0.24)]"
+                      : "border-ink/[0.16] bg-surface text-muted hover:border-primary hover:text-primary"
+                  ]}
+                  href={filter.href}
+                  aria-current={filter.active ? "page" : undefined}
+                >
+                  {filter.label}
+                </a>
+              ))}
+            </nav>
+
+            <a
+              href="/temas"
+              class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary transition hover:translate-x-0.5"
+            >
+              <PixelSprite name="tag" size="sm" />
+              <span>Ver índice de #temas →</span>
+            </a>
+          </div>
         )
       }
     </div>
   </section>
 
-  <section class="paper-band py-14 md:py-20">
+  <section class="arch-band--warm py-14 md:py-20">
     <div class="container">
       {
         photos.length === 0 ? (
-          <p class="editorial-serif text-2xl text-ink">El carrete está vacío por ahora. Pronto habrá algo que mirar.</p>
+          <div class="codice-sheet p-8 text-center">
+            <p class="arch-serif text-2xl text-text">El carrete está vacío por ahora. Pronto habrá algo que mirar.</p>
+          </div>
         ) : (
           <>
             {trips.length > 0 && (
               <div class="mb-14">
-                <h2 class="terminal-label text-primary">Viajes</h2>
-                <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <div class="mb-6 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary">
+                  <PixelSprite name="compass" size="sm" />
+                  <h2>Cuadernos de viaje</h2>
+                </div>
+                <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {trips.map((trip) => (
-                    <Card href={`/carrete/viajes/${trip.data.slug}`}>
-                      <p class="font-mono text-xs text-muted">{trip.data.place} · {formatMonth(trip.data.startDate)}</p>
-                      <h3 class="mt-3 text-xl font-semibold leading-snug text-text group-hover:text-primary">{trip.data.title}</h3>
-                      <p class="mt-3 text-sm leading-6 text-muted">{trip.data.summary}</p>
-                    </Card>
+                    <a class="codice-card group flex flex-col justify-between p-6 md:p-7" href={`/carrete/viajes/${trip.data.slug}`}>
+                      <div>
+                        <span class="codice-badge">{trip.data.place} · {formatMonth(trip.data.startDate)}</span>
+                        <h3 class="arch-serif mt-4 text-xl font-medium leading-snug text-text transition-colors group-hover:text-primary md:text-2xl">
+                          {trip.data.title}
+                        </h3>
+                        <p class="mt-3 text-sm leading-6 text-prose">{trip.data.summary}</p>
+                      </div>
+                      <span class="mt-6 font-mono text-xs font-bold text-primary">Abrir cuaderno →</span>
+                    </a>
                   ))}
                 </div>
               </div>

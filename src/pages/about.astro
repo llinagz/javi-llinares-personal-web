@@ -1,8 +1,11 @@
 ---
 import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Button from "@/components/ui/Button.astro";
-import Badge from "@/components/ui/Badge.astro";
+import PixelSprite from "@/components/ui/PixelSprite.astro";
+import type { SpriteName } from "@/lib/sprites";
+import { formatDate } from "@/lib/content";
 
 // Retrato opcional: si existe src/assets/images/about/retrato.{jpg,jpeg,png,webp} aparece solo.
 const portraits = import.meta.glob<{ default: ImageMetadata }>(
@@ -11,233 +14,331 @@ const portraits = import.meta.glob<{ default: ImageMetadata }>(
 );
 const portrait = Object.values(portraits)[0]?.default;
 
+const [nowEntry] = await getCollection("now");
+const currentReading = nowEntry?.data.reading ?? [];
+
 const facts = [
-  { key: "ahora", value: "Plexus Tech, Vigo" },
-  { key: "oficio", value: ".NET, Vue + TypeScript, PostgreSQL, Azure" },
-  { key: "antes", value: "Historia, audiovisual, 3D y videojuegos" },
-  { key: "idiomas", value: "español y gallego; inglés e italiano para trabajar" }
+  { key: "Actualidad", value: "Ingeniero de software y analista en Plexus Tech (Vigo)" },
+  { key: "En paralelo", value: "Diseño y creación selecta de webs para profesionales y pymes" },
+  { key: "Oficio técnico", value: ".NET, TypeScript, PostgreSQL, Azure, sistemas legacy e IA aplicada" },
+  { key: "Antes del código", value: "Licenciado en Historia (USC), audiovisual, 3D y videojuegos" },
+  { key: "Idiomas", value: "Español y gallego nativos · Inglés e italiano de trabajo" }
 ];
 
-const stages = [
+const stages: {
+  code: string;
+  years: string;
+  title: string;
+  text: string;
+  sprite: SpriteName;
+}[] = [
   {
+    code: "ETAPA 01",
     years: "2008–2013",
     title: "Historia",
-    text: "Licenciado por la Universidad de Santiago de Compostela, con Historia antigua e Historia de América. Aquí aprendí a preguntar por qué antes de cómo."
+    text: "Licenciado por la Universidad de Santiago de Compostela, con especialización en Historia Antigua e Historia de América. Aquí aprendí a interrogar las fuentes y a preguntar por qué antes de cómo.",
+    sprite: "book"
   },
   {
+    code: "ETAPA 02",
     years: "2013–2016",
-    title: "Audiovisual",
-    text: "Posproducción y fotografía, prácticas en Lua Ideas (spots para la Xunta y Leyma), el ciclo de Animación 3D en el CES y prácticas de grafismo en Mediaset España."
+    title: "Audiovisual y 3D",
+    text: "Posproducción y fotografía, prácticas en Lua Ideas (spots para la Xunta y Leyma), el ciclo superior de Animación 3D en el CES y prácticas de grafismo televisivo en Mediaset España.",
+    sprite: "lantern"
   },
   {
+    code: "ETAPA 03",
     years: "2016–2018",
-    title: "Videojuegos y 3D",
-    text: "Vagalume Games, Gato Salvaje Studio y Urbansimulations: modelado, retopología, shaders, iluminación y guion."
+    title: "Videojuegos",
+    text: "Vagalume Games, Gato Salvaje Studio y Urbansimulations: modelado 3D, retopología, shaders, iluminación y narrativa interactiva.",
+    sprite: "gamepad"
   },
   {
+    code: "ETAPA 04",
     years: "2019–2021",
-    title: "Web",
-    text: "Diseño WordPress, SEO y campañas en Innova Consultores, mientras sacaba el ciclo superior de Desarrollo de Aplicaciones Web."
+    title: "Diseño y desarrollo web",
+    text: "Diseño WordPress, SEO y campañas digitales en Innova Consultores mientras cursaba el ciclo superior de Desarrollo de Aplicaciones Web.",
+    sprite: "window"
   },
   {
+    code: "ETAPA 05",
     years: "2021–hoy",
-    title: "Software .NET",
-    text: "Cwellt, Serikat y, desde 2024, Plexus Tech: del móvil y la web al backend, la nube y la migración de sistemas legacy."
+    title: "Ingeniería de software e IA",
+    text: "Cwellt, Serikat y, desde 2024, Plexus Tech: del móvil y el frontend al backend .NET, Azure, la modernización de grandes sistemas legacy y la ingeniería de contexto con IA.",
+    sprite: "anvil"
   }
 ];
 
 const achievements = [
   {
     scope: "Plexus Tech",
-    title: "Refactorizar un sistema de más de 300 repositorios",
-    text: "Participo en su paso a microservicios .NET sobre Azure. La meta es menos deuda técnica, más escalabilidad y un equipo que despliega con más rapidez. Es un trabajo de equipo y aún está en marcha."
+    title: "Modernizar un ecosistema de más de 300 repositorios",
+    text: "Participo en su evolución progresiva hacia microservicios .NET sobre Azure. El objetivo es reducir deuda técnica, ganar trazabilidad y desplegar con confianza sin detener el negocio."
   },
   {
     scope: "Plexus Tech",
-    title: "De desarrollar a acompañar",
-    text: "Además de programar, tutorizo a compañeros nuevos, analizo y estimo proyectos y documento procesos y APIs. Es la parte del oficio que más me gusta cuidar."
+    title: "De programar a acompañar y analizar",
+    text: "Además del código, tutorizo a compañeros que se incorporan, analizo requisitos, estimo alcances y documento procesos y APIs. Es la faceta humana del oficio que más disfruto cuidar."
   },
   {
     scope: "Cwellt",
-    title: "Software donde fallar no es una opción",
-    text: "Apps móviles con Xamarin.Forms y web con React para el sector aeronáutico y clientes internacionales, con requisitos de fiabilidad estrictos. Refactoricé módulos clave para reducir errores en producción."
+    title: "Software aeronáutico donde fallar no es una opción",
+    text: "Aplicaciones móviles y web para el sector aeronáutico y clientes internacionales con requisitos estrictos de fiabilidad. Refactoricé módulos clave para reducir incidencias en producción."
   },
   {
     scope: "Serikat",
-    title: "Estabilizar entregas críticas",
-    text: "APIs REST con ASP.NET Core y servicios en Azure. En fases de entrega crítica, el análisis de causa raíz me sirvió para resolver incidencias complejas y estabilizar releases."
+    title: "Estabilizar entregas críticas en producción",
+    text: "APIs REST con ASP.NET Core y servicios en Azure. En fases de entrega exigentes, el análisis riguroso de causa raíz permitió resolver cuellos de botella complejos y estabilizar releases."
   },
   {
     scope: "Gato Salvaje",
-    title: "Un año en The Waylanders",
-    text: "Modelado 3D, retopología, baking y mapeado UV de los modelos esculpidos en ZBrush. Mi primer trabajo en un estudio de videojuegos, en mi ciudad natal."
+    title: "Un año modelando para The Waylanders",
+    text: "Modelado 3D, retopología, baking y mapeado UV sobre esculturas en ZBrush. Mi primera experiencia dentro de un estudio de videojuegos profesional, en A Coruña."
   },
   {
-    scope: "Webs",
-    title: "Webs para negocios reales",
-    text: "Marina Melia, Vanenbikke e Innova Idiomas, entre otras. Escucho primero, ordeno el mensaje y luego diseño.",
+    scope: "Diseño web",
+    title: "Webs con identidad para negocios reales",
+    text: "Marina Melia, Vanenbikke e Innova Idiomas, entre otros proyectos. Escucho primero, ordeno el mensaje y construyo una web rápida y mantenible.",
     href: "/servicios/diseno-web/",
-    cta: "Ver el servicio"
+    cta: "Ver servicio de diseño web →"
   },
   {
-    scope: "Esta web",
-    title: "Un jardín digital que se publica desde el móvil",
-    text: "Astro estático, escritura en Markdown y un bot de Telegram propio que crea las entradas. Lo construí para tener un espacio mío, sin depender de ninguna red social.",
+    scope: "Laboratorio propio",
+    title: "Un jardín digital y herramientas local-first",
+    text: "Esta web estática en Astro conectada a un bot propio de Telegram, junto con experimentos como Noesis y Backlog Pixel para explorar software calmado y propiedad del dato.",
     href: "/projects/",
-    cta: "Ver proyectos"
+    cta: "Explorar proyectos →"
   }
 ];
 
-const principles = [
+const principles: {
+  code: string;
+  title: string;
+  text: string;
+  sprite: SpriteName;
+}[] = [
   {
-    title: "Sin fanatismo",
-    text: "Los lenguajes son herramientas. Elijo la tecnología según el problema y no me caso con ninguna."
+    code: "CRITERIO 01",
+    title: "Sin fanatismo tecnológico",
+    text: "Los lenguajes y frameworks son herramientas. Elijo la pieza adecuada según el problema, el equipo y el mantenimiento futuro, sin casarme con ninguna moda.",
+    sprite: "compass"
   },
   {
+    code: "CRITERIO 02",
     title: "Conceptos antes que sintaxis",
-    text: "La sintaxis cambia; la arquitectura, el código limpio y la claridad conceptual valen para cualquier lenguaje."
+    text: "La sintaxis caduca rápido; los límites limpios de arquitectura, los contratos claros y la legibilidad sirven en cualquier lenguaje y época.",
+    sprite: "scroll"
   },
   {
-    title: "Entender el porqué",
-    text: "Vengo de Historia, y se nota: me gusta comprender el producto, hablar con negocio y mirar desde el usuario."
+    code: "CRITERIO 03",
+    title: "Entender el porqué del negocio",
+    text: "Mi base en Historia sigue ahí: necesito comprender el contexto del producto, escuchar a negocio y pensar en la persona real que usará el sistema.",
+    sprite: "book"
   },
   {
-    title: "La IA, supervisada",
-    text: "La uso a diario para aprender y para trabajar (Claude Code, MCP, skills, agentes), pero con criterio propio. Me interesa la ingeniería de contexto."
+    code: "CRITERIO 04",
+    title: "La IA, siempre gobernada",
+    text: "Trabajo a diario con agentes, Claude Code, MCP e ingeniería de contexto, pero con criterio propio y revisión rigurosa. Acelerar sí; perder el volante, nunca.",
+    sprite: "shield"
   }
 ];
 
 const loves = [
-  "Caminar por el monte, cruzar aldeas y seguir ríos.",
-  "Correr por el paseo marítimo y Samil, y entrenar CrossFit en el box.",
-  "Leer al atardecer. Ahora, la trilogía Nacidos de la bruma.",
-  "Videojuegos: me importan sus historias y su arte.",
-  "El cine en sala, con sus planos y su fotografía.",
-  "Música tradicional y festivales como el de Ortigueira.",
-  "Café recién molido y desayunos salados.",
-  "Escribir sin pantallas alrededor."
+  "Caminar por el monte gallego, cruzar aldeas y seguir el curso de los ríos.",
+  "Correr por el paseo marítimo y Samil, y entrenar fuerza en el box de CrossFit.",
+  currentReading.length > 0
+    ? `Leer al atardecer. Ahora mismo entre manos: ${currentReading.join(" · ")}.`
+    : "Leer fantasía, historia y ensayo al caer la tarde.",
+  "Los videojuegos donde importan la dirección artística, el mundo y la historia.",
+  "El cine en sala oscura, fijándome en la fotografía y la puesta en escena.",
+  "La música de raíz y festivales como el de Ortigueira.",
+  "El café recién molido y los desayunos salados sin prisa.",
+  "Escribir en cuaderno, lejos de notificaciones y pantallas."
 ];
 
 const posts = [
   {
+    code: "ENSAYO 01",
     title: "Programar sin fanatismo",
-    text: "O por qué tener mentalidad de mercenario te liberará.",
+    text: "O por qué cultivar pragmatismo técnico te hace mejor ingeniero.",
     href: "https://vidaentredosmundos.substack.com/p/programar-sin-fanatismo"
   },
   {
+    code: "ENSAYO 02",
     title: "Entendiendo la arquitectura de software",
-    text: "Antes de ponerte a construir tu casa, cimiéntala bien.",
+    text: "Antes de levantar tabiques o elegir muebles, cimienta bien la casa.",
     href: "https://vidaentredosmundos.substack.com/p/entendiendo-la-arquitectura-de-software"
   },
   {
+    code: "ENSAYO 03",
     title: "Contra el algoritmo",
-    text: "La paz de tener un espacio digital sin depender de las redes sociales.",
+    text: "La tranquilidad de habitar un rincón propio en internet sin depender de redes sociales.",
     href: "https://vidaentredosmundos.substack.com/p/contra-el-algoritmo"
   },
   {
+    code: "ENSAYO 04",
     title: "La paradoja de la lentitud",
-    text: "O por qué correr despacio es lo único que te hará correr rápido.",
+    text: "Por qué bajar las pulsaciones y pensar despacio es la única forma de avanzar sólido.",
     href: "https://vidaentredosmundos.substack.com/p/la-paradoja-de-la-lentitud"
   }
-];
-
-const contact = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/javierllinaresbarral" },
-  { label: "GitHub", href: "https://github.com/llinagz" },
-  { label: "Manfred", href: "https://www.getmanfred.com/perfil/javi-llinares" }
 ];
 ---
 
 <BaseLayout
-  title="Sobre mí | Javi Llinares"
-  description="De la Historia al software: la trayectoria, los logros y las aficiones de Javi Llinares, desarrollador .NET en Vigo."
+  surface="paper"
+  title="Sobre mí | Javi Llinares · De la Historia a la Ingeniería de Software"
+  description="De la Historia y el 3D a la ingeniería de software .NET, Azure e IA aplicada en Plexus Tech: trayectoria, hitos, principios y vida fuera de la pantalla de Javi Llinares."
 >
-  <section class="matrix-page page-hero">
-    <div class="container relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-      <div>
-        <p class="terminal-label">~/sobre-mí</p>
-        <h1 class="page-title mt-4 text-paper">Llegué al software por el camino largo.</h1>
-        <p class="mt-8 max-w-2xl text-xl leading-9 text-terminal-text/[0.72]">
-          Soy Javi Llinares, desarrollador .NET y analista en Vigo. Licenciado en Historia, antes
-          grafista y artista 3D. Hoy me dedico a que sistemas con más de quince años de historia
-          sigan evolucionando sin romperse.
-        </p>
-      </div>
-
-      <aside class="matrix-panel rounded-[1.75rem] p-7">
-        <div class="relative">
-          {
-            portrait && (
-              <Image
-                src={portrait}
-                alt="Retrato de Javi Llinares"
-                widths={[320, 640]}
-                sizes="(min-width: 1024px) 420px, 100vw"
-                class="mb-7 aspect-[4/3] w-full rounded-2xl border border-paper/15 object-cover"
-              />
-            )
-          }
-          <dl class="grid gap-4 font-mono text-sm">
-            {
-              facts.map((fact) => (
-                <div class="grid gap-1 border-b border-paper/10 pb-4 last:border-b-0 last:pb-0 sm:grid-cols-[6rem_1fr]">
-                  <dt class="text-clay-light">{fact.key}</dt>
-                  <dd class="text-terminal-text">{fact.value}</dd>
-                </div>
-              ))
-            }
-          </dl>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <section class="paper-band section">
-    <div class="container">
-      <div class="prose-content prose-shell mx-auto">
-        <h2>Una carrera con muchos desvíos</h2>
-        <p>
-          Estudié Historia porque me interesaba entender por qué las cosas son como son. Esa
-          pregunta no me ha abandonado: es la que hago cada vez que me toca un sistema que no
-          conozco.
-        </p>
-        <p>
-          Después me atrajo la imagen. Pasé por una productora en A Coruña, estudié Animación 3D y
-          acabé en los estudios de Mediaset en Madrid, donde aprendí que en televisión todo tiene
-          que estar hecho «para antes de ayer». Luego vinieron los videojuegos: una start-up que
-          hacía un juego sobre la ansiedad, un año modelando para <em>The Waylanders</em> y unos
-          meses con ZBrush en un proyecto para Zara Home.
-        </p>
-        <p>
-          Lo que más me enganchaba no era el modelado, sino lo que había detrás: las herramientas,
-          los procesos y los sistemas. Empecé diseñando webs en WordPress, estudié Desarrollo de
-          Aplicaciones Web a distancia y en 2021 entré en el mundo .NET, donde sigo.
-        </p>
-        <p>
-          Hoy me muevo entre backend, frontend, bases de datos y despliegues. No soy especialista
-          de un solo rincón y no pretendo serlo: soy un generalista que aprende lo que haga falta.
-          Lo que sí tengo claro es que me gusta meterme en sistemas complejos, refactorizar y
-          sacar algo valioso de código antiguo.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="matrix-section section">
+  <!-- HERO: Crónica personal estilo Códice -->
+  <section class="arch-band arch-grid-whisper pb-16 pt-28 md:pb-24 md:pt-36">
     <div class="container relative">
-      <p class="terminal-label">trayectoria.log</p>
-      <h2 class="display-type mt-4 max-w-4xl text-4xl font-black leading-[0.96] text-paper md:text-6xl">
-        Cinco etapas, un mismo hilo.
-      </h2>
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink/[0.12] pb-4 font-mono text-xs text-muted">
+        <span class="inline-flex items-center gap-2">
+          <PixelSprite name="javi-book" size="sm" />
+          <span>CRÓNICA PERSONAL // SOBRE MÍ Y TRAYECTORIA</span>
+        </span>
+        <span class="font-semibold text-primary">[HISTORIA · 3D · INGENIERÍA .NET & IA]</span>
+      </div>
+
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-10">
+        <div class="lg:col-span-7" data-reveal style="--reveal-index:0">
+          <p class="arch-kicker">Vigo, Galicia · Entre dos mundos</p>
+
+          <h1 class="arch-hero-title mt-5 text-text">
+            Llegué al software por el <em class="font-normal italic text-primary">camino largo</em>.
+          </h1>
+
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-prose md:text-xl md:leading-9">
+            Soy Javi Llinares, ingeniero de software y analista en <strong class="font-semibold text-text">Plexus Tech</strong>.
+            Me licencié en Historia, trabajé en televisión y modelé en 3D para videojuegos antes de dedicarme de lleno al código.
+            Hoy cuido de que sistemas con quince años de vida evolucionen sin romperse, integro IA con criterio y{" "}
+            <a href="/servicios/diseno-web/" class="font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:text-primary-dark">
+              construyo webs con identidad propia
+            </a>.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <Button href="https://www.linkedin.com/in/javierllinaresbarral" external>
+              Trayectoria en LinkedIn ↗
+            </Button>
+            <Button href="#historia" variant="secondary">Leer la crónica completa</Button>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5" aria-label="Ficha resumida de Javi Llinares">
+          <div class="codice-card p-6 md:p-8">
+            {
+              portrait && (
+                <Image
+                  src={portrait}
+                  alt="Retrato de Javi Llinares"
+                  widths={[360, 680]}
+                  sizes="(min-width: 1024px) 440px, 100vw"
+                  class="mb-6 aspect-[4/3] w-full rounded border border-ink/[0.14] object-cover"
+                />
+              )
+            }
+
+            <div class="flex items-center justify-between border-b border-ink/[0.12] pb-3.5">
+              <span class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary">
+                <PixelSprite name="compass" size="sm" />
+                <span>FICHA // RESUMEN VITAL</span>
+              </span>
+              <span class="font-mono text-xs text-muted">~/about</span>
+            </div>
+
+            <dl class="mt-4 divide-y divide-ink/[0.08]">
+              {
+                facts.map((fact) => (
+                  <div class="py-3 first:pt-0 last:pb-0">
+                    <dt class="font-mono text-[0.68rem] font-bold uppercase tracking-[0.07em] text-primary">{fact.key}</dt>
+                    <dd class="mt-1 text-sm leading-6 text-text">{fact.value}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01: RELATO EDITORIAL -->
+  <section id="historia" class="arch-band--warm section">
+    <div class="container">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-5">
+          <p class="arch-kicker">01 — El hilo conductor</p>
+          <h2 class="arch-section-title mt-4 text-text">
+            Una carrera con desvíos que acabaron encajando.
+          </h2>
+          <blockquote class="arch-serif mt-6 rounded border-l-2 border-primary bg-surface px-5 py-4 text-base italic leading-7 text-text shadow-sm">
+            «Interrogar las fuentes antes de sacar conclusiones vale igual para un documento del siglo XVI que para un monolito en producción.»
+          </blockquote>
+        </div>
+
+        <div class="reading-column lg:col-span-7">
+          <p>
+            Estudié <strong>Historia</strong> porque me fascinaba entender por qué las cosas habían llegado a ser como son.
+            Esa pregunta nunca me ha abandonado: es exactamente la primera que me hago cada vez que abro un repositorio heredado
+            que nadie se atreve a tocar.
+          </p>
+          <p>
+            Después me atrajo la narración visual. Pasé por una productora en A Coruña, estudié Animación 3D y terminé en los
+            estudios de <strong>Mediaset en Madrid</strong>, donde aprendí lo que significa trabajar con tiempos de emisión en directo.
+            De ahí salté al desarrollo de videojuegos: una startup centrada en salud mental, un año modelando personajes y entornos
+            para <em>The Waylanders</em> y proyectos de visualización 3D para Zara Home.
+          </p>
+          <p>
+            Allí descubrí que lo que más disfrutaba no era esculpir polígonos, sino construir las herramientas, los flujos y los
+            sistemas que sostenían el trabajo del equipo. Empecé creando webs para negocios reales, cursé Desarrollo de Aplicaciones Web
+            a distancia y en 2021 entré de lleno en la ingeniería de software con <strong>.NET</strong>.
+          </p>
+          <p>
+            Hoy me muevo con naturalidad entre arquitectura backend, nube, bases de datos, frontend e integración práctica de IA.
+            No busco encerrarme en un único rincón técnico: soy un ingeniero generalista al que le gusta leer sistemas complejos,
+            ordenar el caos con calma y dejar el código más claro de como lo encontró.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02: CRONOLOGÍA POR ETAPAS -->
+  <section class="arch-band section">
+    <div class="container">
+      <div class="max-w-3xl">
+        <p class="arch-kicker">02 — Cronología</p>
+        <h2 class="arch-section-title mt-4 text-text">
+          Cinco etapas, una misma curiosidad por los sistemas y las personas.
+        </h2>
+      </div>
+
       <ol class="mt-12 grid gap-4">
         {
           stages.map((stage) => (
-            <li class="paper-panel grid gap-3 rounded-[1.5rem] p-6 md:grid-cols-[10rem_12rem_1fr] md:items-baseline md:gap-6">
-              <span class="display-type text-3xl font-black leading-none text-primary/[0.55]">
-                {stage.years}
-              </span>
-              <h3 class="text-xl font-semibold text-text">{stage.title}</h3>
-              <p class="text-base leading-7 text-muted">{stage.text}</p>
+            <li class="codice-card p-6 md:p-7">
+              <div class="grid gap-4 md:grid-cols-12 md:items-center md:gap-6">
+                <div class="flex items-center gap-3 md:col-span-3">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded border border-primary/25 bg-primary-soft">
+                    <PixelSprite name={stage.sprite} size="md" />
+                  </span>
+                  <div>
+                    <span class="block font-mono text-[0.68rem] font-bold uppercase tracking-[0.08em] text-primary">
+                      {stage.code}
+                    </span>
+                    <span class="display-type text-xl font-extrabold text-text">{stage.years}</span>
+                  </div>
+                </div>
+
+                <h3 class="arch-serif text-xl font-medium text-text md:col-span-3 md:text-2xl">
+                  {stage.title}
+                </h3>
+
+                <p class="text-sm leading-6 text-prose md:col-span-6">
+                  {stage.text}
+                </p>
+              </div>
             </li>
           ))
         }
@@ -245,37 +346,44 @@ const contact = [
     </div>
   </section>
 
-  <section class="paper-band section">
+  <!-- 03: LOGROS E HITOS -->
+  <section class="arch-band--warm section">
     <div class="container">
-      <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-        <div>
-          <p class="font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary">
-            lo que he conseguido
-          </p>
-          <h2 class="display-type mt-4 text-4xl font-black leading-[0.96] text-text md:text-6xl">
-            Lo que he hecho, sin adornos.
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="arch-kicker">03 — Hitos en trinchera</p>
+          <h2 class="arch-section-title mt-4 text-text">
+            Lo que he construido y cuidado, sin adornos.
           </h2>
         </div>
-        <p class="max-w-2xl text-lg leading-8 text-muted">
-          No tengo cifras de ventas ni métricas heroicas. Tengo trabajo en sistemas reales,
-          algunos muy grandes, y un criterio que he ido puliendo en cada uno.
+        <p class="text-base leading-7 text-muted lg:col-span-5">
+          Sin métricas infladas ni eslóganes vacíos: proyectos reales en consultoría, industria aeronáutica, videojuegos y web donde tocaba responder con oficio.
         </p>
       </div>
 
-      <div class="mt-12 grid gap-5 md:grid-cols-2">
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
         {
           achievements.map((item) => (
-            <article class="paper-panel flex flex-col justify-between rounded-[1.5rem] p-7">
+            <article class="codice-card flex flex-col justify-between p-7">
               <div>
-                <Badge tone="soft">{item.scope}</Badge>
-                <h3 class="mt-5 text-xl font-semibold leading-snug text-text">{item.title}</h3>
-                <p class="mt-4 text-sm leading-6 text-muted">{item.text}</p>
+                <span class="codice-badge">{item.scope}</span>
+                <h3 class="arch-serif mt-4 text-xl font-medium leading-snug text-text md:text-2xl">
+                  {item.title}
+                </h3>
+                <p class="mt-3 text-sm leading-6 text-prose">{item.text}</p>
               </div>
-              {item.href && (
-                <a class="mt-6 text-sm font-semibold text-primary hover:underline" href={item.href}>
-                  {item.cta}
-                </a>
-              )}
+              {
+                item.href && (
+                  <div class="mt-6 border-t border-ink/[0.1] pt-4">
+                    <a
+                      class="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.07em] text-primary transition hover:translate-x-0.5 hover:text-primary-dark"
+                      href={item.href}
+                    >
+                      {item.cta}
+                    </a>
+                  </div>
+                )
+              }
             </article>
           ))
         }
@@ -283,110 +391,213 @@ const contact = [
     </div>
   </section>
 
-  <section class="matrix-section section">
-    <div class="container relative grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-      <div>
-        <p class="terminal-label">como-trabajo.md</p>
-        <h2 class="display-type mt-4 text-4xl font-black leading-[0.96] text-paper md:text-6xl">
-          Cómo trabajo.
+  <!-- 04: CÓMO TRABAJO + FUERA DE LA CONSOLA -->
+  <section class="arch-band section">
+    <div class="container">
+      <div class="max-w-3xl">
+        <p class="arch-kicker">04 — Principios de oficio</p>
+        <h2 class="arch-section-title mt-4 text-text">
+          Cómo entiendo el trabajo diario en ingeniería.
         </h2>
       </div>
-      <div class="grid gap-4 md:grid-cols-2">
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
         {
           principles.map((item) => (
-            <article class="paper-panel rounded-[1.5rem] p-6">
-              <h3 class="text-lg font-semibold text-text">{item.title}</h3>
-              <p class="mt-3 text-sm leading-6 text-muted">{item.text}</p>
+            <article class="codice-card codice-card--interactive p-7">
+              <div class="flex items-center justify-between border-b border-ink/[0.1] pb-3.5">
+                <span class="font-mono text-xs font-bold tracking-[0.08em] text-primary">{item.code}</span>
+                <PixelSprite name={item.sprite} size="md" />
+              </div>
+              <h3 class="arch-serif mt-4 text-xl font-medium text-text md:text-2xl">{item.title}</h3>
+              <p class="mt-3 text-sm leading-6 text-prose">{item.text}</p>
             </article>
           ))
         }
       </div>
-    </div>
-  </section>
 
-  <section class="paper-band section">
-    <div class="container grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-      <div>
-        <p class="font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary">
-          fuera de la pantalla
-        </p>
-        <h2 class="display-type mt-4 text-4xl font-black leading-[0.96] text-text md:text-6xl">
-          Lo que me hace vibrar.
-        </h2>
-        <p class="editorial-serif mt-6 max-w-md text-xl leading-8 text-muted">
-          Mi día perfecto tiene poco de productivo y mucho de atención.
-        </p>
-        <a
-          class="mt-6 inline-block text-sm font-semibold text-primary hover:underline"
-          href="https://vidaentredosmundos.substack.com/p/un-dia-perfecto"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Leer «Un día perfecto»
-        </a>
-      </div>
-      <ul class="editorial-serif grid gap-x-10 gap-y-5 text-xl leading-8 text-prose md:grid-cols-2">
-        {loves.map((item) => <li class="border-t border-border pt-4">{item}</li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="matrix-section section">
-    <div class="container relative">
-      <div class="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
-        <div>
-          <p class="terminal-label">newsletter.substack</p>
-          <h2 class="display-type mt-4 text-4xl font-black leading-[0.96] text-paper md:text-6xl">
-            Escribo para pensar despacio.
-          </h2>
+      <!-- Bloque vital fuera de la pantalla -->
+      <div class="codice-sheet mt-14 p-6 md:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink/[0.12] pb-4">
+          <span class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary">
+            <span class="codice-live-dot inline-block h-2 w-2 bg-clay" aria-hidden="true"></span>
+            <span>FUERA DE LA PANTALLA // LO QUE ME HACE VIBRAR</span>
+          </span>
+          {
+            nowEntry && (
+              <span class="font-mono text-xs text-muted">
+                pulso actualizado el {formatDate(nowEntry.data.updated)}
+              </span>
+            )
+          }
         </div>
-        <p class="max-w-xl text-lg leading-8 text-terminal-text/[0.72]">
-          <em>Vida entre dos mundos</em> reúne reflexiones y aprendizajes lentos en un mundo que va
-          muy rápido. Los dos mundos son el técnico y el humano, y me interesa sobre todo lo que
-          pasa cuando se tocan.
-        </p>
+
+        <div class="mt-6 grid gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <p class="arch-serif text-2xl font-medium leading-snug text-text">
+              Mi día perfecto tiene poco de hiperproductividad y mucho de atención.
+            </p>
+            <p class="mt-3 text-sm leading-6 text-muted">
+              Cuando cierro el editor busco monte, lecturas largas, deporte y conversación sin prisa.
+            </p>
+            <a
+              class="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary underline decoration-primary/35 underline-offset-4 hover:text-primary-dark"
+              href="https://vidaentredosmundos.substack.com/p/un-dia-perfecto"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Leer «Un día perfecto» ↗
+            </a>
+          </div>
+
+          <ul class="grid gap-3 sm:grid-cols-2 lg:col-span-8">
+            {
+              loves.map((item) => (
+                <li class="flex items-baseline gap-2.5 rounded border border-ink/[0.1] bg-surface p-3.5 text-sm leading-6 text-prose">
+                  <span class="font-mono text-xs font-bold text-primary">▪</span>
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05: ESCRITURA Y NEWSLETTER -->
+  <section class="arch-band--warm section">
+    <div class="container">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div class="max-w-3xl">
+          <p class="arch-kicker">05 — Escritura lenta</p>
+          <h2 class="arch-section-title mt-4 text-text">
+            Escribo en público para pensar despacio.
+          </h2>
+          <p class="mt-4 text-base leading-7 text-prose">
+            Tanto en mi <a href="/jardin" class="font-semibold text-primary underline decoration-primary/35 underline-offset-4">jardín digital</a> como en la newsletter <em>Vida entre dos mundos</em> exploro la frontera entre el oficio técnico y la mirada humanista.
+          </p>
+        </div>
+
+        <Button href="https://vidaentredosmundos.substack.com/" external>
+          Suscribirme en Substack ↗
+        </Button>
       </div>
 
-      <div class="mt-12 grid gap-4 md:grid-cols-2">
+      <div class="mt-10 grid gap-5 md:grid-cols-2">
         {
           posts.map((post) => (
             <a
-              class="paper-panel group rounded-[1.5rem] p-6 transition duration-200 hover:-translate-y-1 hover:border-primary/35"
+              class="codice-card group flex flex-col justify-between p-6 md:p-7"
               href={post.href}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <h3 class="text-lg font-semibold text-text group-hover:text-primary">{post.title}</h3>
-              <p class="mt-3 text-sm leading-6 text-muted">{post.text}</p>
+              <div>
+                <span class="font-mono text-[0.7rem] font-bold uppercase tracking-[0.08em] text-primary">
+                  {post.code} · SUBSTACK
+                </span>
+                <h3 class="arch-serif mt-3 text-xl font-medium text-text transition-colors group-hover:text-primary md:text-2xl">
+                  {post.title}
+                </h3>
+                <p class="mt-2.5 text-sm leading-6 text-muted">{post.text}</p>
+              </div>
+              <span class="mt-5 font-mono text-xs font-bold text-primary">
+                Leer edición ↗
+              </span>
             </a>
           ))
         }
       </div>
-
-      <div class="mt-10">
-        <Button href="https://vidaentredosmundos.substack.com/" external>Suscribirme</Button>
-      </div>
     </div>
   </section>
 
-  <section class="paper-band section">
-    <div class="container">
-      <div class="prose-content prose-shell mx-auto text-center">
-        <h2>Si algo de esto te resuena, escríbeme.</h2>
-        <p>
-          Me interesan los proyectos que mezclan tecnología con humanidad, cultura y conexión real.
-          Y siempre hay café.
-        </p>
-      </div>
-      <div class="mt-8 flex flex-wrap justify-center gap-4">
-        <Button href="mailto:hola@javierllinares.eu">hola@javierllinares.eu</Button>
-        {
-          contact.map((link) => (
-            <Button href={link.href} variant="secondary" external>
-              {link.label}
-            </Button>
-          ))
-        }
+  <!-- 06: CONTACTO FINAL ESTILO HOGUERA -->
+  <section class="arch-cta-band py-20 md:py-28">
+    <div class="container relative">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <p class="terminal-label">06 — Punto de encuentro</p>
+          <h2 class="arch-section-title mt-4 text-paper">
+            Si algo de esta historia te resuena, escríbeme.
+          </h2>
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-terminal-text/[0.78]">
+            Me encantan las conversaciones que cruzan ingeniería, arquitectura de software, cultura y proyectos hechos con cariño. Y siempre hay buen café de por medio.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="codice-dialog p-6 md:p-8">
+            <div class="flex items-center gap-4 border-b border-paper/[0.16] pb-5">
+              <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded border border-clay-light/40 bg-terminal">
+                <PixelSprite name="bonfire" size="xl" />
+              </div>
+              <div>
+                <p class="font-mono text-[0.7rem] font-bold uppercase tracking-[0.09em] text-clay-light">
+                  ★ Conversación abierta
+                </p>
+                <h3 class="arch-serif mt-1 text-2xl font-medium leading-snug text-paper">
+                  Dónde encontrarme
+                </h3>
+              </div>
+            </div>
+
+            <div class="mt-6 grid gap-3 font-mono text-xs">
+              <a
+                href="mailto:hola@javierllinares.eu"
+                class="codice-choice flex items-center justify-between rounded border border-paper/30 bg-primary px-4 py-3.5 font-bold text-paper transition hover:bg-primary-dark"
+              >
+                <span class="inline-flex items-center gap-2.5">
+                  <span class="codice-choice__arrow inline-block text-clay-light" aria-hidden="true">▶</span>
+                  <span>hola@javierllinares.eu</span>
+                </span>
+                <span aria-hidden="true">✉</span>
+              </a>
+
+              <a
+                href="/servicios/diseno-web/"
+                class="codice-choice flex items-center justify-between rounded border border-paper/20 bg-paper/[0.08] px-4 py-3.5 font-semibold text-terminal-text transition hover:border-paper/40 hover:bg-paper/[0.14]"
+              >
+                <span class="inline-flex items-center gap-2.5">
+                  <span class="codice-choice__arrow inline-block text-clay-light" aria-hidden="true">▶</span>
+                  <span>Servicios de creación y diseño web</span>
+                </span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="mt-6 border-t border-paper/[0.14] pt-4 font-mono text-xs text-terminal-text/[0.66]">
+              <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <a
+                  class="underline decoration-paper/25 underline-offset-4 transition hover:text-clay-light"
+                  href="https://www.linkedin.com/in/javierllinaresbarral"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn ↗
+                </a>
+                <span>·</span>
+                <a
+                  class="underline decoration-paper/25 underline-offset-4 transition hover:text-clay-light"
+                  href="https://github.com/llinagz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub ↗
+                </a>
+                <span>·</span>
+                <a
+                  class="underline decoration-paper/25 underline-offset-4 transition hover:text-clay-light"
+                  href="https://www.getmanfred.com/perfil/javi-llinares"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Manfred ↗
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>

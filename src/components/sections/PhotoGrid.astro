@@ -27,10 +27,10 @@ const items = await Promise.all(
 
 <ul class="columns-1 gap-6 sm:columns-2 lg:columns-3">
   {
-    items.map(({ photo, large }) => (
-      <li class="mb-8 break-inside-avoid">
+    items.map(({ photo, large }, idx) => (
+      <li class="mb-6 break-inside-avoid">
         <a
-          class="group block"
+          class="codice-card group block overflow-hidden p-3.5"
           href={`/carrete/${photo.data.slug}`}
           data-lightbox
           data-src={large.src}
@@ -40,7 +40,12 @@ const items = await Promise.all(
           data-alt={photoAlt(photo)}
           data-meta={photoMeta(photo)}
         >
-          <div class="overflow-hidden rounded-xl border border-border bg-surface">
+          <div class="mb-2.5 flex items-center justify-between font-mono text-[0.66rem] uppercase tracking-[0.08em] text-muted">
+            <span class="font-bold text-primary">FOT. #{String(idx + 1).padStart(2, "0")}</span>
+            <span>{photo.data.location ?? "Archivo"}</span>
+          </div>
+
+          <div class="overflow-hidden rounded-sm border border-ink/[0.14] bg-paper">
             <Image
               class="h-auto w-full transition duration-500 group-hover:scale-[1.02]"
               {...photoSource(photo)}
@@ -49,13 +54,24 @@ const items = await Promise.all(
               sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
             />
           </div>
-          <p class="mt-3 font-semibold leading-snug text-text group-hover:text-primary">{photo.data.title}</p>
-          <p class="mt-1 font-mono text-xs leading-5 text-muted">{photoMeta(photo)}</p>
-          {
-            photo.data.topics.length > 0 && (
-              <p class="mt-1 font-mono text-xs leading-5 text-primary">{photo.data.topics.map((topic) => `#${topic}`).join(" ")}</p>
-            )
-          }
+
+          <div class="pt-3.5">
+            <p class="arch-serif text-lg font-medium leading-snug text-text transition-colors group-hover:text-primary">
+              {photo.data.title}
+            </p>
+            <p class="mt-1 font-mono text-[0.72rem] leading-5 text-muted">{photoMeta(photo)}</p>
+            {
+              photo.data.topics.length > 0 && (
+                <div class="mt-2.5 flex flex-wrap gap-1.5 border-t border-ink/[0.08] pt-2.5">
+                  {photo.data.topics.map((topic) => (
+                    <span class="rounded-sm border border-primary/20 bg-primary-soft px-2 py-0.5 font-mono text-[0.66rem] font-semibold text-primary-dark">
+                      #{topic}
+                    </span>
+                  ))}
+                </div>
+              )
+            }
+          </div>
         </a>
       </li>
     ))

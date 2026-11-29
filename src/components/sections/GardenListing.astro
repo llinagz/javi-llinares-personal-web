@@ -1,8 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Card from "@/components/ui/Card.astro";
-import Badge from "@/components/ui/Badge.astro";
+import PixelSprite from "@/components/ui/PixelSprite.astro";
+import type { SpriteName } from "@/lib/sprites";
 import {
   excerpt,
   formatDate,
@@ -11,6 +11,7 @@ import {
   lastTended,
   readingTime,
   type GardenEntry,
+  type GardenStage,
   type GardenType
 } from "@/lib/content";
 
@@ -20,6 +21,19 @@ interface Props {
 }
 
 const { entries, activeType } = Astro.props;
+
+const stageSprites: Record<GardenStage, SpriteName> = {
+  semilla: "seed",
+  creciendo: "sprout",
+  perenne: "tree"
+};
+
+const stageLegend: { stage: GardenStage; sprite: SpriteName; hint: string }[] = [
+  { stage: "semilla", sprite: "seed", hint: "Apunte inicial recién plantado" },
+  { stage: "creciendo", sprite: "sprout", hint: "Nota en desarrollo que sigo regando" },
+  { stage: "perenne", sprite: "tree", hint: "Ensayo asentado y revisado a fondo" }
+];
+
 const filters = [
   { href: "/jardin", label: "Todo", active: !activeType },
   ...(Object.entries(gardenTypes) as [GardenType, string][]).map(([type, label]) => ({
@@ -28,79 +42,166 @@ const filters = [
     active: activeType === type
   }))
 ];
-const title = activeType ? `${gardenTypes[activeType]} | Jardín | Javi Llinares` : "Jardín | Javi Llinares";
+
+const title = activeType ? `${gardenTypes[activeType]} | Jardín | Javi Llinares` : "Jardín digital | Javi Llinares";
 ---
 
-<BaseLayout title={title} description="El jardín de Javi Llinares: pensamientos, reflexiones, artículos y análisis de libros y videojuegos, en distintos grados de madurez.">
-  <section class="matrix-page page-hero">
+<BaseLayout
+  surface="paper"
+  title={title}
+  description="El jardín digital de Javi Llinares: pensamientos, reflexiones, artículos de arquitectura de software y análisis de libros y videojuegos, en distintos grados de madurez."
+>
+  <section class="arch-band arch-grid-whisper pb-14 pt-28 md:pb-20 md:pt-36">
     <div class="container relative">
-      <div class="section-heading">
-        <p class="terminal-label">./jardin</p>
-        <h1 class="page-title mt-4 text-paper">
-          Un jardín que voy cuidando.
-        </h1>
-        <p class="mt-6 text-lg leading-8 text-terminal-text/[0.72]">
-          Ideas que empiezan como semilla, crecen con el tiempo y algunas llegan a perennes.
-          Importa menos cuándo las escribí que cuándo las regué por última vez.
-        </p>
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink/[0.12] pb-4 font-mono text-xs text-muted">
+        <span class="inline-flex items-center gap-2">
+          <PixelSprite name="sprout" size="sm" />
+          <span>ARCHIVO VIVO // JARDÍN DIGITAL</span>
+        </span>
+        <span class="font-semibold text-primary">
+          [{entries.length} {entries.length === 1 ? "PIEZA PUBLICADA" : "PIEZAS PUBLICADAS"}]
+        </span>
       </div>
-      <nav class="mt-10 flex flex-wrap gap-3" aria-label="Filtrar por tipo">
-        {
-          filters.map((filter) => (
-            <a
-              class:list={[
-                "rounded-full border px-4 py-2 font-mono text-sm transition",
-                filter.active
-                  ? "border-paper bg-paper text-ink"
-                  : "border-paper/20 text-terminal-text/[0.78] hover:border-paper/50 hover:text-paper"
-              ]}
-              href={filter.href}
-              aria-current={filter.active ? "page" : undefined}
-            >
-              {filter.label}
-            </a>
-          ))
-        }
-      </nav>
+
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7" data-reveal style="--reveal-index:0">
+          <p class="arch-kicker">
+            {activeType ? `Jardín · Filtro: ${gardenTypes[activeType]}` : "Escritura lenta · Notas y ensayos"}
+          </p>
+
+          <h1 class="arch-hero-title mt-5 text-text">
+            Un jardín que voy <em class="font-normal italic text-primary">cuidando con el tiempo</em>.
+          </h1>
+
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-prose">
+            Aquí no publico en orden cronológico estricto como un feed: las ideas nacen como semilla, crecen al volver sobre ellas y algunas llegan a perennes. Importa menos cuándo las escribí que cuándo las regué por última vez.
+          </p>
+        </div>
+
+        <aside class="lg:col-span-5" aria-label="Estados de madurez del jardín">
+          <div class="codice-sheet p-5">
+            <div class="flex items-center justify-between border-b border-ink/[0.12] pb-3 font-mono text-[0.7rem] font-bold uppercase tracking-[0.08em] text-primary">
+              <span>LEYENDA // MADUREZ DE LAS NOTAS</span>
+              <a href="/rss.xml" class="underline decoration-primary/35 underline-offset-4 hover:text-primary-dark">
+                RSS ↗
+              </a>
+            </div>
+            <ul class="mt-3.5 space-y-2.5 text-xs">
+              {
+                stageLegend.map((item) => (
+                  <li class="flex items-center gap-3 rounded border border-ink/[0.1] bg-surface px-3 py-2">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border border-primary/25 bg-primary-soft">
+                      <PixelSprite name={item.sprite} size="sm" />
+                    </span>
+                    <div>
+                      <span class="font-mono font-bold uppercase tracking-[0.06em] text-text">
+                        {gardenStages[item.stage].label}
+                      </span>
+                      <span class="ml-1.5 text-muted">— {item.hint}</span>
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-ink/[0.12] pt-6">
+        <nav class="flex flex-wrap gap-2" aria-label="Filtrar por tipo">
+          {
+            filters.map((filter) => (
+              <a
+                class:list={[
+                  "rounded border px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-[0.06em] transition",
+                  filter.active
+                    ? "border-primary bg-primary text-white shadow-[2px_2px_0_rgba(22,82,78,0.24)]"
+                    : "border-ink/[0.16] bg-surface text-muted hover:border-primary hover:text-primary"
+                ]}
+                href={filter.href}
+                aria-current={filter.active ? "page" : undefined}
+              >
+                {filter.label}
+              </a>
+            ))
+          }
+        </nav>
+
+        <a
+          href="/temas"
+          class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary transition hover:translate-x-0.5"
+        >
+          <PixelSprite name="tag" size="sm" />
+          <span>Recorrer por #temas →</span>
+        </a>
+      </div>
     </div>
   </section>
 
-  <section class="paper-band py-14 md:py-20">
+  <section class="arch-band--warm py-14 md:py-20">
     <div class="container">
       {
         entries.length === 0 ? (
-          <p class="editorial-serif text-2xl text-ink">Todavía no hay nada plantado en este rincón.</p>
+          <div class="codice-sheet p-8 text-center">
+            <p class="arch-serif text-2xl text-text">Todavía no hay nada plantado en este rincón.</p>
+            <p class="mt-2 text-sm text-muted">Prueba a volver a la vista general del jardín.</p>
+          </div>
         ) : (
-          <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {entries.map((entry) => (
-              <Card href={`/jardin/${entry.data.slug}`}>
-                {entry.data.image && (
-                  <div class="-mx-6 -mt-6 mb-5 overflow-hidden border-b border-primary/10 bg-primary-soft">
-                    <Image
-                      class="h-56 w-full object-cover grayscale-[0.15]"
-                      src={entry.data.image}
-                      alt=""
-                      aria-hidden="true"
-                      widths={[400, 640, 800]}
-                      sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
-                    />
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {entries.map((entry) => {
+              const stage = gardenStages[entry.data.stage];
+              const sprite = stageSprites[entry.data.stage];
+              return (
+                <a class="codice-card group flex flex-col justify-between overflow-hidden" href={`/jardin/${entry.data.slug}`}>
+                  <div>
+                    <div class="flex items-center justify-between border-b border-ink/[0.1] bg-paper/[0.6] px-5 py-2.5 font-mono text-[0.7rem]">
+                      <span class="font-bold uppercase tracking-[0.08em] text-primary">
+                        {gardenTypes[entry.data.type]}
+                      </span>
+                      <span class="inline-flex items-center gap-1.5 rounded-sm border border-primary/20 bg-primary-soft px-2 py-0.5 font-semibold text-primary-dark">
+                        <PixelSprite name={sprite} size="sm" />
+                        <span>{stage.label}</span>
+                      </span>
+                    </div>
+
+                    {entry.data.image && (
+                      <div class="overflow-hidden border-b border-ink/[0.1] bg-primary-soft">
+                        <Image
+                          class="h-52 w-full object-cover transition duration-300 group-hover:scale-[1.015]"
+                          src={entry.data.image}
+                          alt=""
+                          aria-hidden="true"
+                          widths={[400, 640, 800]}
+                          sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+                        />
+                      </div>
+                    )}
+
+                    <div class="p-6 md:p-7">
+                      <h2 class="arch-serif text-xl font-medium leading-snug text-text transition-colors group-hover:text-primary md:text-2xl">
+                        {entry.data.title}
+                      </h2>
+                      <p class="mt-3 text-sm leading-6 text-prose">{excerpt(entry)}</p>
+
+                      {entry.data.topics.length > 0 && (
+                        <div class="mt-4 flex flex-wrap gap-1.5">
+                          {entry.data.topics.slice(0, 3).map((topic) => (
+                            <span class="rounded-sm border border-ink/[0.12] bg-paper/[0.7] px-2 py-0.5 font-mono text-[0.68rem] text-muted">
+                              #{topic}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
-                )}
-                <div class="flex items-center justify-between gap-3">
-                  <Badge tone="soft">{gardenTypes[entry.data.type]}</Badge>
-                  <span class="font-mono text-xs text-muted">
-                    {gardenStages[entry.data.stage].icon} {gardenStages[entry.data.stage].label}
-                  </span>
-                </div>
-                <h2 class="mt-5 text-xl font-semibold leading-snug text-text group-hover:text-primary">
-                  {entry.data.title}
-                </h2>
-                <p class="mt-3 text-sm leading-6 text-muted">{excerpt(entry)}</p>
-                <p class="mt-6 font-mono text-xs text-muted">
-                  {formatDate(lastTended(entry))} · {readingTime(entry.body)}
-                </p>
-              </Card>
-            ))}
+
+                  <div class="flex items-center justify-between gap-3 border-t border-ink/[0.1] bg-paper/[0.5] px-6 py-3.5 font-mono text-xs text-muted">
+                    <span>{formatDate(lastTended(entry))} · {readingTime(entry.body)}</span>
+                    <span class="font-bold text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         )
       }

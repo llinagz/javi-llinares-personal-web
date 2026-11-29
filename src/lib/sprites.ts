@@ -16,4 +16,7 @@ export type SpriteName =
   | "seed"
   | "sprout"
   | "tree"
-  | "bonfire";
+  | "bonfire"
+  | "camera"
+  | "tag"
+  | "window";

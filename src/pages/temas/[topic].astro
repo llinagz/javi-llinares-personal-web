@@ -1,15 +1,17 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PhotoGrid from "@/components/sections/PhotoGrid.astro";
-import Badge from "@/components/ui/Badge.astro";
-import Card from "@/components/ui/Card.astro";
+import PixelSprite from "@/components/ui/PixelSprite.astro";
+import type { SpriteName } from "@/lib/sprites";
 import {
   excerpt,
   formatDate,
+  gardenStages,
   gardenTypes,
   getTopicIndex,
   lastTended,
   readingTime,
+  type GardenStage,
   type TopicIndexEntry
 } from "@/lib/content";
 
@@ -22,42 +24,85 @@ export async function getStaticPaths() {
 
 const { topic } = Astro.props as { topic: TopicIndexEntry };
 const total = topic.entries.length + topic.photos.length;
+
+const stageSprites: Record<GardenStage, SpriteName> = {
+  semilla: "seed",
+  creciendo: "sprout",
+  perenne: "tree"
+};
 ---
 
 <BaseLayout
-  title={`#${topic.label} | Javi Llinares`}
-  description={`Entradas del jardín y fotos del carrete con el tema «${topic.label}».`}
+  surface="paper"
+  title={`#${topic.label} | Temas | Javi Llinares`}
+  description={`Entradas del jardín y fotografías del carrete etiquetadas bajo el tema «${topic.label}».`}
 >
-  <section class="matrix-page page-hero">
+  <section class="arch-band arch-grid-whisper pb-14 pt-28 md:pb-20 md:pt-36">
     <div class="container relative">
-      <div class="section-heading">
-        <a class="terminal-link" href="/temas">← Temas</a>
-        <p class="terminal-label mt-8">./temas/{topic.slug}</p>
-        <h1 class="page-title mt-4 text-paper">#{topic.label}</h1>
-        <p class="mt-6 text-lg leading-8 text-terminal-text/[0.72]">
-          {total} {total === 1 ? "cosa" : "cosas"} con este tema, entre el jardín y el carrete.
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink/[0.12] pb-4 font-mono text-xs text-muted">
+        <a
+          class="inline-flex items-center gap-2 font-bold text-primary transition hover:-translate-x-0.5 hover:text-primary-dark"
+          href="/temas"
+        >
+          <span>← Volver a todos los temas</span>
+        </a>
+        <span class="font-semibold text-primary">
+          [./temas/{topic.slug} · {total} {total === 1 ? "PIEZA" : "PIEZAS"}]
+        </span>
+      </div>
+
+      <div class="max-w-3xl">
+        <p class="arch-kicker">Hilo temático</p>
+        <h1 class="arch-hero-title mt-4 text-text">#{topic.label}</h1>
+        <p class="mt-5 text-lg leading-8 text-prose">
+          {total} {total === 1 ? "publicación" : "publicaciones"} conectadas por este tema entre el jardín digital y el carrete fotográfico.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="paper-band py-14 md:py-20">
+  <section class="arch-band--warm py-14 md:py-20">
     <div class="container">
       {
         topic.entries.length > 0 && (
-          <div class:list={[topic.photos.length > 0 && "mb-14"]}>
-            <h2 class="terminal-label text-primary">Jardín</h2>
-            <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {topic.entries.map((entry) => (
-                <Card href={`/jardin/${entry.data.slug}`}>
-                  <Badge tone="soft">{gardenTypes[entry.data.type]}</Badge>
-                  <h3 class="mt-5 text-xl font-semibold leading-snug text-text group-hover:text-primary">{entry.data.title}</h3>
-                  <p class="mt-3 text-sm leading-6 text-muted">{excerpt(entry)}</p>
-                  <p class="mt-6 font-mono text-xs text-muted">
-                    {formatDate(lastTended(entry))} · {readingTime(entry.body)}
-                  </p>
-                </Card>
-              ))}
+          <div class:list={[topic.photos.length > 0 && "mb-16"]}>
+            <div class="mb-6 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary">
+              <PixelSprite name="sprout" size="sm" />
+              <h2>En el jardín ({topic.entries.length})</h2>
+            </div>
+
+            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {topic.entries.map((entry) => {
+                const stage = gardenStages[entry.data.stage];
+                const sprite = stageSprites[entry.data.stage];
+                return (
+                  <a class="codice-card group flex flex-col justify-between overflow-hidden" href={`/jardin/${entry.data.slug}`}>
+                    <div>
+                      <div class="flex items-center justify-between border-b border-ink/[0.1] bg-paper/[0.6] px-5 py-2.5 font-mono text-[0.7rem]">
+                        <span class="font-bold uppercase tracking-[0.08em] text-primary">
+                          {gardenTypes[entry.data.type]}
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 rounded-sm border border-primary/20 bg-primary-soft px-2 py-0.5 font-semibold text-primary-dark">
+                          <PixelSprite name={sprite} size="sm" />
+                          <span>{stage.label}</span>
+                        </span>
+                      </div>
+
+                      <div class="p-6">
+                        <h3 class="arch-serif text-xl font-medium leading-snug text-text transition-colors group-hover:text-primary">
+                          {entry.data.title}
+                        </h3>
+                        <p class="mt-3 text-sm leading-6 text-prose">{excerpt(entry)}</p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between border-t border-ink/[0.1] bg-paper/[0.5] px-6 py-3.5 font-mono text-xs text-muted">
+                      <span>{formatDate(lastTended(entry))} · {readingTime(entry.body)}</span>
+                      <span class="font-bold text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+                    </div>
+                  </a>
+                );
+              })}
             </div>
           </div>
         )
@@ -65,7 +110,10 @@ const total = topic.entries.length + topic.photos.length;
       {
         topic.photos.length > 0 && (
           <div>
-            <h2 class="terminal-label mb-5 text-primary">Carrete</h2>
+            <div class="mb-6 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary">
+              <PixelSprite name="camera" size="sm" />
+              <h2>En el carrete ({topic.photos.length})</h2>
+            </div>
             <PhotoGrid photos={topic.photos} />
           </div>
         )

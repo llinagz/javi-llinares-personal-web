@@ -1,6 +1,4 @@
 ---
-import "@fontsource-variable/literata";
-import "@fontsource-variable/literata/wght-italic.css";
 import { Image } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Badge from "@/components/ui/Badge.astro";
@@ -25,7 +23,7 @@ const summary = excerpt(entry);
 const watered = data.updated && data.updated.getTime() !== data.created.getTime() ? data.updated : undefined;
 ---
 
-<BaseLayout title={`${data.title} | Javi Llinares`} description={summary} image={data.image} type="article">
+<BaseLayout surface="paper" title={`${data.title} | Javi Llinares`} description={summary} image={data.image} type="article">
   <article class="reading-page pb-24 pt-28 md:pt-36">
     <div class="container">
       <div class="reading-shell">

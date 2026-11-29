@@ -1,132 +1,250 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Button from "@/components/ui/Button.astro";
-import Badge from "@/components/ui/Badge.astro";
+import PixelSprite from "@/components/ui/PixelSprite.astro";
+import type { SpriteName } from "@/lib/sprites";
 
-const principles = [
+const principles: {
+  code: string;
+  title: string;
+  subtitle: string;
+  text: string;
+  sprite: SpriteName;
+}[] = [
   {
-    title: "Comunicación clara",
-    text: "Antes de diseñar, ordenamos qué quieres contar, a quién se lo cuentas y qué necesita entender esa persona."
+    code: "PRINCIPIO 01",
+    title: "Comunicación clara antes que adornos",
+    subtitle: "Ordenar el mensaje precede a la pantalla.",
+    text: "Antes de elegir tipografías o colores, aterrizamos qué haces, a quién te diriges y qué necesita comprender quien llega por primera vez a tu web.",
+    sprite: "compass"
   },
   {
-    title: "Diseño con identidad",
-    text: "Trabajo la parte visual para que tu web tenga presencia propia sin parecer una plantilla genérica."
+    code: "PRINCIPIO 02",
+    title: "Diseño con identidad propia",
+    subtitle: "Lejos de las plantillas genéricas.",
+    text: "Cuido el ritmo de lectura, la jerarquía visual y los detalles para que tu presencia digital se sienta auténtica, serena y reconocible.",
+    sprite: "window"
   },
   {
-    title: "Rendimiento y responsive",
-    text: "La web debe cargar rápido, leerse bien y funcionar con solvencia en móvil, tablet y escritorio."
+    code: "PRINCIPIO 03",
+    title: "Ingeniería limpia y rapidez real",
+    subtitle: "Oficio de software aplicado a tu web.",
+    text: "Aplico el mismo rigor técnico de mi día a día en ingeniería: carga instantánea en móvil, accesibilidad cuidada, SEO técnico limpio y seguridad sin parches frágiles.",
+    sprite: "anvil"
   },
   {
-    title: "Autogestión posible",
-    text: "Si necesitas editar contenidos sin tocar código, WordPress puede ser una buena opción dentro del proyecto."
+    code: "PRINCIPIO 04",
+    title: "Autogestión adaptada a ti",
+    subtitle: "WordPress o Astro según lo que necesites.",
+    text: "Si necesitas editar textos, cursos o páginas sin tocar código, preparamos un WordPress limpio. Si buscas máxima velocidad y coste mínimo, la construimos a medida.",
+    sprite: "lantern"
   }
 ];
 
-const process = [
-  "Escuchar el proyecto y detectar qué necesita realmente la web.",
-  "Ordenar contenidos, mensajes principales y estructura de navegación.",
-  "Diseñar una propuesta visual coherente con tu identidad y tu público.",
-  "Construir la web cuidando rendimiento, accesibilidad básica y mantenimiento.",
-  "Publicar, revisar contigo los detalles y acompañarte en los primeros pasos."
+const processSteps = [
+  {
+    phase: "FASE 01",
+    title: "Escucha y diagnóstico honesto",
+    detail: "Conversamos sobre tu actividad, tu público y tus objetivos reales para definir qué necesita tu web —y qué sobra—."
+  },
+  {
+    phase: "FASE 02",
+    title: "Arquitectura de contenidos y mensajes",
+    detail: "Estructuramos las secciones, la navegación y el enfoque de los textos para guiar al visitante con naturalidad y sin ruido."
+  },
+  {
+    phase: "FASE 03",
+    title: "Dirección visual a medida",
+    detail: "Definimos paleta, tipografía y composición editorial coherentes con tu identidad, incluso si todavía no tienes manual de marca."
+  },
+  {
+    phase: "FASE 04",
+    title: "Construcción, rendimiento y responsive",
+    detail: "Desarrollo limpio revisado en móvil, tablet y escritorio, cuidando tiempos de carga, metadatos SEO y facilidad de mantenimiento."
+  },
+  {
+    phase: "FASE 05",
+    title: "Publicación y acompañamiento cercano",
+    detail: "Dejamos el dominio, el alojamiento y el correo listos, revisamos cada detalle juntos y te acompaño en los primeros pasos."
+  }
 ];
 
 const cases = [
   {
+    code: "CASO #01",
     name: "Marina Melia",
-    field: "Psicología",
-    text: "Una presencia profesional cercana, centrada en generar confianza y explicar servicios con calma.",
-    url: "https://www.marinamelia.com"
+    field: "Psicología sanitaria",
+    focus: "Confianza, calma visual y claridad para dar el primer paso.",
+    text: "Una presencia profesional cálida y pausada, pensada para transmitir cercanía humana, explicar la consulta sin tecnicismos y facilitar el contacto.",
+    url: "https://www.marinamelia.com",
+    domain: "marinamelia.com"
   },
   {
+    code: "CASO #02",
     name: "Vanenbikke",
-    field: "Mensajería en bicicleta",
-    text: "Una web para explicar un servicio urbano, cercano y práctico con una identidad reconocible.",
-    url: "https://www.vanenbikke.com"
+    field: "Mensajería sostenible",
+    focus: "Identidad urbana reconocible y explicación directa del servicio.",
+    text: "Una web ágil para presentar un servicio local de logística en bicicleta, diferenciarse con personalidad propia y resolver dudas de clientes al instante.",
+    url: "https://www.vanenbikke.com",
+    domain: "vanenbikke.com"
   },
   {
+    code: "CASO #03",
     name: "Innova Idiomas",
-    field: "Cursos online",
-    text: "Web orientada a visibilidad, venta de cursos y organización de una oferta formativa digital.",
-    url: "https://innovaidiomas.com"
+    field: "Formación online",
+    focus: "Organización de catálogo formativo, visibilidad y captación.",
+    text: "Plataforma orientada a ordenar una oferta amplia de cursos de idiomas, mejorar el posicionamiento y acompañar al alumno hasta la matrícula.",
+    url: "https://innovaidiomas.com",
+    domain: "innovaidiomas.com"
   }
 ];
 
 const faqs = [
   {
-    question: "¿Cuánto tarda una web?",
-    answer: "Depende del alcance, pero una web sencilla suele moverse alrededor de dos semanas de trabajo real. Si hay tienda, integraciones o mucho contenido, conviene reservar más margen."
+    question: "Trabajas en Plexus Tech, ¿cómo compaginas estos proyectos?",
+    answer: "Exacto: mi trabajo principal es como ingeniero de software en Plexus Tech. Por eso acepto solo un número reducido y selecto de webs al año, fuera de mi horario corporativo y sin conflictos de sector. La ventaja para ti es trato directo conmigo —sin intermediarios— y estándares técnicos de ingeniería senior."
   },
   {
-    question: "¿Qué pasa si no tengo marca definida?",
-    answer: "No pasa nada. Podemos empezar por una dirección visual mínima: tono, colores, tipografía, referencias y una pequeña guía para que la web tenga personalidad sin inventar una marca enorme."
+    question: "¿Cuánto tarda en estar lista una web?",
+    answer: "Depende del alcance y de si ya tienes los textos o fotografías, pero una web profesional bien enfocada suele moverse entre dos y cuatro semanas de trabajo tranquilo. Si incluye catálogo amplio, venta de cursos o integraciones específicas, acordamos un calendario realista desde el primer día."
   },
   {
-    question: "¿Tiene que ser WordPress?",
-    answer: "No necesariamente. WordPress encaja bien cuando quieres autogestionar contenidos de forma sencilla. Si el proyecto pide una web más estática, rápida y editorial, puedo plantear otras opciones."
+    question: "¿Qué pasa si todavía no tengo marca ni textos cerrados?",
+    answer: "Es lo más habitual. Podemos partir de una dirección visual sobria y bien pensada —colores, tipografías, tono y estructura— y te ayudo a ordenar qué contar en cada bloque para que no te enfrentes al folio en blanco."
   },
   {
-    question: "¿Cómo trabajaremos juntos?",
-    answer: "Principalmente por email, con mensajes claros, revisiones concretas y decisiones documentadas. La idea es que siempre sepas qué estamos haciendo y por qué."
+    question: "¿Trabajas con WordPress o con código a medida?",
+    answer: "Elijo la herramienta según tu caso. WordPress encaja muy bien cuando quieres editar páginas o publicar novedades por tu cuenta. Cuando prima la velocidad extrema, la estética editorial y olvidarte de actualizaciones constantes, construyo con Astro estático."
+  },
+  {
+    question: "¿Cómo nos comunicamos durante el proyecto?",
+    answer: "De forma calmada y asíncrona, principalmente por correo electrónico y con puntos de revisión claros en cada fase. Documentamos las decisiones importantes para que siempre sepas en qué punto está tu web y cuál es el siguiente paso."
   }
 ];
 ---
 
 <BaseLayout
-  title="Diseño web con criterio | Javi Llinares"
-  description="Diseño y desarrollo de webs rápidas, cuidadas y mantenibles para profesionales, pymes y proyectos personales."
+  surface="paper"
+  title="Diseño y creación web con criterio | Javi Llinares"
+  description="Diseño y desarrollo de páginas web rápidas, claras y mantenibles para profesionales, pymes y proyectos personales. Oficio técnico y trato directo desde Galicia."
 >
-  <section class="matrix-page page-hero">
-    <div class="container relative grid gap-10 pb-8 lg:grid-cols-[1.06fr_0.74fr] lg:items-end">
-      <div>
-        <p class="terminal-label">servicios/diseno-web</p>
-        <h1 class="page-title mt-5 max-w-5xl text-paper">
-          Diseño webs con calma, criterio y oficio técnico.
-        </h1>
-        <p class="mt-8 max-w-3xl text-xl leading-9 text-terminal-text/[0.72] md:text-2xl">
-          Ayudo a profesionales, pymes y proyectos personales a tener una presencia digital clara,
-          rápida y humana. Una web que explique bien lo que haces y no te obligue a pelearte con la tecnología.
-        </p>
-        <div class="hero-matrix__actions mt-10 flex flex-wrap gap-4">
-          <Button href="mailto:hola@javierllinares.eu">Cuéntame tu proyecto</Button>
-          <div class="hero-matrix__secondary-action">
-            <Button href="#proceso" variant="secondary">Ver el proceso</Button>
-          </div>
-        </div>
+  <!-- HERO: Estética Códice Editorial alineada con la Home -->
+  <section class="arch-band arch-grid-whisper pb-16 pt-28 md:pb-24 md:pt-36">
+    <div class="container relative">
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink/[0.12] pb-4 font-mono text-xs text-muted">
+        <span class="inline-flex items-center gap-2">
+          <PixelSprite name="javi-craft" size="sm" />
+          <span>SERVICIOS // CREACIÓN Y DISEÑO DE PÁGINAS WEB</span>
+        </span>
+        <span class="font-semibold text-primary">[ENCARGOS SELECTOS · GALICIA / REMOTO]</span>
       </div>
 
-      <aside class="matrix-panel rounded-[2rem] p-7 md:p-9">
-        <div class="relative">
-          <p class="editorial-serif text-3xl leading-tight md:text-4xl">
-            Una buena web no empieza por una plantilla. Empieza por entender qué merece ser dicho.
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
+        <div class="lg:col-span-7" data-reveal style="--reveal-index:0">
+          <p class="arch-kicker">Diseño web · Oficio técnico · Trato directo</p>
+
+          <h1 class="arch-hero-title mt-5 text-text">
+            Diseño y construyo webs con <em class="font-normal italic text-primary">calma, identidad y criterio técnico</em>.
+          </h1>
+
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-prose md:text-xl md:leading-9">
+            Ayudo a profesionales independientes, pequeños negocios y proyectos personales a tener una casa propia en internet:
+            <strong class="font-semibold text-text">clara al explicar lo que haces, rápida en cualquier dispositivo</strong> y
+            pensada para durar sin obligarte a pelearte con la tecnología.
           </p>
-          <div class="mt-10 grid gap-3 text-sm text-white/74">
-            <span class="rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3">Estructura de contenidos</span>
-            <span class="rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3">Diseño visual y responsive</span>
-            <span class="rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3">Publicación y acompañamiento</span>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <Button href="mailto:hola@javierllinares.eu?subject=Proyecto%20web%20%E2%80%94%20Consulta">
+              Cuéntame tu proyecto
+            </Button>
+            <Button href="#proceso" variant="secondary">Ver cómo trabajamos</Button>
           </div>
+
+          <p class="mt-5 font-mono text-xs leading-6 text-muted">
+            Compagino mi labor de ingeniero en <strong class="font-semibold text-text">Plexus Tech</strong> con un cupo cuidado de encargos web al año ·{" "}
+            <a href="/" class="text-primary underline decoration-primary/35 underline-offset-4 hover:text-primary-dark">
+              Ver perfil de ingeniería →
+            </a>
+          </p>
         </div>
-      </aside>
+
+        <aside class="lg:col-span-5" aria-label="Esquema de trabajo para una web con sentido">
+          <div class="codice-sheet p-5 md:p-6">
+            <div class="flex items-center justify-between border-b border-ink/[0.14] pb-3.5 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-text">
+              <span class="inline-flex items-center gap-2">
+                <PixelSprite name="window" size="sm" />
+                <span>FIG. 01 // ANATOMÍA DEL PROYECTO</span>
+              </span>
+              <span class="codice-badge">A MEDIDA</span>
+            </div>
+
+            <blockquote class="arch-serif mt-4 border-l-2 border-primary bg-primary-soft px-4 py-3 text-base italic leading-7 text-text">
+              «Una buena web no empieza eligiendo una plantilla: empieza entendiendo qué merece ser contado.»
+            </blockquote>
+
+            <div class="mt-4 space-y-2.5">
+              <div class="rounded border border-ink/[0.14] bg-surface p-3.5">
+                <div class="flex items-center justify-between font-mono text-[0.68rem] font-bold uppercase tracking-[0.06em] text-primary">
+                  <span>01 · Mensaje y estructura</span>
+                  <span>Claridad</span>
+                </div>
+                <p class="mt-1 text-xs leading-5 text-prose">
+                  Ordenamos tu propuesta de valor, servicios y navegación para que quien entre entienda en segundos cómo ayudas.
+                </p>
+              </div>
+
+              <div class="rounded border-2 border-primary bg-primary-soft p-3.5 shadow-[3px_3px_0_rgba(22,82,78,0.16)]">
+                <div class="flex items-center justify-between font-mono text-[0.68rem] font-bold uppercase tracking-[0.06em] text-primary-dark">
+                  <span>02 · Diseño con voz propia</span>
+                  <span>Identidad</span>
+                </div>
+                <p class="mt-1 text-xs leading-5 text-text">
+                  Tipografía legible, jerarquía serena y estética adaptada a tu oficio, huyendo de webs clónicas.
+                </p>
+              </div>
+
+              <div class="rounded border border-ink/[0.14] bg-surface p-3.5">
+                <div class="flex items-center justify-between font-mono text-[0.68rem] font-bold uppercase tracking-[0.06em] text-primary">
+                  <span>03 · Código limpio y autonomía</span>
+                  <span>Solvencia</span>
+                </div>
+                <p class="mt-1 text-xs leading-5 text-prose">
+                  Carga veloz, SEO de base bien resuelto y publicación acompañada en Astro o WordPress.
+                </p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
 
-  <section class="paper-band section">
-    <div class="container grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
-      <div>
-        <h2 class="display-type text-4xl font-black leading-[0.96] text-text md:text-6xl">
-          Presencia digital sin ruido.
-        </h2>
-        <p class="mt-6 max-w-md text-lg leading-8 text-muted">
-          Recupero lo mejor de aquella primera landing: cercanía, comunicación y ganas de cuidar el proyecto.
-          Lo actualizo con una mirada más madura sobre contenido, rendimiento y mantenimiento.
+  <!-- 01: PRINCIPIOS DEL SERVICIO -->
+  <section class="arch-band--warm section">
+    <div class="container">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="arch-kicker">01 — Presencia digital sin ruido</p>
+          <h2 class="arch-section-title mt-4 text-text">
+            Cercanía artesanal con la solidez técnica de un ingeniero de software.
+          </h2>
+        </div>
+        <p class="text-base leading-7 text-prose lg:col-span-5">
+          Uno lo mejor de dos mundos: escuchar con paciencia para traducir tu oficio en palabras claras y construir por debajo con estándares reales de rendimiento, seguridad y mantenimiento.
         </p>
       </div>
 
-      <div class="grid gap-5 md:grid-cols-2">
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
         {
           principles.map((item) => (
-            <article class="paper-panel rounded-[1.5rem] p-7">
-              <h3 class="text-xl font-semibold leading-snug text-text">{item.title}</h3>
-              <p class="mt-4 text-sm leading-6 text-muted">{item.text}</p>
+            <article class="codice-card codice-card--interactive p-7 md:p-8">
+              <div class="flex items-center justify-between border-b border-ink/[0.1] pb-4">
+                <span class="font-mono text-xs font-bold tracking-[0.08em] text-primary">{item.code}</span>
+                <PixelSprite name={item.sprite} size="md" />
+              </div>
+              <h3 class="arch-serif mt-5 text-2xl font-medium leading-snug text-text">{item.title}</h3>
+              <p class="mt-1.5 font-mono text-xs text-muted">{item.subtitle}</p>
+              <p class="mt-4 text-sm leading-6 text-prose">{item.text}</p>
             </article>
           ))
         }
@@ -134,62 +252,116 @@ const faqs = [
     </div>
   </section>
 
-  <section id="proceso" class="matrix-section py-16 md:py-20 lg:py-24">
-    <div class="container relative grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-      <div>
-        <Badge tone="soft">Proceso</Badge>
-        <h2 class="mt-5 display-type text-4xl font-black leading-[0.96] text-paper md:text-6xl">
-          Construir primero el sentido, después la pantalla.
-        </h2>
-      </div>
+  <!-- 02: PROCESO PASO A PASO -->
+  <section id="proceso" class="arch-band section">
+    <div class="container">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-5">
+          <p class="arch-kicker">02 — Método de trabajo</p>
+          <h2 class="arch-section-title mt-4 text-text">
+            Construir primero el sentido, después la pantalla.
+          </h2>
+          <p class="mt-5 text-base leading-7 text-muted">
+            Sin jerga opaca ni entregas sorpresa. Avanzamos por etapas cortas y transparentes para que puedas aportar criterio sobre tu negocio mientras yo me ocupo de toda la parte técnica.
+          </p>
 
-      <ol class="grid gap-4">
-        {
-          process.map((step, index) => (
-            <li class="paper-panel grid gap-4 rounded-[1.5rem] p-6 md:grid-cols-[4rem_1fr] md:items-center">
-              <span class="display-type text-4xl font-black leading-none text-primary/55">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <p class="text-base leading-7 text-muted">{step}</p>
-            </li>
-          ))
-        }
-      </ol>
+          <div class="codice-sheet mt-8 p-5">
+            <p class="font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary">
+              ¿Qué incluye cada proyecto?
+            </p>
+            <ul class="mt-3 space-y-2 text-sm leading-6 text-prose">
+              <li class="flex items-baseline gap-2.5">
+                <span class="font-mono text-xs font-bold text-primary">▪</span>
+                <span>Guía y revisión de la estructura de textos</span>
+              </li>
+              <li class="flex items-baseline gap-2.5">
+                <span class="font-mono text-xs font-bold text-primary">▪</span>
+                <span>Diseño responsive cuidado en móvil y escritorio</span>
+              </li>
+              <li class="flex items-baseline gap-2.5">
+                <span class="font-mono text-xs font-bold text-primary">▪</span>
+                <span>Optimización de imágenes, velocidad y SEO base</span>
+              </li>
+              <li class="flex items-baseline gap-2.5">
+                <span class="font-mono text-xs font-bold text-primary">▪</span>
+                <span>Puesta en marcha en dominio y guía de uso</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <ol class="grid gap-4 lg:col-span-7">
+          {
+            processSteps.map((step) => (
+              <li class="codice-card p-6 md:p-7">
+                <div class="grid gap-3 md:grid-cols-[6.5rem_1fr] md:items-baseline md:gap-5">
+                  <span class="codice-badge w-fit">{step.phase}</span>
+                  <div>
+                    <h3 class="arch-serif text-xl font-medium text-text">{step.title}</h3>
+                    <p class="mt-2 text-sm leading-6 text-muted">{step.detail}</p>
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
     </div>
   </section>
 
-  <section class="paper-band section">
+  <!-- 03: CASOS PUBLICADOS -->
+  <section id="casos" class="arch-band--warm section">
     <div class="container">
-      <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-        <div>
-          <p class="terminal-label">work.log</p>
-          <h2 class="mt-4 display-type text-4xl font-black leading-[0.96] text-text md:text-6xl">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="arch-kicker">03 — Trabajos reales</p>
+          <h2 class="arch-section-title mt-4 text-text">
             Proyectos donde la web tenía que explicar, acompañar y convencer.
           </h2>
         </div>
-        <p class="max-w-2xl text-lg leading-8 text-muted">
-          No busco enseñar una vitrina infinita. Prefiero mostrar trabajos que representan distintas
-          necesidades: confianza profesional, estructura institucional y venta de formación online.
+        <p class="text-base leading-7 text-muted lg:col-span-5">
+          Más que enseñar una galería interminable, prefiero mostrar tres encargos reales con retos muy distintos: confianza en salud, identidad de servicio local y venta de formación online.
         </p>
       </div>
 
-      <div class="mt-12 grid gap-5 md:grid-cols-3">
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
         {
           cases.map((project) => (
             <a
-              class="paper-panel group flex min-h-[280px] flex-col justify-between rounded-[1.5rem] p-7 transition duration-200 hover:-translate-y-1 hover:border-primary/35"
+              class="codice-card group flex flex-col justify-between overflow-hidden"
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
             >
               <div>
-                <Badge tone="soft">{project.field}</Badge>
-                <h3 class="mt-5 display-type text-3xl font-black leading-none text-text group-hover:text-primary">
-                  {project.name}
-                </h3>
-                <p class="mt-5 text-sm leading-6 text-muted">{project.text}</p>
+                <div class="flex items-center justify-between border-b border-ink/[0.1] bg-paper/[0.6] px-5 py-2.5 font-mono text-[0.7rem]">
+                  <span class="inline-flex items-center gap-2 font-bold uppercase tracking-[0.08em] text-primary">
+                    <PixelSprite name="scroll" size="sm" />
+                    <span>{project.code}</span>
+                  </span>
+                  <span class="text-muted">{project.domain}</span>
+                </div>
+
+                <div class="p-7">
+                  <span class="codice-badge">{project.field}</span>
+
+                  <h3 class="arch-serif mt-4 text-2xl font-medium text-text transition-colors group-hover:text-primary">
+                    {project.name}
+                  </h3>
+
+                  <p class="mt-3 text-sm leading-6 text-prose">{project.text}</p>
+
+                  <p class="mt-4 border-l-2 border-primary/40 pl-3.5 text-xs leading-5 text-muted">
+                    <strong class="font-mono uppercase tracking-[0.05em] text-primary">Foco: </strong>
+                    {project.focus}
+                  </p>
+                </div>
               </div>
-              <p class="mt-8 text-sm font-semibold text-primary">Ver proyecto</p>
+
+              <div class="flex items-center justify-between border-t border-ink/[0.1] bg-paper/[0.5] px-7 py-4 font-mono text-xs font-bold text-primary">
+                <span>Visitar web publicada</span>
+                <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">↗</span>
+              </div>
             </a>
           ))
         }
@@ -197,57 +369,117 @@ const faqs = [
     </div>
   </section>
 
-  <section class="matrix-section py-16 md:py-20 lg:py-24">
-    <div class="container relative grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-      <div>
-        <h2 class="display-type text-4xl font-black leading-[0.96] text-paper md:text-6xl">
-          Dudas razonables antes de empezar.
-        </h2>
-        <p class="mt-6 max-w-md text-lg leading-8 text-terminal-text/[0.72]">
-          Un proyecto web funciona mejor cuando las expectativas están claras desde el principio.
-        </p>
-      </div>
-
-      <div class="grid gap-4">
-        {
-          faqs.map((item) => (
-            <article class="paper-panel rounded-[1.5rem] p-6">
-              <h3 class="text-lg font-semibold text-text">{item.question}</h3>
-              <p class="mt-3 text-sm leading-6 text-muted">{item.answer}</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="paper-band section">
+  <!-- 04: PREGUNTAS FRECUENTES -->
+  <section id="preguntas" class="arch-band section">
     <div class="container">
-      <div class="matrix-panel rounded-[2rem] p-8 md:p-12">
-        <div class="relative grid gap-10 lg:grid-cols-[1fr_360px] lg:items-end">
-          <div>
-            <h2 class="display-type text-5xl font-black leading-[0.92] text-paper md:text-7xl">
-              Si tu proyecto necesita una web, podemos pensarlo juntos.
-            </h2>
-            <p class="mt-6 max-w-2xl text-lg leading-8 text-white/72">
-              Escríbeme con una idea inicial, aunque esté desordenada. La primera parte del trabajo
-              será precisamente darle forma.
-            </p>
-          </div>
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-5">
+          <p class="arch-kicker">04 — Dudas habituales</p>
+          <h2 class="arch-section-title mt-4 text-text">
+            Expectativas claras desde la primera conversación.
+          </h2>
+          <p class="mt-4 text-base leading-7 text-muted">
+            Un proyecto web sale bien cuando los plazos, el alcance y la forma de colaborar se hablan con total transparencia antes de empezar.
+          </p>
+        </div>
 
-          <div class="paper-panel rounded-[1.5rem] p-6 md:p-7">
-            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
-              Empezar una conversación
+        <div class="grid gap-4 lg:col-span-7">
+          {
+            faqs.map((item, idx) => (
+              <article class="codice-card p-6 md:p-7">
+                <div class="flex items-baseline gap-3">
+                  <span class="font-mono text-xs font-bold text-primary">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 class="arch-serif text-lg font-medium text-text md:text-xl">{item.question}</h3>
+                    <p class="mt-2.5 text-sm leading-6 text-prose">{item.answer}</p>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05: CTA FINAL ESTILO HOGUERA CÓDICE -->
+  <section id="contacto-web" class="arch-cta-band py-20 md:py-28">
+    <div class="container relative">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <p class="terminal-label">05 — Empezar una conversación</p>
+          <h2 class="arch-section-title mt-4 text-paper">
+            Si tu proyecto necesita una web, podemos darle forma juntos.
+          </h2>
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-terminal-text/[0.78]">
+            Escríbeme con tu idea inicial aunque todavía esté en borrador. Cuéntame a qué te dedicas, qué quieres que la web consiga y en qué punto estás: te responderé con calma y una propuesta honesta.
+          </p>
+
+          <ul class="mt-8 space-y-2.5 text-sm text-terminal-text/[0.74]">
+            <li class="flex items-baseline gap-3">
+              <span class="font-mono text-xs font-bold text-clay-light">▪</span>
+              <span>Trato directo conmigo de principio a fin, sin agencias ni intermediarios.</span>
+            </li>
+            <li class="flex items-baseline gap-3">
+              <span class="font-mono text-xs font-bold text-clay-light">▪</span>
+              <span>Presupuesto cerrado por alcance después de escucharte sin compromiso.</span>
+            </li>
+            <li class="flex items-baseline gap-3">
+              <span class="font-mono text-xs font-bold text-clay-light">▪</span>
+              <span>Criterio técnico de ingeniería para que tu web sea rápida y duradera.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="codice-dialog p-6 md:p-8">
+            <div class="flex items-center gap-4 border-b border-paper/[0.16] pb-5">
+              <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded border border-clay-light/40 bg-terminal">
+                <PixelSprite name="bonfire" size="xl" />
+              </div>
+              <div>
+                <p class="font-mono text-[0.7rem] font-bold uppercase tracking-[0.09em] text-clay-light">
+                  ★ Taller abierto · Sin compromiso
+                </p>
+                <h3 class="arch-serif mt-1 text-2xl font-medium leading-snug text-paper">
+                  Cuéntame tu idea
+                </h3>
+              </div>
+            </div>
+
+            <p class="mt-4 text-sm leading-6 text-terminal-text/[0.78]">
+              Basta con tres líneas por correo: qué haces, para quién es la web y si tienes alguna fecha en mente.
             </p>
-            <p class="mt-4 text-base leading-7 text-text">
-              Cuéntame qué haces, qué necesitas que la web consiga y en qué punto estás ahora.
-            </p>
-            <a
-              class="mt-6 inline-flex items-center justify-center rounded-2xl bg-primary px-5 py-3 text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-primary-dark"
-              href="mailto:hola@javierllinares.eu"
-            >
-              Cuéntame tu proyecto
-            </a>
+
+            <div class="mt-6 grid gap-3 font-mono text-xs">
+              <a
+                href="mailto:hola@javierllinares.eu?subject=Proyecto%20web%20%E2%80%94%20Consulta"
+                class="codice-choice flex items-center justify-between rounded border border-paper/30 bg-primary px-4 py-3.5 font-bold text-paper transition hover:bg-primary-dark"
+              >
+                <span class="inline-flex items-center gap-2.5">
+                  <span class="codice-choice__arrow inline-block text-clay-light" aria-hidden="true">▶</span>
+                  <span>Escribir a hola@javierllinares.eu</span>
+                </span>
+                <span aria-hidden="true">✉</span>
+              </a>
+
+              <a
+                href="/"
+                class="codice-choice flex items-center justify-between rounded border border-paper/20 bg-paper/[0.06] px-4 py-3.5 font-semibold text-terminal-text transition hover:border-paper/40 hover:bg-paper/[0.12]"
+              >
+                <span class="inline-flex items-center gap-2.5">
+                  <span class="codice-choice__arrow inline-block text-terminal-text/60" aria-hidden="true">▶</span>
+                  <span>Volver a la portada principal</span>
+                </span>
+                <span aria-hidden="true">←</span>
+              </a>
+            </div>
+
+            <div class="mt-6 border-t border-paper/[0.14] pt-4 font-mono text-xs text-terminal-text/[0.6]">
+              <p>hola@javierllinares.eu · Vigo, Galicia (trabajo en remoto)</p>
+            </div>
           </div>
         </div>
       </div>
