@@ -1,20 +1,34 @@
 ---
 import { getCollection, render } from "astro:content";
 import ProjectLayout from "@/layouts/ProjectLayout.astro";
+import { sortByDateDesc } from "@/lib/content";
 
 export async function getStaticPaths() {
-  const projects = await getCollection("projects");
+  const projects = sortByDateDesc(await getCollection("projects"));
 
-  return projects.map((project) => ({
-    params: { slug: project.data.slug },
-    props: { project }
-  }));
+  return projects.map((project) => {
+    const currentStack = new Set(project.data.techStack.map((t) => t.toLowerCase()));
+    const otherProjects = projects
+      .filter((candidate) => candidate.id !== project.id)
+      .map((candidate) => ({
+        project: candidate,
+        shared: candidate.data.techStack.filter((t) => currentStack.has(t.toLowerCase())).length
+      }))
+      .sort((a, b) => b.shared - a.shared)
+      .slice(0, 3)
+      .map(({ project: other }) => other);
+
+    return {
+      params: { slug: project.data.slug },
+      props: { project, otherProjects }
+    };
+  });
 }
 
-const { project } = Astro.props;
+const { project, otherProjects } = Astro.props;
 const { Content } = await render(project);
 ---
 
-<ProjectLayout project={project}>
+<ProjectLayout project={project} otherProjects={otherProjects}>
   <Content />
 </ProjectLayout>
