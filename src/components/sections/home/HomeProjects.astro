@@ -7,9 +7,10 @@ import type { Project } from "@/lib/content";
 
 interface Props {
   projects: Project[];
+  totalCount?: number;
 }
 
-const { projects } = Astro.props;
+const { projects, totalCount = projects.length } = Astro.props;
 
 const architecturalAngles: Record<string, string> = {
   noesis: "IA conversacional diseñada para profundizar el pensamiento del lector, no para sustituir la lectura.",
@@ -48,7 +49,7 @@ const projectSprites: Record<string, SpriteName> = {
         class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.08em] text-primary transition hover:translate-x-0.5"
         href="/projects"
       >
-        Ver todos los proyectos ({projects.length}) →
+        Ver todos los proyectos ({totalCount}) →
       </a>
     </div>
 

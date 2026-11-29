@@ -126,6 +126,30 @@ describe("portada", () => {
     const home = pages.find(({ route }) => route === "/");
     assert.ok(slugs.some((slug) => home.html.includes(`href="/jardin/${slug}"`)), `La portada no enlaza ninguna de: ${slugs}`);
   });
+
+  test("muestra en #proyectos hasta 4 proyectos de /projects/ (En desarrollo -> Publicado)", () => {
+    const statusBySlug = new Map(
+      entries("projects").map((item) => {
+        const raw = read(join(content, "projects", item.name));
+        const status = raw.match(/^status:\s*["']?([^"'\r\n]+?)["']?\s*$/m)?.[1];
+        return [item.slug, status];
+      })
+    );
+    const catalogPage = pages.find(({ route }) => route === "/projects/");
+    const catalogSlugs = [...catalogPage.html.matchAll(/href="\/projects\/([^"/?#]+)"/g)].map(([, slug]) => slug);
+    const expected = [
+      ...catalogSlugs.filter((slug) => statusBySlug.get(slug) === "En desarrollo"),
+      ...catalogSlugs.filter((slug) => statusBySlug.get(slug) === "Publicado")
+    ].slice(0, 4);
+
+    const home = pages.find(({ route }) => route === "/");
+    const section = home.html.match(/<section[^>]*id="proyectos"[\s\S]*?<\/section>/)?.[0] ?? "";
+    const rendered = [...section.matchAll(/href="\/projects\/([^"/?#]+)"/g)].map(([, slug]) => slug);
+
+    assert.ok(rendered.length <= 4, `Se esperaban como máximo 4 proyectos y hay ${rendered.length}`);
+    assert.deepEqual(rendered, expected);
+    assert.ok(section.includes(`Ver todos los proyectos (${catalogSlugs.length})`), "El contador total no coincide con /projects/");
+  });
 });
 
 describe("metadatos de página", () => {

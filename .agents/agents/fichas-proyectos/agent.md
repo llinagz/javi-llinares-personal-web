@@ -129,9 +129,9 @@ Subir una ficha con el mismo acabado que los proyectos existentes requiere actua
 2. **Ángulo arquitectónico (`architecturalAngles`)**:
    En `src/components/sections/home/HomeProjects.astro`, añade `"<slug>": "<1 frase breve con la tesis técnica o de producto>"` dentro de `architecturalAngles` (alimenta el bloque `Enfoque:` en las tarjetas de portada).
 
-3. **Orden en listados (`projectOrder`)**:
-   - En `src/pages/projects/index.astro`, añade `<slug>` a `projectOrder` en la posición acorde a su relevancia/madurez (o donde indique el usuario).
-   - En `src/pages/index.astro`, `HomeProjects` muestra solo los **4 primeros** de `projectOrder`. Modifica los 4 primeros de `src/pages/index.astro` únicamente si el usuario pide destacarlo en la portada o si sustituye claramente a uno menos prioritario; en caso contrario, añádelo después de los 4 primeros e indícaselo al usuario por si prefiere subirlo a portada.
+3. **Orden en listados (`catalogProjectOrder`)**:
+   - En `src/lib/content.ts`, añade `<slug>` a `catalogProjectOrder` en la posición acorde a su relevancia/madurez dentro de `/projects` (o donde indique el usuario).
+   - No hay lista manual en `src/pages/index.astro`: la sección `04 — Laboratorio y proyectos propios` de la Home selecciona dinámicamente hasta **4 proyectos** a partir del orden de `/projects` mediante `selectHomeProjects` (primero los `"En desarrollo"` y después los `"Publicado"`).
 
 ---
 

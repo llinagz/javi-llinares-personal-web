@@ -10,7 +10,7 @@ import HomeProjects from "@/components/sections/home/HomeProjects.astro";
 import HomeAbout from "@/components/sections/home/HomeAbout.astro";
 import HomeEssays from "@/components/sections/home/HomeEssays.astro";
 import HomeContactCta from "@/components/sections/home/HomeContactCta.astro";
-import { isPublished, sortByDateDesc, sortByTendedDesc } from "@/lib/content";
+import { getCatalogProjects, isPublished, selectHomeProjects, sortByTendedDesc } from "@/lib/content";
 
 // Ensayos: la entrada regada más recientemente va siempre primero (y mantiene vivo el pulso del jardín),
 // acompañada de ensayos clave sobre código heredado, arquitectura limpia y pedagogía técnica.
@@ -30,15 +30,9 @@ const selectedEssays = [
     .filter((entry): entry is NonNullable<typeof entry> => entry !== undefined && entry.id !== latestEntry?.id)
 ].slice(0, 4);
 
-// Proyectos: priorizamos los que reflejan exploración con LLMs, arquitectura local-first y automatización propia.
-const allProjects = sortByDateDesc(await getCollection("projects"));
-const projectOrder = ["noesis", "backlog-pixel", "javi-llinares", "luz-clara", "arcade-vault", "atx"];
-const orderedProjects = [
-  ...projectOrder
-    .map((slug) => allProjects.find((project) => project.data.slug === slug))
-    .filter((project): project is NonNullable<typeof project> => Boolean(project)),
-  ...allProjects.filter((project) => !projectOrder.includes(project.data.slug))
-];
+// Proyectos: selección dinámica desde `/projects` ("En desarrollo" primero, luego "Publicado", máx. 4).
+const catalogProjects = await getCatalogProjects();
+const homeProjects = selectHomeProjects(catalogProjects, 4);
 
 // Estado vital actual (conectado a src/content/now.md y al comando /ahora del bot de Telegram).
 const [nowEntry] = await getCollection("now");
@@ -54,7 +48,7 @@ const [nowEntry] = await getCollection("now");
   <HomeThesis />
   <HomePrinciples />
   <HomeServices />
-  <HomeProjects projects={orderedProjects} />
+  <HomeProjects projects={homeProjects} totalCount={catalogProjects.length} />
   <HomeAbout now={nowEntry} />
   <HomeEssays entries={selectedEssays} />
   <HomeContactCta />
