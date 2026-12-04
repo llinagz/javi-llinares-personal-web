@@ -1,6 +1,7 @@
 ---
 import Button from "@/components/ui/Button.astro";
 import PixelSprite from "@/components/ui/PixelSprite.astro";
+import HeroBlueprintCanvas from "@/components/sections/home/HeroBlueprintCanvas.astro";
 import type { SpriteName } from "@/lib/sprites";
 
 const credentials: { metric: string; detail: string; sprite: SpriteName }[] = [
@@ -22,37 +23,52 @@ const credentials: { metric: string; detail: string; sprite: SpriteName }[] = [
 ];
 ---
 
-<section id="inicio" data-codice-chapter="00" class="arch-band arch-grid-whisper pb-16 pt-28 md:pb-24 md:pt-36">
-  <div class="container relative">
-    <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink/[0.12] pb-4 font-mono text-xs text-muted">
+<section id="inicio" data-codice-chapter="00" class="arch-band arch-grid-whisper overflow-hidden pb-16 pt-28 md:pb-24 md:pt-36">
+  <HeroBlueprintCanvas />
+  <div class="container relative z-10">
+    <div
+      class="hero-codice-fade mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink/[0.12] pb-4 font-mono text-xs text-muted"
+      style="--hero-delay: 40ms"
+    >
       <span class="inline-flex items-center gap-2">
         <PixelSprite name="compass" size="sm" />
         <span>JAVI LLINARES · INGENIERO DE SOFTWARE EN PLEXUS TECH</span>
       </span>
-      <span class="font-semibold text-primary">[VIGO, GALICIA · .NET · AZURE · IA APLICADA]</span>
+      <span class="font-semibold text-primary" data-codice-scramble data-scramble-delay="80">
+        [VIGO, GALICIA · .NET · AZURE · IA APLICADA]
+      </span>
     </div>
 
     <div class="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
-      <div class="lg:col-span-7" data-reveal style="--reveal-index:0">
-        <p class="arch-kicker">Plexus Tech · Arquitectura · IA en producción</p>
+      <div class="lg:col-span-7">
+        <p class="arch-kicker hero-kicker-draw hero-codice-fade" style="--hero-delay: 90ms">
+          Plexus Tech · Arquitectura · IA en producción
+        </p>
 
-        <h1 class="arch-hero-title mt-5 text-text">
-          Ingeniería de software con <em class="font-normal italic text-primary">criterio arquitectónico</em> para integrar la IA sin romper producción.
+        <h1 class="arch-hero-title hero-title-reveal mt-5 text-text">
+          Ingeniería de software con{" "}
+          <em class="hero-ink-emphasis font-normal italic text-primary">
+            criterio arquitectónico
+            <svg class="hero-ink-underline-svg" viewBox="0 0 260 10" preserveAspectRatio="none" aria-hidden="true">
+              <path class="hero-ink-underline-path" d="M2 7 Q 65 2, 130 6 T 258 4" />
+            </svg>
+          </em>{" "}
+          para integrar la IA sin romper producción.
         </h1>
 
-        <p class="mt-6 max-w-2xl text-lg leading-8 text-prose md:text-xl md:leading-9">
+        <p class="hero-codice-fade mt-6 max-w-2xl text-lg leading-8 text-prose md:text-xl md:leading-9" style="--hero-delay: 260ms">
           Actualmente trabajo como ingeniero de software en <strong class="font-semibold text-text">Plexus Tech</strong>,
           donde modernizamos sistemas críticos en producción. Combino base sólida en backend y código heredado con flujos
           avanzados de IA —ingeniería de contexto, agentes y MCP— para
           <strong class="font-semibold text-text">diseñar, auditar y evolucionar software fiable</strong> en equipo.
         </p>
 
-        <div class="mt-9 flex flex-wrap items-center gap-4">
+        <div class="hero-codice-fade mt-9 flex flex-wrap items-center gap-4" style="--hero-delay: 360ms">
           <Button href="#capacidades">Cómo trabajo y qué aporto</Button>
           <Button href="#contacto" variant="secondary">Conectar o escribirme</Button>
         </div>
 
-        <p class="mt-4 font-mono text-xs leading-6 text-muted">
+        <p class="hero-codice-fade mt-4 font-mono text-xs leading-6 text-muted" style="--hero-delay: 440ms">
           Ingeniero en <strong class="font-semibold text-text">Plexus Tech</strong> · En paralelo realizo encargos selectos de{" "}
           <a
             href="/servicios/diseno-web/"
@@ -63,12 +79,16 @@ const credentials: { metric: string; detail: string; sprite: SpriteName }[] = [
         </p>
       </div>
 
-      <aside class="lg:col-span-5" aria-label="Esquema conceptual: el nuevo cuello de botella en ingeniería">
+      <aside
+        class="hero-codice-fade lg:col-span-5"
+        style="--hero-delay: 180ms"
+        aria-label="Esquema conceptual: el nuevo cuello de botella en ingeniería"
+      >
         <div class="codice-sheet p-5 md:p-6" data-fig-filter data-fig-filtered="false">
           <div class="flex items-center justify-between border-b border-ink/[0.14] pb-3.5 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-text">
             <span class="inline-flex items-center gap-2">
               <PixelSprite name="scroll" size="sm" />
-              <span>FIG. 01 // ARQUITECTURA DE TRANSICIÓN</span>
+              <span data-codice-scramble data-scramble-delay="220">FIG. 01 // ARQUITECTURA DE TRANSICIÓN</span>
             </span>
             <button
               type="button"
@@ -176,15 +196,20 @@ const credentials: { metric: string; detail: string; sprite: SpriteName }[] = [
       </aside>
     </div>
 
-    <dl class="mt-14 grid gap-6 border-t border-ink/[0.12] pt-8 md:grid-cols-3">
+    <dl class="hero-codice-fade mt-14 grid gap-6 border-t border-ink/[0.12] pt-8 md:grid-cols-3" style="--hero-delay: 500ms">
       {
-        credentials.map((item) => (
+        credentials.map((item, idx) => (
           <div class="flex items-start gap-3.5 border-l-2 border-primary pl-4">
             <span class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded border border-primary/25 bg-primary-soft">
               <PixelSprite name={item.sprite} size="md" />
             </span>
             <div>
-              <dt class="display-type text-2xl font-extrabold tracking-tight text-text">{item.metric}</dt>
+              <dt
+                class="display-type text-2xl font-extrabold tracking-tight text-text"
+                {...(idx === 0 ? { "data-codice-scramble": "", "data-scramble-delay": "540" } : {})}
+              >
+                {item.metric}
+              </dt>
               <dd class="mt-1 text-sm leading-6 text-muted">{item.detail}</dd>
             </div>
           </div>

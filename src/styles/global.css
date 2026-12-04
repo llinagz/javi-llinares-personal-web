@@ -1085,6 +1085,137 @@ a.codice-card:hover,
   animation: pixel-pulse 1.6s steps(2) infinite;
 }
 
+/* ==========================================================================
+   Apertura del Códice (coreografía de entrada exclusiva del Hero #inicio)
+   ========================================================================== */
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-mask-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0);
+    transform: none;
+  }
+}
+
+@keyframes hero-kicker-scale {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hero-stroke-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hero-inline-ink {
+  from {
+    background-size: 0% 2px;
+  }
+  to {
+    background-size: 100% 2px;
+  }
+}
+
+.hero-codice-fade {
+  animation: hero-fade-up 580ms cubic-bezier(0.22, 1, 0.36, 1) var(--hero-delay, 0ms) both;
+}
+
+.hero-title-reveal {
+  animation: hero-mask-reveal 720ms cubic-bezier(0.2, 0.85, 0.25, 1) 140ms both;
+}
+
+.hero-kicker-draw::before {
+  transform-origin: left center;
+  animation: hero-kicker-scale 520ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+/* En móvil (< 640px) permanece inline para envolver sin desbordar */
+.hero-ink-emphasis {
+  background-image: linear-gradient(rgb(var(--color-primary-rgb) / 0.55), rgb(var(--color-primary-rgb) / 0.55));
+  background-repeat: no-repeat;
+  background-position: 0 94%;
+  background-size: 0% 2px;
+  animation: hero-inline-ink 620ms cubic-bezier(0.22, 1, 0.36, 1) 460ms forwards;
+}
+
+.hero-ink-underline-svg {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .hero-ink-emphasis {
+    position: relative;
+    display: inline-block;
+    background-image: none;
+    animation: none;
+  }
+
+  .hero-ink-underline-svg {
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: -0.06em;
+    width: 100%;
+    height: 0.22em;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .hero-ink-underline-path {
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 2.2;
+    stroke-linecap: square;
+    stroke-dasharray: 280;
+    stroke-dashoffset: 280;
+    opacity: 0.72;
+    animation: hero-stroke-draw 620ms cubic-bezier(0.22, 1, 0.36, 1) 460ms forwards;
+  }
+}
+
+.hero-draft-path {
+  stroke-dasharray: var(--draft-len, 600);
+  stroke-dashoffset: var(--draft-len, 600);
+  animation: hero-stroke-draw var(--draft-dur, 720ms) cubic-bezier(0.22, 1, 0.36, 1) var(--draft-delay, 0ms) forwards;
+}
+
+@keyframes hero-axis-draw {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.hero-draft-axis {
+  transform-origin: top center;
+  animation: hero-axis-draw 780ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1093,5 +1224,22 @@ a.codice-card:hover,
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .hero-codice-fade,
+  .hero-title-reveal,
+  .hero-draft-axis {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+
+  .hero-ink-emphasis {
+    background-size: 100% 2px !important;
+  }
+
+  .hero-ink-underline-path,
+  .hero-draft-path {
+    stroke-dashoffset: 0 !important;
   }
 }

@@ -1,0 +1,481 @@
+---
+// Capa visual exclusiva del Hero (#inicio):
+// 1) Canvas 2D «Mesa de Plano Viva» alineado a la retícula de 48px de `.arch-grid-whisper`,
+//    con imantación inicial (entropía → orden), brújula reactiva en escritorio, pulso ortogonal
+//    al clic/toque y auto-reposo a 0% CPU + pausa fuera de viewport.
+// 2) Marcas de registro técnicas trazadas en SVG al entrar (sin distorsión de aspecto).
+// 3) Micro-descifrado monoespaciado (~320 ms) sobre `[data-codice-scramble]` dentro del Hero.
+---
+
+<canvas
+  class="pointer-events-none absolute inset-0 z-0 h-full w-full"
+  aria-hidden="true"
+  data-hero-blueprint
+></canvas>
+
+<!-- Marcas de registro arquitectónicas (escuadras 28×28 sin distorsión en ningún viewport) -->
+<div class="pointer-events-none absolute inset-0 z-0 hidden sm:block" aria-hidden="true">
+  <svg
+    class="absolute left-4 top-24 h-7 w-7 text-primary/[0.45] md:left-6 md:top-28"
+    viewBox="0 0 28 28"
+    fill="none"
+  >
+    <path
+      class="hero-draft-path"
+      style="--draft-len:52; --draft-delay:60ms; --draft-dur:420ms"
+      d="M1 27 V1 H27"
+      stroke="currentColor"
+      stroke-width="1.5"
+    />
+  </svg>
+
+  <svg
+    class="absolute right-4 top-24 h-7 w-7 text-primary/[0.45] md:right-6 md:top-28"
+    viewBox="0 0 28 28"
+    fill="none"
+  >
+    <path
+      class="hero-draft-path"
+      style="--draft-len:52; --draft-delay:120ms; --draft-dur:420ms"
+      d="M1 1 H27 V27"
+      stroke="currentColor"
+      stroke-width="1.5"
+    />
+  </svg>
+
+  <svg
+    class="absolute bottom-5 left-4 h-7 w-7 text-primary/[0.45] md:left-6"
+    viewBox="0 0 28 28"
+    fill="none"
+  >
+    <path
+      class="hero-draft-path"
+      style="--draft-len:52; --draft-delay:180ms; --draft-dur:420ms"
+      d="M1 1 V27 H27"
+      stroke="currentColor"
+      stroke-width="1.5"
+    />
+  </svg>
+
+  <svg
+    class="absolute bottom-5 right-4 h-7 w-7 text-primary/[0.45] md:right-6"
+    viewBox="0 0 28 28"
+    fill="none"
+  >
+    <path
+      class="hero-draft-path"
+      style="--draft-len:52; --draft-delay:240ms; --draft-dur:420ms"
+      d="M27 1 V27 H1"
+      stroke="currentColor"
+      stroke-width="1.5"
+    />
+  </svg>
+
+  <!-- Eje de cota sutil entre la columna editorial y FIG. 01 en escritorio -->
+  <div
+    class="hero-draft-axis absolute bottom-20 left-[58.333%] top-32 hidden w-px border-l border-dashed border-primary/[0.18] lg:block"
+  >
+  </div>
+</div>
+
+<script>
+  interface BlueprintNode {
+    gx: number;
+    gy: number;
+    x: number;
+    y: number;
+    ox: number;
+    oy: number;
+    isClay: boolean;
+    size: number;
+    delay: number;
+  }
+
+  interface BlueprintPulse {
+    x: number;
+    y: number;
+    r: number;
+    alpha: number;
+  }
+
+  const initHeroBlueprint = () => {
+    const hero = document.getElementById("inicio");
+    const canvas = hero?.querySelector<HTMLCanvasElement>("[data-hero-blueprint]");
+    if (!hero || !canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const GRID = 48;
+    const INTERACTION_RADIUS = 160;
+    const IDLE_MS = 1400;
+
+    let width = 0;
+    let height = 0;
+    let nodes: BlueprintNode[] = [];
+    let pulses: BlueprintPulse[] = [];
+    let rafId: number | null = null;
+    let isVisible = true;
+    let startTime = performance.now();
+
+    const pointer = {
+      x: -999,
+      y: -999,
+      active: false,
+      lastMove: 0
+    };
+
+    const buildNodes = (alreadySettled = false) => {
+      nodes = [];
+      const cols = Math.floor(width / GRID);
+      const rows = Math.floor(height / GRID);
+
+      for (let r = 1; r < rows; r++) {
+        for (let c = 1; c < cols; c++) {
+          const hash = Math.sin(c * 127.1 + r * 311.7) * 43758.5453;
+          const frac = hash - Math.floor(hash);
+          if (frac > 0.74) {
+            const gx = c * GRID;
+            const gy = r * GRID;
+            const angle = frac * Math.PI * 14;
+            const dist = 24 + (frac - 0.74) * 185;
+            const ox = gx + Math.cos(angle) * dist;
+            const oy = gy + Math.sin(angle) * dist;
+
+            nodes.push({
+              gx,
+              gy,
+              x: reducedMotion || alreadySettled ? gx : ox,
+              y: reducedMotion || alreadySettled ? gy : oy,
+              ox,
+              oy,
+              isClay: frac > 0.91,
+              size: frac > 0.87 ? 4 : 3,
+              delay: (c * 18 + r * 24) % 420
+            });
+          }
+        }
+      }
+    };
+
+    const resize = (alreadySettled = false) => {
+      const rect = hero.getBoundingClientRect();
+      const nextW = Math.max(1, Math.round(rect.width));
+      const nextH = Math.max(1, Math.round(rect.height));
+      if (nextW === width && nextH === height) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = nextW;
+      height = nextH;
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildNodes(alreadySettled);
+    };
+
+    const stopLoop = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const draw = (now: number) => {
+      rafId = null;
+      ctx.clearRect(0, 0, width, height);
+
+      const elapsed = now - startTime;
+      let stillMoving = false;
+      const bottomFadeStart = height * 0.86;
+
+      // 1) Pulsos cuadrados ortogonales al clic o toque
+      for (let i = pulses.length - 1; i >= 0; i--) {
+        const p = pulses[i];
+        p.r += 7.5;
+        p.alpha *= 0.945;
+
+        if (p.alpha < 0.02 || p.r > Math.max(width, height)) {
+          pulses.splice(i, 1);
+          continue;
+        }
+
+        stillMoving = true;
+        ctx.save();
+        ctx.strokeStyle = `rgba(22, 82, 78, ${(p.alpha * 0.48).toFixed(3)})`;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+
+        const inner = p.r * 0.72;
+        ctx.strokeStyle = `rgba(181, 93, 56, ${(p.alpha * 0.3).toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(p.x - inner, p.y - inner, inner * 2, inner * 2);
+        ctx.restore();
+      }
+
+      // 2) Nodos arquitectónicos alineándose a la retícula de 48px
+      const activeNear: { x: number; y: number; gx: number; gy: number }[] = [];
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        let settle = 1;
+
+        if (!reducedMotion) {
+          const t = Math.max(0, Math.min(1, (elapsed - n.delay) / 880));
+          settle = 1 - Math.pow(1 - t, 3);
+          if (t < 1) stillMoving = true;
+        }
+
+        let tx = n.ox + (n.gx - n.ox) * settle;
+        let ty = n.oy + (n.gy - n.oy) * settle;
+
+        let nearFactor = 0;
+        if (pointer.active && !reducedMotion) {
+          const dx = pointer.x - n.gx;
+          const dy = pointer.y - n.gy;
+          const d = Math.hypot(dx, dy);
+          if (d < INTERACTION_RADIUS) {
+            nearFactor = 1 - d / INTERACTION_RADIUS;
+            tx = n.gx + dx * 0.045 * nearFactor;
+            ty = n.gy + dy * 0.045 * nearFactor;
+            activeNear.push({ x: tx, y: ty, gx: n.gx, gy: n.gy });
+          }
+        }
+
+        let pulseBoost = 0;
+        for (let j = 0; j < pulses.length; j++) {
+          const p = pulses[j];
+          const distCheb = Math.max(Math.abs(n.gx - p.x), Math.abs(n.gy - p.y));
+          if (Math.abs(distCheb - p.r) < 28) {
+            pulseBoost = Math.max(pulseBoost, p.alpha);
+          }
+        }
+
+        if (reducedMotion) {
+          n.x = n.gx;
+          n.y = n.gy;
+        } else {
+          n.x += (tx - n.x) * 0.24;
+          n.y += (ty - n.y) * 0.24;
+          if (Math.abs(tx - n.x) > 0.15 || Math.abs(ty - n.y) > 0.15) {
+            stillMoving = true;
+          }
+        }
+
+        // Atenuación suave junto al borde inferior del Hero
+        const edgeFade = n.y > bottomFadeStart ? Math.max(0, 1 - (n.y - bottomFadeStart) / (height - bottomFadeStart)) : 1;
+        if (edgeFade <= 0.01) continue;
+
+        const highlight = Math.max(nearFactor, pulseBoost);
+        if (highlight > 0.08) {
+          const alpha = (n.isClay && highlight < 0.45 ? 0.26 + highlight * 0.58 : 0.22 + highlight * 0.66) * edgeFade;
+          ctx.fillStyle =
+            n.isClay && highlight < 0.45
+              ? `rgba(181, 93, 56, ${alpha.toFixed(3)})`
+              : `rgba(22, 82, 78, ${alpha.toFixed(3)})`;
+          const size = Math.round(n.size + highlight * 2.5);
+          ctx.fillRect(Math.round(n.x - size / 2), Math.round(n.y - size / 2), size, size);
+
+          if (highlight > 0.45) {
+            ctx.strokeStyle = `rgba(22, 82, 78, ${(highlight * 0.42 * edgeFade).toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(n.x - 8, n.y);
+            ctx.lineTo(n.x + 8, n.y);
+            ctx.moveTo(n.x, n.y - 8);
+            ctx.lineTo(n.x, n.y + 8);
+            ctx.stroke();
+          }
+        } else {
+          if (settle < 0.85 || n.isClay) {
+            const alpha = (settle < 0.85 ? 0.5 - settle * 0.22 : 0.22) * edgeFade;
+            ctx.fillStyle = `rgba(181, 93, 56, ${alpha.toFixed(3)})`;
+          } else {
+            ctx.fillStyle = `rgba(22, 82, 78, ${(0.22 * edgeFade).toFixed(3)})`;
+          }
+          ctx.fillRect(Math.round(n.x - n.size / 2), Math.round(n.y - n.size / 2), n.size, n.size);
+        }
+      }
+
+      // 3) Aristas ortogonales y brújula de coordenadas bajo el ratón (solo escritorio)
+      if (pointer.active && !reducedMotion && activeNear.length > 0) {
+        ctx.strokeStyle = "rgba(22, 82, 78, 0.2)";
+        ctx.lineWidth = 1;
+        for (let i = 0; i < activeNear.length; i++) {
+          const a = activeNear[i];
+          for (let j = i + 1; j < activeNear.length; j++) {
+            const b = activeNear[j];
+            const manhattan = Math.abs(a.gx - b.gx) + Math.abs(a.gy - b.gy);
+            if (manhattan <= GRID * 2) {
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        const snapX = Math.round(pointer.x / GRID) * GRID;
+        const snapY = Math.round(pointer.y / GRID) * GRID;
+        ctx.strokeStyle = "rgba(22, 82, 78, 0.32)";
+        ctx.strokeRect(snapX - 6, snapY - 6, 12, 12);
+
+        ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+        ctx.fillStyle = "rgba(22, 82, 78, 0.68)";
+        const cx = String(Math.max(0, Math.round(pointer.x))).padStart(4, "0");
+        const cy = String(Math.max(0, Math.round(pointer.y))).padStart(4, "0");
+        const labelX = snapX + 10 > width - 84 ? snapX - 80 : snapX + 10;
+        const labelY = snapY - 8 < 20 ? snapY + 18 : snapY - 8;
+        ctx.fillText(`[${cx}, ${cy}]`, labelX, labelY);
+      }
+
+      const recentlyMoved = pointer.active && now - pointer.lastMove < IDLE_MS;
+      if (!reducedMotion && isVisible && (stillMoving || recentlyMoved)) {
+        rafId = window.requestAnimationFrame(draw);
+      }
+    };
+
+    const wake = () => {
+      if (reducedMotion || !isVisible) return;
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(draw);
+      }
+    };
+
+    // Micro-descifrado monoespaciado breve (~320 ms) en etiquetas técnicas y métricas del Hero
+    const runMonospaceScramble = () => {
+      if (reducedMotion) return;
+      const targets = hero.querySelectorAll<HTMLElement>("[data-codice-scramble]");
+      const glyphs = "0123456789ABCDEF·/-+";
+
+      targets.forEach((el) => {
+        const finalText = el.textContent ?? "";
+        if (!finalText) return;
+
+        const delayMs = Number(el.dataset.scrambleDelay ?? "100");
+        const durationMs = 320;
+        const t0 = performance.now() + delayMs;
+
+        const step = (now: number) => {
+          if (now < t0) {
+            window.requestAnimationFrame(step);
+            return;
+          }
+          const progress = Math.min(1, (now - t0) / durationMs);
+          let out = "";
+          for (let i = 0; i < finalText.length; i++) {
+            const ch = finalText[i];
+            if (ch === " " || ch === "·" || ch === "[" || ch === "]" || ch === "/" || ch === ".") {
+              out += ch;
+            } else if (i / finalText.length < progress) {
+              out += ch;
+            } else {
+              out += glyphs[(Math.floor(now / 36) + i * 7) % glyphs.length];
+            }
+          }
+          el.textContent = out;
+          if (progress < 1) {
+            window.requestAnimationFrame(step);
+          } else {
+            el.textContent = finalText;
+          }
+        };
+
+        window.requestAnimationFrame(step);
+      });
+    };
+
+    // Seguimiento continuo solo con ratón (en táctil nunca interfiere con el scroll)
+    hero.addEventListener(
+      "pointermove",
+      (event: PointerEvent) => {
+        if (reducedMotion || !isVisible || event.pointerType !== "mouse") return;
+        const rect = hero.getBoundingClientRect();
+        pointer.x = event.clientX - rect.left;
+        pointer.y = event.clientY - rect.top;
+        pointer.active = true;
+        pointer.lastMove = performance.now();
+        wake();
+      },
+      { passive: true }
+    );
+
+    hero.addEventListener(
+      "pointerleave",
+      () => {
+        pointer.active = false;
+      },
+      { passive: true }
+    );
+
+    // Pulso ortogonal al hacer clic (escritorio) o tocar (móvil) fuera de botones/enlaces
+    hero.addEventListener(
+      "pointerdown",
+      (event: PointerEvent) => {
+        if (reducedMotion || !isVisible) return;
+        const target = event.target as HTMLElement | null;
+        if (target?.closest("a, button")) return;
+        const rect = hero.getBoundingClientRect();
+        pulses.push({
+          x: event.clientX - rect.left,
+          y: event.clientY - rect.top,
+          r: 8,
+          alpha: 0.85
+        });
+        if (pulses.length > 4) pulses.shift();
+        wake();
+      },
+      { passive: true }
+    );
+
+    // Pausa total fuera de viewport
+    if (typeof IntersectionObserver !== "undefined") {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          isVisible = Boolean(entry?.isIntersecting);
+          if (!isVisible) {
+            pointer.active = false;
+            stopLoop();
+          } else if (reducedMotion) {
+            draw(performance.now());
+          }
+        },
+        { threshold: 0.02 }
+      );
+      observer.observe(hero);
+    }
+
+    // Reajuste limpio al redimensionar
+    const handleResize = () => {
+      const settled = performance.now() - startTime > 1300;
+      resize(settled);
+      if (reducedMotion || settled) {
+        draw(performance.now());
+      } else {
+        wake();
+      }
+    };
+
+    if (typeof ResizeObserver !== "undefined") {
+      const resizeObserver = new ResizeObserver(handleResize);
+      resizeObserver.observe(hero);
+    } else {
+      window.addEventListener("resize", handleResize, { passive: true });
+    }
+
+    resize();
+    startTime = performance.now();
+
+    if (reducedMotion) {
+      // Un único frame estático con la retícula ya ordenada
+      draw(startTime);
+    } else {
+      wake();
+      runMonospaceScramble();
+    }
+  };
+
+  initHeroBlueprint();
+</script>
